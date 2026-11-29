@@ -1,0 +1,965 @@
+{
+  "status": "OK",
+  "copyright": "Copyright (c) 2026 The New York Times Company. All Rights Reserved.",
+  "section": "home",
+  "last_updated": "2026-11-29T17:52:00-05:00",
+  "num_results": 16,
+  "results": [
+    {
+      "section": "world",
+      "subsection": "europe",
+      "title": "Turnout reaches levels rarely seen in 50 years.",
+      "abstract": "",
+      "url": "https://www.nytimes.com/live/2026/11/29/world/spain-election-results/spain-election-voter-turnout",
+      "uri": "nyt://article/b0751933-5caa-5712-9896-c87fc6991188",
+      "byline": "By Jason Horowitz and Carlos Barragán",
+      "item_type": "Article",
+      "updated_date": "2026-11-29T17:29:19-05:00",
+      "created_date": "2026-11-29T17:27:27-05:00",
+      "published_date": "2026-11-29T17:27:27-05:00",
+      "material_type_facet": "",
+      "kicker": "",
+      "des_facet": [],
+      "org_facet": [],
+      "per_facet": [],
+      "geo_facet": [],
+      "multimedia": [
+        {
+          "url": "https://static01.nyt.com/images/2026/11/29/multimedia/29spain-election-turnout-gvfz/29spain-election-turnout-gvfz-superJumbo.jpg",
+          "format": "Super Jumbo",
+          "height": 1364,
+          "width": 2048,
+          "type": "image",
+          "subtype": "photo",
+          "caption": "Prime Minister Pedro Sánchez had hoped high turnout would benefit his campaign. However, with the opposition framing the election as a referendum on his tenure, the turnout appeared to work against him. ",
+          "copyright": "Marcelo Del Pozo/Reuters"
+        },
+        {
+          "url": "https://static01.nyt.com/images/2026/11/29/multimedia/29spain-election-turnout-gvfz/29spain-election-turnout-gvfz-threeByTwoSmallAt2X.jpg",
+          "format": "threeByTwoSmallAt2X",
+          "height": 400,
+          "width": 600,
+          "type": "image",
+          "subtype": "photo",
+          "caption": "Prime Minister Pedro Sánchez had hoped high turnout would benefit his campaign. However, with the opposition framing the election as a referendum on his tenure, the turnout appeared to work against him. ",
+          "copyright": "Marcelo Del Pozo/Reuters"
+        },
+        {
+          "url": "https://static01.nyt.com/images/2026/11/29/multimedia/29spain-election-turnout-gvfz/29spain-election-turnout-gvfz-thumbLarge.jpg",
+          "format": "Large Thumbnail",
+          "height": 150,
+          "width": 150,
+          "type": "image",
+          "subtype": "photo",
+          "caption": "Prime Minister Pedro Sánchez had hoped high turnout would benefit his campaign. However, with the opposition framing the election as a referendum on his tenure, the turnout appeared to work against him. ",
+          "copyright": "Marcelo Del Pozo/Reuters"
+        }
+      ],
+      "short_url": ""
+    },
+    {
+      "section": "us",
+      "subsection": "politics",
+      "title": "G.O.P. Faces ‘Civil War’ Over MAGA Movement’s Future After Midterm Wipeout",
+      "abstract": "A fight is escalating over the direction of the political movement that President Trump started.",
+      "url": "https://www.nytimes.com/2026/11/29/us/politics/trump-republicans-midterms-losses-maga-future.html",
+      "uri": "nyt://article/399fbc83-e56b-532b-833a-7e828065a3cf",
+      "byline": "By Tim Balk",
+      "item_type": "Article",
+      "updated_date": "2026-11-29T13:40:49-05:00",
+      "created_date": "2026-11-29T05:01:50-05:00",
+      "published_date": "2026-11-29T05:01:50-05:00",
+      "material_type_facet": "",
+      "kicker": "",
+      "des_facet": [
+        "United States Politics and Government",
+        "Midterm Elections (2026)",
+        "Conservatism (US Politics)",
+        "Populism (Theory and Philosophy)",
+        "Presidential Election of 2028"
+      ],
+      "org_facet": [
+        "Republican Party"
+      ],
+      "per_facet": [
+        "Trump, Donald J",
+        "Vance, J D",
+        "Rubio, Marco",
+        "Christie, Christopher J"
+      ],
+      "geo_facet": [],
+      "multimedia": [
+        {
+          "url": "https://static01.nyt.com/images/2026/11/29/multimedia/29pol-maga-lmgk/29pol-maga-lmgk-superJumbo.jpg",
+          "format": "Super Jumbo",
+          "height": 1365,
+          "width": 2048,
+          "type": "image",
+          "subtype": "photo",
+          "caption": "President Trump has faced significant criticism from some Republicans since his party faced a drubbing in the midterm election.",
+          "copyright": "Doug Mills/The New York Times"
+        },
+        {
+          "url": "https://static01.nyt.com/images/2026/11/29/multimedia/29pol-maga-lmgk/29pol-maga-lmgk-threeByTwoSmallAt2X.jpg",
+          "format": "threeByTwoSmallAt2X",
+          "height": 400,
+          "width": 600,
+          "type": "image",
+          "subtype": "photo",
+          "caption": "President Trump has faced significant criticism from some Republicans since his party faced a drubbing in the midterm election.",
+          "copyright": "Doug Mills/The New York Times"
+        },
+        {
+          "url": "https://static01.nyt.com/images/2026/11/29/multimedia/29pol-maga-lmgk/29pol-maga-lmgk-thumbLarge.jpg",
+          "format": "Large Thumbnail",
+          "height": 150,
+          "width": 150,
+          "type": "image",
+          "subtype": "photo",
+          "caption": "President Trump has faced significant criticism from some Republicans since his party faced a drubbing in the midterm election.",
+          "copyright": "Doug Mills/The New York Times"
+        }
+      ],
+      "short_url": ""
+    },
+    {
+      "section": "us",
+      "subsection": "",
+      "title": "Mover’s Remorse: Conservatives Rethink Leaving California for Texas",
+      "abstract": "The Texas election results are reshaping relations between the nation’s two most populous states and forcing some conservatives to rethink their adopted home.",
+      "url": "https://www.nytimes.com/2026/11/29/us/california-conservatives-texas-democrats.html",
+      "uri": "nyt://article/ed027434-28ec-5ad4-a9d5-de37b6aebe77",
+      "byline": "By J. David Goodman and Laurel Rosenhall",
+      "item_type": "Article",
+      "updated_date": "2026-11-29T15:47:54-05:00",
+      "created_date": "2026-11-29T05:00:40-05:00",
+      "published_date": "2026-11-29T05:00:40-05:00",
+      "material_type_facet": "",
+      "kicker": "",
+      "des_facet": [
+        "United States Politics and Government",
+        "Midterm Elections (2026)",
+        "Population",
+        "Conservatism (US Politics)",
+        "Politics and Government"
+      ],
+      "org_facet": [
+        "Democratic Party",
+        "Republican Party"
+      ],
+      "per_facet": [
+        "Abbott, Gregory W (1957- )",
+        "Newsom, Gavin",
+        "Hinojosa, Gina (1973- )"
+      ],
+      "geo_facet": [
+        "Texas",
+        "California"
+      ],
+      "multimedia": [
+        {
+          "url": "https://static01.nyt.com/images/2026/11/29/multimedia/29nat-TX-CA-paul-bqkz/29nat-TX-CA-paul-bqkz-superJumbo.jpg",
+          "format": "Super Jumbo",
+          "height": 2048,
+          "width": 1366,
+          "type": "image",
+          "subtype": "photo",
+          "caption": "Paul Chabot, who runs Conservative Move and helps families relocate to red states, said he saw “a complete spigot shut-off of people wanting to move to Texas” after Election Day.",
+          "copyright": "Shelby Tauber for The New York Times"
+        },
+        {
+          "url": "https://static01.nyt.com/images/2026/11/29/multimedia/29nat-TX-CA-paul-bqkz/29nat-TX-CA-paul-bqkz-threeByTwoSmallAt2X-v2.jpg",
+          "format": "threeByTwoSmallAt2X",
+          "height": 400,
+          "width": 600,
+          "type": "image",
+          "subtype": "photo",
+          "caption": "Paul Chabot, who runs Conservative Move and helps families relocate to red states, said he saw “a complete spigot shut-off of people wanting to move to Texas” after Election Day.",
+          "copyright": "Shelby Tauber for The New York Times"
+        },
+        {
+          "url": "https://static01.nyt.com/images/2026/11/29/multimedia/29nat-TX-CA-paul-bqkz/29nat-TX-CA-paul-bqkz-thumbLarge-v2.jpg",
+          "format": "Large Thumbnail",
+          "height": 150,
+          "width": 150,
+          "type": "image",
+          "subtype": "photo",
+          "caption": "Paul Chabot, who runs Conservative Move and helps families relocate to red states, said he saw “a complete spigot shut-off of people wanting to move to Texas” after Election Day.",
+          "copyright": "Shelby Tauber for The New York Times"
+        }
+      ],
+      "short_url": ""
+    },
+    {
+      "section": "world",
+      "subsection": "asia",
+      "title": "Gold Price Boom Is Fueling Deadly Disease Outbreaks",
+      "abstract": "Illegal mining has boomed to meet a record-breaking demand for the precious metal. The mines have become incubators of some of the world’s deadliest diseases.",
+      "url": "https://www.nytimes.com/2026/11/29/world/asia/gold-prices-mining-disease-tuberculosis-malaria-ebola.html",
+      "uri": "nyt://article/1164a4dd-0b63-59de-981d-0e7980d0a85f",
+      "byline": "By Justin Scheck, Lynsey Addario, Arlette Bashizi, Adam Ferguson and Federico Rios",
+      "item_type": "Article",
+      "updated_date": "2026-11-29T16:55:23-05:00",
+      "created_date": "2026-11-29T05:00:49-05:00",
+      "published_date": "2026-11-29T05:00:49-05:00",
+      "material_type_facet": "",
+      "kicker": "",
+      "des_facet": [
+        "Gold",
+        "Mines and Mining",
+        "Tuberculosis",
+        "Malaria",
+        "Epidemics",
+        "Disease Rates",
+        "Prices (Fares, Fees and Rates)",
+        "Poverty",
+        "vis-photo"
+      ],
+      "org_facet": [],
+      "per_facet": [],
+      "geo_facet": [
+        "Papua New Guinea",
+        "Madagascar",
+        "Guyana"
+      ],
+      "multimedia": [
+        {
+          "url": "https://static01.nyt.com/images/2026/11/18/multimedia/29int-gold-disease-promo1/00int-gold-disease-021-gphb-superJumbo.jpg",
+          "format": "Super Jumbo",
+          "height": 1365,
+          "width": 2048,
+          "type": "image",
+          "subtype": "photo",
+          "caption": "Susan Porusa, 45, at home in Kerema, Papua New Guinea, in October. She has tuberculosis, the infectious disease that kills more people than any other worldwide.",
+          "copyright": "Adam Ferguson for The New York Times"
+        },
+        {
+          "url": "https://static01.nyt.com/images/2026/11/18/multimedia/29int-gold-disease-promo1/00int-gold-disease-021-gphb-threeByTwoSmallAt2X.jpg",
+          "format": "threeByTwoSmallAt2X",
+          "height": 400,
+          "width": 600,
+          "type": "image",
+          "subtype": "photo",
+          "caption": "Susan Porusa, 45, at home in Kerema, Papua New Guinea, in October. She has tuberculosis, the infectious disease that kills more people than any other worldwide.",
+          "copyright": "Adam Ferguson for The New York Times"
+        },
+        {
+          "url": "https://static01.nyt.com/images/2026/11/18/multimedia/29int-gold-disease-promo1/29int-gold-disease-promo1-thumbLarge.jpg",
+          "format": "Large Thumbnail",
+          "height": 150,
+          "width": 150,
+          "type": "image",
+          "subtype": "photo",
+          "caption": "Susan Porusa, 45, at home in Kerema, Papua New Guinea, in October. She has tuberculosis, the infectious disease that kills more people than any other worldwide.",
+          "copyright": "Adam Ferguson for The New York Times"
+        }
+      ],
+      "short_url": ""
+    },
+    {
+      "section": "world",
+      "subsection": "middleeast",
+      "title": "No Sign of Unity Deal in Israel as Netanyahu-Eisenkot Talks End",
+      "abstract": "Prime Minister Benjamin Netanyahu had said he would be open to sharing power with Gadi Eisenkot, his main rival. But no further talks between them have been announced.",
+      "url": "https://www.nytimes.com/2026/11/29/world/middleeast/unity-government-talks-netanyahu-eisenkot.html",
+      "uri": "nyt://article/bde6a64b-4463-5dcd-93f5-dcdc571038b0",
+      "byline": "By Isabel Kershner",
+      "item_type": "Article",
+      "updated_date": "2026-11-29T13:03:31-05:00",
+      "created_date": "2026-11-29T11:45:15-05:00",
+      "published_date": "2026-11-29T11:45:15-05:00",
+      "material_type_facet": "",
+      "kicker": "",
+      "des_facet": [
+        "Politics and Government",
+        "Israel-Gaza War (2023- )",
+        "Legislatures and Parliaments"
+      ],
+      "org_facet": [
+        "Likud Party (Israel)"
+      ],
+      "per_facet": [
+        "Netanyahu, Benjamin",
+        "Eisenkot, Gadi"
+      ],
+      "geo_facet": [
+        "Israel"
+      ],
+      "multimedia": [
+        {
+          "url": "https://static01.nyt.com/images/2026/12/20/multimedia/20int-israel-coalition-ktpq/20int-israel-coalition-ktpq-superJumbo.jpg",
+          "format": "Super Jumbo",
+          "height": 1367,
+          "width": 2048,
+          "type": "image",
+          "subtype": "photo",
+          "caption": "Prime Minister Benjamin Netanyahu of Israel arriving at the Parliament in Jerusalem on Wednesday.",
+          "copyright": "Ilia Yefimovich/Agence France-Presse — Getty Images"
+        },
+        {
+          "url": "https://static01.nyt.com/images/2026/12/20/multimedia/20int-israel-coalition-ktpq/20int-israel-coalition-ktpq-threeByTwoSmallAt2X.jpg",
+          "format": "threeByTwoSmallAt2X",
+          "height": 400,
+          "width": 600,
+          "type": "image",
+          "subtype": "photo",
+          "caption": "Prime Minister Benjamin Netanyahu of Israel arriving at the Parliament in Jerusalem on Wednesday.",
+          "copyright": "Ilia Yefimovich/Agence France-Presse — Getty Images"
+        },
+        {
+          "url": "https://static01.nyt.com/images/2026/12/20/multimedia/20int-israel-coalition-ktpq/20int-israel-coalition-ktpq-thumbLarge.jpg",
+          "format": "Large Thumbnail",
+          "height": 150,
+          "width": 150,
+          "type": "image",
+          "subtype": "photo",
+          "caption": "Prime Minister Benjamin Netanyahu of Israel arriving at the Parliament in Jerusalem on Wednesday.",
+          "copyright": "Ilia Yefimovich/Agence France-Presse — Getty Images"
+        }
+      ],
+      "short_url": ""
+    },
+    {
+      "section": "arts",
+      "subsection": "music",
+      "title": "Mike Love Hated (and Relished) Being the Beach Boys’ ‘Villain’",
+      "abstract": "In the band’s real and mythologized history, Love was the antagonist to Brian Wilson’s damaged hero. He was also an essential ingredient in the Beach Boys’ success.",
+      "url": "https://www.nytimes.com/2026/11/29/arts/music/mike-love-brian-wilson-beach-boys.html",
+      "uri": "nyt://article/6a19c4b6-1351-5b98-8cce-3fcf88c132da",
+      "byline": "By Ben Sisario",
+      "item_type": "Article",
+      "updated_date": "2026-11-29T16:46:45-05:00",
+      "created_date": "2026-11-29T10:01:44-05:00",
+      "published_date": "2026-11-29T10:01:44-05:00",
+      "material_type_facet": "",
+      "kicker": "An Appraisal",
+      "des_facet": [
+        "Pop and Rock Music",
+        "Content Type: Personal Profile",
+        "Heroes & Villains (Album)"
+      ],
+      "org_facet": [
+        "Beach Boys"
+      ],
+      "per_facet": [
+        "Love, Mike",
+        "Wilson, Brian (1942- )"
+      ],
+      "geo_facet": [],
+      "multimedia": [
+        {
+          "url": "https://static01.nyt.com/images/2026/11/29/multimedia/29cul-love-appraisal-blzp/29cul-love-appraisal-blzp-superJumbo-v2.jpg",
+          "format": "Super Jumbo",
+          "height": 2048,
+          "width": 1366,
+          "type": "image",
+          "subtype": "photo",
+          "caption": "Mike Love, who died on Saturday at 85, both reveled in the villain caricature and rebelled against it.",
+          "copyright": "Keystone/Hulton Archive, via Getty Images"
+        },
+        {
+          "url": "https://static01.nyt.com/images/2026/11/29/multimedia/29cul-love-appraisal-blzp/29cul-love-appraisal-blzp-threeByTwoSmallAt2X.jpg",
+          "format": "threeByTwoSmallAt2X",
+          "height": 400,
+          "width": 600,
+          "type": "image",
+          "subtype": "photo",
+          "caption": "Mike Love, who died on Saturday at 85, both reveled in the villain caricature and rebelled against it.",
+          "copyright": "Keystone/Hulton Archive, via Getty Images"
+        },
+        {
+          "url": "https://static01.nyt.com/images/2026/11/29/multimedia/29cul-love-appraisal-blzp/29cul-love-appraisal-blzp-thumbLarge.jpg",
+          "format": "Large Thumbnail",
+          "height": 150,
+          "width": 150,
+          "type": "image",
+          "subtype": "photo",
+          "caption": "Mike Love, who died on Saturday at 85, both reveled in the villain caricature and rebelled against it.",
+          "copyright": "Keystone/Hulton Archive, via Getty Images"
+        }
+      ],
+      "short_url": ""
+    },
+    {
+      "section": "arts",
+      "subsection": "music",
+      "title": "Mike Love, a Founding Beach Boy Who Turned Litigious, Dies at 85",
+      "abstract": "He was a crucial part of the group’s tight harmonies and contributed lyrics to classic songs, but earned the ire of fans by repeatedly suing his bandmates.",
+      "url": "https://www.nytimes.com/2026/11/28/arts/music/mike-love-dead.html",
+      "uri": "nyt://article/b8af16a5-f906-5eb1-99de-7b18deed13de",
+      "byline": "By Jim Farber",
+      "item_type": "Article",
+      "updated_date": "2026-11-29T17:32:45-05:00",
+      "created_date": "2026-11-28T23:27:21-05:00",
+      "published_date": "2026-11-28T23:27:21-05:00",
+      "material_type_facet": "",
+      "kicker": "",
+      "des_facet": [
+        "Deaths (Obituaries)",
+        "Pop and Rock Music",
+        "Suits and Litigation (Civil)",
+        "Copyrights and Copyright Violations"
+      ],
+      "org_facet": [
+        "Beach Boys"
+      ],
+      "per_facet": [
+        "Love, Mike"
+      ],
+      "geo_facet": [],
+      "multimedia": [
+        {
+          "url": "https://static01.nyt.com/images/2026/10/13/obituaries/00love_mike-group/00love_mike-group-superJumbo.jpg",
+          "format": "Super Jumbo",
+          "height": 2005,
+          "width": 2048,
+          "type": "image",
+          "subtype": "photo",
+          "caption": "Mike Love, front and center, in 1964 with the other original Beach Boys, clockwise from left: Carl Wilson, Brian Wilson, Al Jardine and Dennis Wilson.",
+          "copyright": "Mirrorpix/Alamy"
+        },
+        {
+          "url": "https://static01.nyt.com/images/2026/10/13/obituaries/00love_mike-group/00love_mike-group-threeByTwoSmallAt2X.jpg",
+          "format": "threeByTwoSmallAt2X",
+          "height": 400,
+          "width": 600,
+          "type": "image",
+          "subtype": "photo",
+          "caption": "Mike Love, front and center, in 1964 with the other original Beach Boys, clockwise from left: Carl Wilson, Brian Wilson, Al Jardine and Dennis Wilson.",
+          "copyright": "Mirrorpix/Alamy"
+        },
+        {
+          "url": "https://static01.nyt.com/images/2026/10/13/obituaries/00love_mike-group/00love_mike-group-thumbLarge.jpg",
+          "format": "Large Thumbnail",
+          "height": 150,
+          "width": 150,
+          "type": "image",
+          "subtype": "photo",
+          "caption": "Mike Love, front and center, in 1964 with the other original Beach Boys, clockwise from left: Carl Wilson, Brian Wilson, Al Jardine and Dennis Wilson.",
+          "copyright": "Mirrorpix/Alamy"
+        }
+      ],
+      "short_url": ""
+    },
+    {
+      "section": "arts",
+      "subsection": "music",
+      "title": "Mike Love: 6 Essential Songs",
+      "abstract": "Love delivered doo-wop-flavored vocals and liked his lyrics romantic and upbeat.",
+      "url": "https://www.nytimes.com/2026/11/29/arts/music/mike-love-beach-boys-songs.html",
+      "uri": "nyt://article/b7abb259-bd38-5f65-899d-64005ce5eca2",
+      "byline": "By Jon Pareles",
+      "item_type": "Article",
+      "updated_date": "2026-11-29T14:27:06-05:00",
+      "created_date": "2026-11-29T14:27:06-05:00",
+      "published_date": "2026-11-29T14:27:06-05:00",
+      "material_type_facet": "",
+      "kicker": "",
+      "des_facet": [
+        "Pop and Rock Music",
+        "Pet Sounds (Album)",
+        "Kokomo (Song)"
+      ],
+      "org_facet": [
+        "Beach Boys"
+      ],
+      "per_facet": [
+        "Love, Mike"
+      ],
+      "geo_facet": [],
+      "multimedia": [
+        {
+          "url": "https://static01.nyt.com/images/2026/11/29/multimedia/29cul-love-playlist/29cul-love-playlist-superJumbo-v2.jpg",
+          "format": "Super Jumbo",
+          "height": 2048,
+          "width": 1366,
+          "type": "image",
+          "subtype": "photo",
+          "caption": "Mike Love performing with The Beach Boys in Paris in 1970.",
+          "copyright": "Christian Rose/Roger Viollet, via Getty Images"
+        },
+        {
+          "url": "https://static01.nyt.com/images/2026/11/29/multimedia/29cul-love-playlist/29cul-love-playlist-threeByTwoSmallAt2X.jpg",
+          "format": "threeByTwoSmallAt2X",
+          "height": 400,
+          "width": 600,
+          "type": "image",
+          "subtype": "photo",
+          "caption": "Mike Love performing with The Beach Boys in Paris in 1970.",
+          "copyright": "Christian Rose/Roger Viollet, via Getty Images"
+        },
+        {
+          "url": "https://static01.nyt.com/images/2026/11/29/multimedia/29cul-love-playlist/29cul-love-playlist-thumbLarge.jpg",
+          "format": "Large Thumbnail",
+          "height": 150,
+          "width": 150,
+          "type": "image",
+          "subtype": "photo",
+          "caption": "Mike Love performing with The Beach Boys in Paris in 1970.",
+          "copyright": "Christian Rose/Roger Viollet, via Getty Images"
+        }
+      ],
+      "short_url": ""
+    },
+    {
+      "section": "nyregion",
+      "subsection": "",
+      "title": "Gen Z New Yorkers Can’t Afford to Skip This Line",
+      "abstract": "The labor market is brutal. Recruiters hardly ever return emails. A.I. avatars are conducting interviews. Cue the return of the IRL job hunt.",
+      "url": "https://www.nytimes.com/2026/11/29/nyregion/gen-z-job-hunt-waiting-in-line.html",
+      "uri": "nyt://article/f4b75ae1-fe9b-50ce-989d-752775b80b94",
+      "byline": "By Troy Closson",
+      "item_type": "Article",
+      "updated_date": "2026-11-29T17:46:03-05:00",
+      "created_date": "2026-11-29T03:00:11-05:00",
+      "published_date": "2026-11-29T03:00:11-05:00",
+      "material_type_facet": "",
+      "kicker": "",
+      "des_facet": [
+        "Hiring and Promotion",
+        "Labor and Jobs",
+        "Unemployment",
+        "Millennial Generation",
+        "Youth",
+        "Generation Z"
+      ],
+      "org_facet": [],
+      "per_facet": [],
+      "geo_facet": [
+        "New York City"
+      ],
+      "multimedia": [
+        {
+          "url": "https://static01.nyt.com/images/2026/11/24/multimedia/24met-jobs-line1-01-tzjm/24met-jobs-line1-01-tzjm-superJumbo.jpg",
+          "format": "Super Jumbo",
+          "height": 1365,
+          "width": 2048,
+          "type": "image",
+          "subtype": "photo",
+          "caption": "On a chilly fall morning, the line outside a job placement center in Lower Manhattan grew long.",
+          "copyright": "Anna Connors for The New York Times"
+        },
+        {
+          "url": "https://static01.nyt.com/images/2026/11/24/multimedia/24met-jobs-line1-01-tzjm/24met-jobs-line1-01-tzjm-threeByTwoSmallAt2X.jpg",
+          "format": "threeByTwoSmallAt2X",
+          "height": 400,
+          "width": 600,
+          "type": "image",
+          "subtype": "photo",
+          "caption": "On a chilly fall morning, the line outside a job placement center in Lower Manhattan grew long.",
+          "copyright": "Anna Connors for The New York Times"
+        },
+        {
+          "url": "https://static01.nyt.com/images/2026/11/24/multimedia/24met-jobs-line1-01-tzjm/24met-jobs-line1-01-tzjm-thumbLarge.jpg",
+          "format": "Large Thumbnail",
+          "height": 150,
+          "width": 150,
+          "type": "image",
+          "subtype": "photo",
+          "caption": "On a chilly fall morning, the line outside a job placement center in Lower Manhattan grew long.",
+          "copyright": "Anna Connors for The New York Times"
+        }
+      ],
+      "short_url": ""
+    },
+    {
+      "section": "business",
+      "subsection": "",
+      "title": "How 6 Americans Under 40 Are Trying to Build a Retirement Stash",
+      "abstract": "Whether they take a traditional path or go their own way, some younger workers are managing to build a nest egg while juggling other financial challenges.",
+      "url": "https://www.nytimes.com/2026/11/22/business/retirement-millennials-gen-z.html",
+      "uri": "nyt://article/d953e6f5-8365-5062-acd8-b550a1d42f9a",
+      "byline": "By Lisa Rabasca Roepe",
+      "item_type": "Article",
+      "updated_date": "2026-11-23T06:52:48-05:00",
+      "created_date": "2026-11-22T05:00:11-05:00",
+      "published_date": "2026-11-22T05:00:11-05:00",
+      "material_type_facet": "",
+      "kicker": "retiring",
+      "des_facet": [
+        "Generation Z",
+        "Millennial Generation",
+        "Retirement",
+        "Personal Finances",
+        "Pensions and Retirement Plans",
+        "401(k), 403(b) and 457 Plans",
+        "Student Loans",
+        "Credit and Debt",
+        "Youth",
+        "Labor and Jobs",
+        "Real Estate and Housing (Residential)",
+        "Individual Retirement Accounts",
+        "Savings"
+      ],
+      "org_facet": [],
+      "per_facet": [],
+      "geo_facet": [
+        "United States"
+      ],
+      "multimedia": [
+        {
+          "url": "https://static01.nyt.com/images/2026/11/17/multimedia/00bizsun-retiring-save-01-v2-kqfw/00bizsun-retiring-save-01-v2-kqfw-superJumbo.jpg",
+          "format": "Super Jumbo",
+          "height": 2048,
+          "width": 1366,
+          "type": "image",
+          "subtype": "photo",
+          "caption": "",
+          "copyright": "Taylor Ballek for The New York Times"
+        },
+        {
+          "url": "https://static01.nyt.com/images/2026/11/17/multimedia/00bizsun-retiring-save-01-v2-kqfw/00bizsun-retiring-save-01-v2-kqfw-threeByTwoSmallAt2X-v2.jpg",
+          "format": "threeByTwoSmallAt2X",
+          "height": 400,
+          "width": 600,
+          "type": "image",
+          "subtype": "photo",
+          "caption": "",
+          "copyright": "Taylor Ballek for The New York Times"
+        },
+        {
+          "url": "https://static01.nyt.com/images/2026/11/17/multimedia/00bizsun-retiring-save-01-v2-kqfw/00bizsun-retiring-save-01-v2-kqfw-thumbLarge-v3.jpg",
+          "format": "Large Thumbnail",
+          "height": 150,
+          "width": 150,
+          "type": "image",
+          "subtype": "photo",
+          "caption": "",
+          "copyright": "Taylor Ballek for The New York Times"
+        }
+      ],
+      "short_url": ""
+    },
+    {
+      "section": "business",
+      "subsection": "",
+      "title": "‘I Am Not a Doomer’: Mark Cuban on Health Care, A.I. and Texas Politics",
+      "abstract": "The Dallas-based billionaire’s latest venture is aimed at lowering the cost of medicine, and he is willing to work with Republicans, Democrats and artificial intelligence to get it done.",
+      "url": "https://www.nytimes.com/2026/11/29/business/mark-cuban-health-care-politics-ai-texas.html",
+      "uri": "nyt://article/6bc36034-b6ef-54dc-9c4b-6b803d3f3f26",
+      "byline": "By Jordyn Holman",
+      "item_type": "Article",
+      "updated_date": "2026-11-29T16:15:47-05:00",
+      "created_date": "2026-11-29T05:01:55-05:00",
+      "published_date": "2026-11-29T05:01:55-05:00",
+      "material_type_facet": "",
+      "kicker": "Corner Office",
+      "des_facet": [
+        "Executives and Management (Theory)",
+        "Content Type: Personal Profile",
+        "Artificial Intelligence",
+        "Medicine and Health",
+        "Health Insurance and Managed Care",
+        "Drugs (Pharmaceuticals)",
+        "Midterm Elections (2026)",
+        "United States Politics and Government"
+      ],
+      "org_facet": [],
+      "per_facet": [
+        "Cuban, Mark"
+      ],
+      "geo_facet": [],
+      "multimedia": [
+        {
+          "url": "https://static01.nyt.com/images/2026/11/29/multimedia/29biz-corneroffice-cuban-1-qzmj/29biz-corneroffice-cuban-1-qzmj-superJumbo.jpg",
+          "format": "Super Jumbo",
+          "height": 2048,
+          "width": 1572,
+          "type": "image",
+          "subtype": "photo",
+          "caption": "Mark Cuban said “there’s no better time to be an entrepreneur” than now.",
+          "copyright": "Amir Hamja for The New York Times"
+        },
+        {
+          "url": "https://static01.nyt.com/images/2026/11/29/multimedia/29biz-corneroffice-cuban-1-qzmj/29biz-corneroffice-cuban-1-qzmj-threeByTwoSmallAt2X.jpg",
+          "format": "threeByTwoSmallAt2X",
+          "height": 400,
+          "width": 600,
+          "type": "image",
+          "subtype": "photo",
+          "caption": "Mark Cuban said “there’s no better time to be an entrepreneur” than now.",
+          "copyright": "Amir Hamja for The New York Times"
+        },
+        {
+          "url": "https://static01.nyt.com/images/2026/11/29/multimedia/29biz-corneroffice-cuban-1-qzmj/29biz-corneroffice-cuban-1-qzmj-thumbLarge.jpg",
+          "format": "Large Thumbnail",
+          "height": 150,
+          "width": 150,
+          "type": "image",
+          "subtype": "photo",
+          "caption": "Mark Cuban said “there’s no better time to be an entrepreneur” than now.",
+          "copyright": "Amir Hamja for The New York Times"
+        }
+      ],
+      "short_url": ""
+    },
+    {
+      "section": "nyregion",
+      "subsection": "",
+      "title": "Who Might Be the Next Leader of the New York State Senate?",
+      "abstract": "Andrea Stewart-Cousins had been unanimously re-elected as leader weeks before her sudden death on Friday. Several lawmakers are jousting to replace her.",
+      "url": "https://www.nytimes.com/2026/11/29/nyregion/new-york-state-senate-majority-leader.html",
+      "uri": "nyt://article/f1f02b40-eae6-5a54-b8ec-14a065109152",
+      "byline": "By Benjamin Oreskes",
+      "item_type": "Article",
+      "updated_date": "2026-11-29T16:32:07-05:00",
+      "created_date": "2026-11-29T15:14:19-05:00",
+      "published_date": "2026-11-29T15:14:19-05:00",
+      "material_type_facet": "",
+      "kicker": "",
+      "des_facet": [
+        "State Legislatures",
+        "Politics and Government"
+      ],
+      "org_facet": [
+        "Democratic Party"
+      ],
+      "per_facet": [
+        "Stewart-Cousins, Andrea",
+        "Mayer, Shelley B",
+        "Myrie, Zellnor",
+        "Heastie, Carl E"
+      ],
+      "geo_facet": [
+        "New York State"
+      ],
+      "multimedia": [
+        {
+          "url": "https://static01.nyt.com/images/2026/11/29/multimedia/29met-albany-power-vacuum-phfg/29met-albany-power-vacuum-phfg-superJumbo.jpg",
+          "format": "Super Jumbo",
+          "height": 2048,
+          "width": 1366,
+          "type": "image",
+          "subtype": "photo",
+          "caption": "Andrea Stewart-Cousins had not designated a successor to her role as majority leader of the New York State Senate.",
+          "copyright": "Cindy Schultz for The New York Times"
+        },
+        {
+          "url": "https://static01.nyt.com/images/2026/11/29/multimedia/29met-albany-power-vacuum-phfg/29met-albany-power-vacuum-phfg-threeByTwoSmallAt2X.jpg",
+          "format": "threeByTwoSmallAt2X",
+          "height": 400,
+          "width": 600,
+          "type": "image",
+          "subtype": "photo",
+          "caption": "Andrea Stewart-Cousins had not designated a successor to her role as majority leader of the New York State Senate.",
+          "copyright": "Cindy Schultz for The New York Times"
+        },
+        {
+          "url": "https://static01.nyt.com/images/2026/11/29/multimedia/29met-albany-power-vacuum-phfg/29met-albany-power-vacuum-phfg-thumbLarge.jpg",
+          "format": "Large Thumbnail",
+          "height": 150,
+          "width": 150,
+          "type": "image",
+          "subtype": "photo",
+          "caption": "Andrea Stewart-Cousins had not designated a successor to her role as majority leader of the New York State Senate.",
+          "copyright": "Cindy Schultz for The New York Times"
+        }
+      ],
+      "short_url": ""
+    },
+    {
+      "section": "realestate",
+      "subsection": "",
+      "title": "The Only Man in Town",
+      "abstract": "Destination: Talasnal, Portugal. Population: One.",
+      "url": "https://www.nytimes.com/2026/11/29/realestate/talasnal-portugal-one-man-town.html",
+      "uri": "nyt://article/de8d3871-ed27-574e-8a5d-0f63ff695965",
+      "byline": "By Shannon Sims and Daniel Rodrigues",
+      "item_type": "Article",
+      "updated_date": "2026-11-29T16:29:08-05:00",
+      "created_date": "2026-11-29T05:00:14-05:00",
+      "published_date": "2026-11-29T05:00:14-05:00",
+      "material_type_facet": "",
+      "kicker": "",
+      "des_facet": [
+        "Real Estate and Housing (Residential)"
+      ],
+      "org_facet": [],
+      "per_facet": [],
+      "geo_facet": [
+        "Portugal"
+      ],
+      "multimedia": [
+        {
+          "url": "https://static01.nyt.com/images/2026/11/28/multimedia/28re-PORTUGAL-TOWN-tqfk/28re-PORTUGAL-TOWN-tqfk-superJumbo.jpg",
+          "format": "Super Jumbo",
+          "height": 1365,
+          "width": 2048,
+          "type": "image",
+          "subtype": "photo",
+          "caption": "",
+          "copyright": "Daniel Rodrigues for The New York Times"
+        },
+        {
+          "url": "https://static01.nyt.com/images/2026/11/28/multimedia/28re-PORTUGAL-TOWN-tqfk/28re-PORTUGAL-TOWN-tqfk-threeByTwoSmallAt2X.jpg",
+          "format": "threeByTwoSmallAt2X",
+          "height": 400,
+          "width": 600,
+          "type": "image",
+          "subtype": "photo",
+          "caption": "",
+          "copyright": "Daniel Rodrigues for The New York Times"
+        },
+        {
+          "url": "https://static01.nyt.com/images/2026/11/28/multimedia/28re-PORTUGAL-TOWN-tqfk/28re-PORTUGAL-TOWN-tqfk-thumbLarge.jpg",
+          "format": "Large Thumbnail",
+          "height": 150,
+          "width": 150,
+          "type": "image",
+          "subtype": "photo",
+          "caption": "",
+          "copyright": "Daniel Rodrigues for The New York Times"
+        }
+      ],
+      "short_url": ""
+    },
+    {
+      "section": "opinion",
+      "subsection": "",
+      "title": "Your Holiday Politics Quiz Is Here",
+      "abstract": "Test your knowledge of current events with a classic quiz from Gail Collins.",
+      "url": "https://www.nytimes.com/quiz/2026/11/29/opinion/holiday-politics-quiz.html",
+      "uri": "nyt://interactive/cdcf2102-41fc-5cf4-99c8-0647cf521fbd",
+      "byline": "By Gail Collins",
+      "item_type": "Interactive",
+      "updated_date": "2026-11-29T08:53:57-05:00",
+      "created_date": "2026-11-29T05:00:00-05:00",
+      "published_date": "2026-11-29T05:00:00-05:00",
+      "material_type_facet": "",
+      "kicker": "",
+      "des_facet": [
+        "Content Type: Quiz"
+      ],
+      "org_facet": [],
+      "per_facet": [],
+      "geo_facet": [],
+      "multimedia": null,
+      "short_url": ""
+    },
+    {
+      "section": "opinion",
+      "subsection": "",
+      "title": "Did I Raise My Sons to be Good to Women?",
+      "abstract": "I know my boys don’t love being berated by me about the perils of bad men. But it’s my duty, if I want to build a better world for women.",
+      "url": "https://www.nytimes.com/2026/11/29/opinion/mother-duty-sons-men.html",
+      "uri": "nyt://article/2328bd6f-1654-5084-ba18-f2854fb2cd88",
+      "byline": "By Hope Reeves",
+      "item_type": "Article",
+      "updated_date": "2026-11-29T08:56:40-05:00",
+      "created_date": "2026-11-29T07:00:13-05:00",
+      "published_date": "2026-11-29T07:00:13-05:00",
+      "material_type_facet": "",
+      "kicker": "Guest Essay",
+      "des_facet": [
+        "Women and Girls",
+        "Parenting",
+        "Sex Crimes",
+        "Discrimination",
+        "Men and Boys",
+        "Inter Alia (Play)"
+      ],
+      "org_facet": [
+        "Cornell University"
+      ],
+      "per_facet": [],
+      "geo_facet": [],
+      "multimedia": [
+        {
+          "url": "https://static01.nyt.com/images/2026/11/29/multimedia/29reeves-bqpg/29reeves-bqpg-superJumbo.jpg",
+          "format": "Super Jumbo",
+          "height": 2048,
+          "width": 1537,
+          "type": "image",
+          "subtype": "photo",
+          "caption": "",
+          "copyright": "Photo Illustration by Cecilia Pignocchi for The New York Times"
+        },
+        {
+          "url": "https://static01.nyt.com/images/2026/11/29/multimedia/29reeves-bqpg/29reeves-bqpg-threeByTwoSmallAt2X.jpg",
+          "format": "threeByTwoSmallAt2X",
+          "height": 400,
+          "width": 600,
+          "type": "image",
+          "subtype": "photo",
+          "caption": "",
+          "copyright": "Photo Illustration by Cecilia Pignocchi for The New York Times"
+        },
+        {
+          "url": "https://static01.nyt.com/images/2026/11/29/multimedia/29reeves-bqpg/29reeves-bqpg-thumbLarge.jpg",
+          "format": "Large Thumbnail",
+          "height": 150,
+          "width": 150,
+          "type": "image",
+          "subtype": "photo",
+          "caption": "",
+          "copyright": "Photo Illustration by Cecilia Pignocchi for The New York Times"
+        }
+      ],
+      "short_url": ""
+    },
+    {
+      "section": "us",
+      "subsection": "",
+      "title": "Somali Uber Driver Dies From Injuries 2 Weeks After Attack",
+      "abstract": "Mohamed Yusuf, a father of five, had been in a coma since prosecutors say a passenger attacked him outside Minneapolis in the early hours of Nov. 14.",
+      "url": "https://www.nytimes.com/2026/11/29/us/somali-uber-driver-minneapolis-dead-mohamed-yusuf.html",
+      "uri": "nyt://article/1f958c6f-9d02-5ab4-9a2f-bf6355f68d15",
+      "byline": "By Leo Sands",
+      "item_type": "Article",
+      "updated_date": "2026-11-29T14:18:49-05:00",
+      "created_date": "2026-11-29T10:16:10-05:00",
+      "published_date": "2026-11-29T10:16:10-05:00",
+      "material_type_facet": "",
+      "kicker": "",
+      "des_facet": [
+        "Murders, Attempted Murders and Homicides",
+        "Muslims and Islam",
+        "Somali-Americans",
+        "Muslim Americans",
+        "Hate Crimes",
+        "Car Services and Livery Cabs"
+      ],
+      "org_facet": [],
+      "per_facet": [
+        "Yusuf, Mohamed (d 2026)",
+        "Patel, Samit Apurva"
+      ],
+      "geo_facet": [
+        "Minneapolis (Minn)"
+      ],
+      "multimedia": [
+        {
+          "url": "https://static01.nyt.com/images/2026/11/29/multimedia/29xp-driver-gtbq/29xp-driver-gtbq-superJumbo.jpg",
+          "format": "Super Jumbo",
+          "height": 1306,
+          "width": 871,
+          "type": "image",
+          "subtype": "photo",
+          "caption": "Mohamed Yusuf in a photograph provided by his family.",
+          "copyright": "Mustafa Osman, via Associated Press"
+        },
+        {
+          "url": "https://static01.nyt.com/images/2026/11/29/multimedia/29xp-driver-gtbq/29xp-driver-gtbq-threeByTwoSmallAt2X.jpg",
+          "format": "threeByTwoSmallAt2X",
+          "height": 400,
+          "width": 600,
+          "type": "image",
+          "subtype": "photo",
+          "caption": "Mohamed Yusuf in a photograph provided by his family.",
+          "copyright": "Mustafa Osman, via Associated Press"
+        },
+        {
+          "url": "https://static01.nyt.com/images/2026/11/29/multimedia/29xp-driver-gtbq/29xp-driver-gtbq-thumbLarge.jpg",
+          "format": "Large Thumbnail",
+          "height": 150,
+          "width": 150,
+          "type": "image",
+          "subtype": "photo",
+          "caption": "Mohamed Yusuf in a photograph provided by his family.",
+          "copyright": "Mustafa Osman, via Associated Press"
+        }
+      ],
+      "short_url": ""
+    }
+  ]
+}
