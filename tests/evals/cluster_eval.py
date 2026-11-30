@@ -122,8 +122,10 @@ def section(runs: dict, v1: dict | None = None, rejected: dict | None = None) ->
                 "Strict guard (current): every pair in a story must be >= LOW. A looser guard (every "
                 "article >= LOW to the story's main, most central, article) was tried after the first "
                 "evaluation and rejected: it tied overall but broke a direct 0.728 match, and for this app "
-                "a wrong merge is worse than a missed one (docs/design_decisions.md). Label correction: "
-                "row 2 (two Cyber Monday deal posts) yes -> no, per the shopping rule. These pairs informed "
+                "a wrong merge is worse than a missed one (docs/design_decisions.md). Label corrections "
+                "by the labeler after re-checking: rows 2, 30 and 63 yes -> no (see README.md). "
+                "\"Corrected labels\" rows score the same predictions against the current labels. "
+                "These pairs informed "
                 "those decisions, so they are not a clean held-out test; see the held-out plan in README.md.",
                 ""] + header
         for mode in ("off", "on"):

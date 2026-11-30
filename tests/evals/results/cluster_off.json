@@ -1,6 +1,6 @@
 {
  "mode": "off",
- "date": "2026-11-30T21:02:31+00:00",
+ "date": "2026-11-30T21:05:41+00:00",
  "low": 0.5,
  "high": 0.7,
  "stats": {
@@ -429,7 +429,7 @@
    "id_b": "rss:1d9ec0d33c54c19d",
    "outlet_b": "Washington Examiner",
    "headline_b": "Randy Fine floats death penalty for lawmakers found guilty of insider stock trading",
-   "same_event": "yes",
+   "same_event": "no",
    "cosine": 0.3584,
    "band": "low",
    "predicted": "no",
@@ -891,7 +891,7 @@
    "id_b": "rss:bc85cc51a7911d9e",
    "outlet_b": "Wall Street Journal",
    "headline_b": "Americans Have More Riding on the Stock Market Than Ever",
-   "same_event": "yes",
+   "same_event": "no",
    "cosine": 0.2258,
    "band": "low",
    "predicted": "no",

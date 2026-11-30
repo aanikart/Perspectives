@@ -1,6 +1,6 @@
 {
  "mode": "on",
- "date": "2026-11-30T19:56:40+00:00",
+ "date": "2026-11-30T21:07:38+00:00",
  "low": 0.5,
  "high": 0.7,
  "stats": {
@@ -8,13 +8,13 @@
   "pairs_high": 35,
   "pairs_borderline": 138,
   "pairs_low": 11917,
-  "llm_calls": 117,
+  "llm_calls": 116,
   "llm_merges": 11,
   "llm_failures": 0,
   "llm_cap_hit": false,
   "split_by_guard": 6
  },
- "total_llm_verdicts": 117,
+ "total_llm_verdicts": 116,
  "pairs": [
   {
    "id_a": "rss:dc36cbd0969619c6",
@@ -37,7 +37,7 @@
    "id_b": "rss:bcab6afb7708bbb6",
    "outlet_b": "New York Post",
    "headline_b": "Best Cyber Monday TV deals we found out of thousands on the internet: Samsung, Sony, more",
-   "same_event": "yes",
+   "same_event": "no",
    "cosine": 0.6871,
    "band": "borderline",
    "predicted": "no",
@@ -92,7 +92,7 @@
    "llm_asked": true,
    "llm": {
     "same_event": true,
-    "reason": "Both articles report on the same remarks by the PM (Andy Burnham) urging Channel 4 to listen to critics and victims before deciding whether to air the Huw Edwards documentary."
+    "reason": "Both articles cover Andy Burnham's comments urging Channel 4 to listen to critics and victims before deciding whether to air the Huw Edwards documentary, likely made during the same committee appearance."
    }
   },
   {
@@ -438,7 +438,7 @@
    "id_b": "rss:1d9ec0d33c54c19d",
    "outlet_b": "Washington Examiner",
    "headline_b": "Randy Fine floats death penalty for lawmakers found guilty of insider stock trading",
-   "same_event": "yes",
+   "same_event": "no",
    "cosine": 0.3584,
    "band": "low",
    "predicted": "no",
@@ -529,7 +529,7 @@
    "llm_asked": true,
    "llm": {
     "same_event": false,
-    "reason": "Article A is a shopping/deals post for Kate Spade Outlet, and Article B covers Cyber Monday clothing deals at multiple retailers; these are different deal promotions, not the same specific happening."
+    "reason": "Article A is a shopping deals post for Kate Spade Outlet, and Article B is a shopping roundup of Cyber Monday clothing deals at Macy's and Aerie; these are different deal listings, not the same happening."
    }
   },
   {
@@ -896,7 +896,7 @@
    "llm_asked": true,
    "llm": {
     "same_event": false,
-    "reason": "Article A covers Rep. Ro Khanna denying prior knowledge of allegations before a family trust's Nvidia share sale, while Article B covers Jensen Huang's upcoming Capitol Hill hearings and the GTC conference; these are related stories but distinct happenings."
+    "reason": "Article A covers Rep. Ro Khanna denying prior knowledge of allegations before a family trust's Nvidia share sale, while Article B covers Jensen Huang's upcoming Capitol Hill hearings and the Nvidia GTC conference; these are different happenings, though related."
    }
   },
   {
@@ -906,7 +906,7 @@
    "id_b": "rss:bc85cc51a7911d9e",
    "outlet_b": "Wall Street Journal",
    "headline_b": "Americans Have More Riding on the Stock Market Than Ever",
-   "same_event": "yes",
+   "same_event": "no",
    "cosine": 0.2258,
    "band": "low",
    "predicted": "no",
@@ -1095,7 +1095,7 @@
    "llm_asked": true,
    "llm": {
     "same_event": false,
-    "reason": "Article A covers the unveiling of White House Christmas decorations, while Article B covers a separate event where Melania Trump hosted foster children and military families with holiday activities."
+    "reason": "Article A covers the unveiling of White House Christmas decorations, while Article B covers a separate event where Melania Trump hosted foster children and military families for holiday activities."
    }
   },
   {
@@ -1168,7 +1168,7 @@
    "llm_asked": true,
    "llm": {
     "same_event": false,
-    "reason": "Both are shopping/deals roundups for Cyber Monday, which are shopping posts rather than news coverage of a specific happening, and they cover different product categories."
+    "reason": "Both are shopping roundups for Cyber Monday deals, but they cover different products (general UK home and lifestyle items versus TV deals) and are not reporting on the same specific happening."
    }
   },
   {
@@ -1213,7 +1213,7 @@
    "llm_asked": true,
    "llm": {
     "same_event": false,
-    "reason": "Article A is a sportsbook promo code post and Article B is a streaming deals shopping piece; both are shopping or promotional content about different offers, not the same specific happening."
+    "reason": "Article A is a sportsbook promo code post for Cyber Monday betting bonuses, while Article B is about Cyber Monday streaming service discounts; they are different shopping deals, not the same event."
    }
   },
   {
@@ -1345,7 +1345,7 @@
    "llm_asked": true,
    "llm": {
     "same_event": true,
-    "reason": "Both articles concern Nvidia CEO Jensen Huang's upcoming Capitol Hill congressional testimony about advanced chips reaching China, with Article B covering a change to the closed-door format of that same testimony."
+    "reason": "Both articles concern Nvidia CEO Jensen Huang's upcoming congressional testimony about advanced chips reaching China, with Article B reporting a change to the format of the same scheduled closed-door testimony."
    }
   },
   {
@@ -1362,7 +1362,7 @@
    "llm_asked": true,
    "llm": {
     "same_event": false,
-    "reason": "Article A is a shopping roundup of Cyber Monday deals on various products, while Article B is a shopping post about laptop deals; neither covers the same specific happening, and shopping posts do not match news articles."
+    "reason": "Article A is a roundup of cheap Cyber Monday deals on various products, while Article B is about laptop deals, specifically MacBook Neo; they describe different shopping happenings and not a single shared event."
    }
   },
   {
@@ -1379,7 +1379,7 @@
    "llm_asked": true,
    "llm": {
     "same_event": false,
-    "reason": "Article A is an opinion piece about reports of Chinese access to high-end chips and calls for congressional investigation, while Article B reports Nvidia's new restrictions on foreign chip buyers and the Anthropic CEO's call for export controls; they are related topics but different happenings."
+    "reason": "Article A is an opinion piece about reports of Chinese access to high-end chips and calls for congressional investigation, while Article B reports on Nvidia's new restrictions on foreign chip buyers and the Anthropic CEO's call for export controls; they are related topics but distinct happenings."
    }
   },
   {
@@ -1454,19 +1454,877 @@
   }
  ],
  "usage": {
-  "run_id": "eval-cluster-20261130T195640Z",
+  "run_id": "eval-cluster-20261130T210738Z",
   "rows": [
    {
-    "run_id": "eval-cluster-20261130T195640Z",
-    "timestamp": "2026-11-30T19:56:40+00:00",
+    "run_id": "eval-cluster-20261130T210738Z",
+    "timestamp": "2026-11-30T21:07:38+00:00",
     "step": "cluster_check",
     "model": "claude-haiku-5-5",
     "calls": 117,
-    "input_tokens": 41800,
-    "output_tokens": 10143,
-    "est_cost_usd": 0.0092515
+    "input_tokens": 41812,
+    "output_tokens": 10640,
+    "est_cost_usd": 0.009501200000000001
    }
   ],
-  "summary": "LLM usage: 117 calls, 41800 input + 10143 output tokens, est. $0.0093"
- }
+  "summary": "LLM usage: 117 calls, 41812 input + 10640 output tokens, est. $0.0095"
+ },
+ "all_llm_verdicts": [
+  {
+   "a": "rss:c5503ee24be34dc5",
+   "b": "rss:f176fd4a9815811f",
+   "similarity": 0.6965,
+   "same_event": true,
+   "reason": "Both articles cover the same Spanish election result, a People's Party and Vox conservative win, with Article B analyzing its European fallout as a follow-up to Article A's reaction coverage."
+  },
+  {
+   "a": "rss:55f8e43975d08026",
+   "b": "rss:ac535968a4adbc03",
+   "similarity": 0.6922,
+   "same_event": false,
+   "reason": "Article A is an opinion piece about reports of Chinese access to high-end chips and calls for congressional investigation, while Article B reports on Nvidia's new restrictions on foreign chip buyers and the Anthropic CEO's call for export controls; they are related topics but distinct happenings."
+  },
+  {
+   "a": "rss:3152c933d511d52d",
+   "b": "rss:bcab6afb7708bbb6",
+   "similarity": 0.6871,
+   "same_event": false,
+   "reason": "Article A covers smartwatch deals and Article B covers TV deals on Cyber Monday; these are different shopping roundups, not the same specific happening."
+  },
+  {
+   "a": "rss:3152c933d511d52d",
+   "b": "rss:7502a54e55aaa6e8",
+   "similarity": 0.6855,
+   "same_event": false,
+   "reason": "Both are shopping-deal roundups for Cyber Monday, but they cover different sets of products and sales rather than a single specific happening."
+  },
+  {
+   "a": "rss:270d6ff70ebca8cb",
+   "b": "rss:da9a5c3ce5c3cfdb",
+   "similarity": 0.6844,
+   "same_event": true,
+   "reason": "Both articles concern Jensen Huang's upcoming closed-door congressional testimony about China chip export and espionage concerns, so they cover the same scheduled happening."
+  },
+  {
+   "a": "guardian:a890d9dfc117fcd7",
+   "b": "rss:bcab6afb7708bbb6",
+   "similarity": 0.6799,
+   "same_event": false,
+   "reason": "Article A is a general roundup of Cyber Monday deals across many product categories, while Article B is a shopping post focused specifically on TV deals; neither describes the same specific happening."
+  },
+  {
+   "a": "nyt:c5fbf616f3cf6175",
+   "b": "rss:84ea72e0000e7e10",
+   "similarity": 0.6748,
+   "same_event": true,
+   "reason": "Both articles describe Jensen Huang's upcoming congressional testimony on Capitol Hill this week, the same hearing."
+  },
+  {
+   "a": "guardian:a890d9dfc117fcd7",
+   "b": "guardian:ab90b7aec958b941",
+   "similarity": 0.6727,
+   "same_event": false,
+   "reason": "Both are Cyber Monday shopping/deals roundups, but they cover different sales (UK deals versus US deals), so they are not reporting on the same happening."
+  },
+  {
+   "a": "guardian:a890d9dfc117fcd7",
+   "b": "rss:7502a54e55aaa6e8",
+   "similarity": 0.669,
+   "same_event": false,
+   "reason": "Both are Cyber Monday shopping/deals roundups, which are shopping content rather than news, and they describe different sets of deals with no shared specific happening."
+  },
+  {
+   "a": "guardian:fa737c9a1113c4e5",
+   "b": "rss:488ca0b5d1d3fc47",
+   "similarity": 0.6687,
+   "same_event": true,
+   "reason": "Both articles cover the same Spanish political development: the aftermath of an election in which Vox is positioned to join the next government with the Popular Party."
+  },
+  {
+   "a": "guardian:670bbd3cb6e85550",
+   "b": "rss:6427e41cfd68b140",
+   "similarity": 0.6683,
+   "same_event": true,
+   "reason": "Both articles cover Andy Burnham's comments urging Channel 4 to listen to critics and victims before deciding whether to air the Huw Edwards documentary, likely made during the same committee appearance."
+  },
+  {
+   "a": "rss:7502a54e55aaa6e8",
+   "b": "rss:a0344d00e7650d39",
+   "similarity": 0.6657,
+   "same_event": false,
+   "reason": "Both are Cyber Monday shopping/deal roundups, which are not news events, and they describe different promotional posts rather than one shared happening."
+  },
+  {
+   "a": "rss:730ec999f257bae5",
+   "b": "rss:ac535968a4adbc03",
+   "similarity": 0.6635,
+   "same_event": true,
+   "reason": "Both articles describe Nvidia's new compliance/export control measures to restrict foreign access to its chips ahead of Jensen Huang's congressional testimony, the same announcement."
+  },
+  {
+   "a": "rss:3152c933d511d52d",
+   "b": "rss:bf58f1a748492df7",
+   "similarity": 0.6601,
+   "same_event": false,
+   "reason": "Both are Cyber Monday shopping/deal roundups for different products (smartwatches versus iPads), and shopping posts are not news events, so they do not describe the same happening."
+  },
+  {
+   "a": "rss:d290abbbf86d0d81",
+   "b": "rss:f1849624f3eb7715",
+   "similarity": 0.6601,
+   "same_event": false,
+   "reason": "Article A covers the unveiling of nature-inspired Christmas decor, while Article B covers a separate event where Melania Trump hosted foster children and military families for holiday activities."
+  },
+  {
+   "a": "rss:3152c933d511d52d",
+   "b": "rss:9290a230c262d55a",
+   "similarity": 0.6587,
+   "same_event": false,
+   "reason": "Article A covers Cyber Monday smartwatch deals while Article B covers Cyber Monday TV deals; these are different shopping listings, not the same specific happening."
+  },
+  {
+   "a": "guardian:fa737c9a1113c4e5",
+   "b": "rss:f176fd4a9815811f",
+   "similarity": 0.6584,
+   "same_event": true,
+   "reason": "Both articles cover the same Spanish political shift, with Vox's growing role in government formation after S\u00e1nchez's exit and the PP-Vox outcome, so they likely report on one election aftermath."
+  },
+  {
+   "a": "rss:6e8a99a3a6d192dd",
+   "b": "rss:7502a54e55aaa6e8",
+   "similarity": 0.6486,
+   "same_event": false,
+   "reason": "Article A is a shopping/deals piece about Cyber Monday clothing discounts, and Article B is a live shopping deals roundup; neither reports a specific news happening, and the shopping content never matches a news article."
+  },
+  {
+   "a": "rss:bcab6afb7708bbb6",
+   "b": "rss:bf58f1a748492df7",
+   "similarity": 0.6484,
+   "same_event": false,
+   "reason": "Both are Cyber Monday shopping roundups for different products (TVs versus iPads), not reports on the same specific happening."
+  },
+  {
+   "a": "rss:7502a54e55aaa6e8",
+   "b": "rss:bf58f1a748492df7",
+   "similarity": 0.6465,
+   "same_event": false,
+   "reason": "Both are Cyber Monday shopping/deals posts, which never match a news article, and they cover different happenings: a broad multi-retailer deals roundup versus iPad-specific deals."
+  },
+  {
+   "a": "guardian:ab90b7aec958b941",
+   "b": "rss:bcab6afb7708bbb6",
+   "similarity": 0.6423,
+   "same_event": false,
+   "reason": "Both are Cyber Monday shopping roundups for different product categories (heated blankets and packing cubes versus TV deals), and shopping posts never match news articles."
+  },
+  {
+   "a": "guardian:a890d9dfc117fcd7",
+   "b": "rss:9290a230c262d55a",
+   "similarity": 0.6396,
+   "same_event": false,
+   "reason": "Both are shopping roundups for Cyber Monday deals, but they cover different products (general UK home and lifestyle items versus TV deals) and are not reporting on the same specific happening."
+  },
+  {
+   "a": "guardian:ab90b7aec958b941",
+   "b": "rss:7502a54e55aaa6e8",
+   "similarity": 0.6357,
+   "same_event": false,
+   "reason": "Both are shopping roundups for Cyber Monday deals, which are shopping posts rather than news about a specific happening, and they cover different product lists."
+  },
+  {
+   "a": "guardian:a890d9dfc117fcd7",
+   "b": "guardian:f87574c0930e056d",
+   "similarity": 0.6324,
+   "same_event": false,
+   "reason": "Both are Cyber Monday shopping/deals roundups, but they cover different sets of deals (UK products versus US durable products), so they are not the same happening."
+  },
+  {
+   "a": "guardian:77846fe43f7cb634",
+   "b": "guardian:a890d9dfc117fcd7",
+   "similarity": 0.6311,
+   "same_event": false,
+   "reason": "Both are Cyber Monday shopping/deals roundups, which are shopping posts rather than news about a specific happening, and they cover different product lists (plastic-free US deals versus UK Filter favourites)."
+  },
+  {
+   "a": "rss:9290a230c262d55a",
+   "b": "rss:bf58f1a748492df7",
+   "similarity": 0.6292,
+   "same_event": false,
+   "reason": "Article A is a shopping roundup of Cyber Monday TV deals and Article B is a shopping roundup of iPad deals; they are different shopping posts, not reports on the same specific happening."
+  },
+  {
+   "a": "rss:6e8a99a3a6d192dd",
+   "b": "rss:73e14debc6c44a3e",
+   "similarity": 0.6265,
+   "same_event": false,
+   "reason": "Article A is a shopping/deals piece about Cyber Monday clothing discounts, while Article B reports on overall Black Friday and Cyber Monday sales trends and affordability concerns, so they do not cover the same specific happening."
+  },
+  {
+   "a": "rss:bf58f1a748492df7",
+   "b": "rss:deca0555c52b460f",
+   "similarity": 0.6259,
+   "same_event": false,
+   "reason": "Both are shopping-deal roundups for different products (iPads versus streaming services) during Cyber Monday, not reports on the same specific happening."
+  },
+  {
+   "a": "guardian:ab90b7aec958b941",
+   "b": "rss:6e8a99a3a6d192dd",
+   "similarity": 0.6236,
+   "same_event": false,
+   "reason": "Both articles cover Cyber Monday shopping deals, but they are different shopping roundups (heated blankets and travel gear versus clothing sales), not reports on the same specific happening."
+  },
+  {
+   "a": "guardian:ab90b7aec958b941",
+   "b": "rss:2f9fbfa6c3c0da0c",
+   "similarity": 0.621,
+   "same_event": false,
+   "reason": "Article A is a general roundup of many Cyber Monday deals across US retailers, while Article B covers a specific Nordstrom Cyber Monday sale; these are shopping/deal content rather than the same specific news happening."
+  },
+  {
+   "a": "rss:169d9bec84cc5225",
+   "b": "rss:55f8e43975d08026",
+   "similarity": 0.621,
+   "same_event": false,
+   "reason": "Article A reports Nvidia's announcement of tightened export compliance programs ahead of Huang's congressional hearings, while Article B is an opinion piece on new reports of Chinese access to high-end chips and calls for congressional investigation; they are related but different happenings."
+  },
+  {
+   "a": "rss:2f9fbfa6c3c0da0c",
+   "b": "rss:6e8a99a3a6d192dd",
+   "similarity": 0.6188,
+   "same_event": false,
+   "reason": "Both are shopping/deal roundups for different retailers (Nordstrom vs. Macy's and Aerie), which are promotional content rather than reports on the same specific news happening."
+  },
+  {
+   "a": "rss:16f7d48d39f0a850",
+   "b": "rss:308b388e8942fe01",
+   "similarity": 0.6143,
+   "same_event": false,
+   "reason": "Article A covers Khanna's stock trading controversy tied to Jensen Huang's testimony and an alleged affair, while Article B reports a Georgetown analysis counting his total number of stock trades since January 2025; these are different happenings, though on the same broad topic."
+  },
+  {
+   "a": "rss:2338e5fdd5202a67",
+   "b": "rss:f1849624f3eb7715",
+   "similarity": 0.6076,
+   "same_event": false,
+   "reason": "Article A covers the unveiling of White House Christmas decorations, while Article B covers a separate event where Melania Trump hosted foster children and military families for holiday activities."
+  },
+  {
+   "a": "guardian:ab90b7aec958b941",
+   "b": "rss:3152c933d511d52d",
+   "similarity": 0.6048,
+   "same_event": false,
+   "reason": "Both are Cyber Monday shopping/deals roundups covering different products (heated blankets and sleep masks versus smartwatches), so they are not reporting on the same specific happening."
+  },
+  {
+   "a": "rss:55f8e43975d08026",
+   "b": "rss:730ec999f257bae5",
+   "similarity": 0.6042,
+   "same_event": false,
+   "reason": "Article A is an opinion piece on reports of Chinese access to high-end chips and calls for congressional investigation, while Article B reports on Nvidia's announcement of new compliance programs ahead of its executives' testimony; they are related topics but different happenings."
+  },
+  {
+   "a": "guardian:f87574c0930e056d",
+   "b": "rss:7502a54e55aaa6e8",
+   "similarity": 0.602,
+   "same_event": false,
+   "reason": "Both are Cyber Monday shopping roundups, which are deal/affiliate-style content rather than coverage of one specific news happening, and they cover different product lists."
+  },
+  {
+   "a": "guardian:a890d9dfc117fcd7",
+   "b": "rss:deca0555c52b460f",
+   "similarity": 0.6019,
+   "same_event": false,
+   "reason": "Both are shopping/deals roundups for Cyber Monday, which are shopping posts rather than news reporting on a specific happening, and they cover different products (home goods vs. streaming services)."
+  },
+  {
+   "a": "rss:7502a54e55aaa6e8",
+   "b": "rss:d302bc284d51b6e1",
+   "similarity": 0.5971,
+   "same_event": false,
+   "reason": "Both are Cyber Monday promotional roundups, but one covers retail product deals and the other covers sportsbook betting promo codes, so they are different happenings and Article B is a promotional post rather than news."
+  },
+  {
+   "a": "rss:3152c933d511d52d",
+   "b": "rss:6e8a99a3a6d192dd",
+   "similarity": 0.5968,
+   "same_event": false,
+   "reason": "Both are Cyber Monday shopping roundups, but one covers smartwatch deals and the other covers clothing deals; they are different shopping posts, not the same specific happening."
+  },
+  {
+   "a": "rss:3152c933d511d52d",
+   "b": "rss:a0344d00e7650d39",
+   "similarity": 0.5957,
+   "same_event": false,
+   "reason": "Article A is a shopping roundup of smartwatch deals, and Article B is a shopping post about laptop deals; they are different deal posts, not the same happening."
+  },
+  {
+   "a": "rss:a0344d00e7650d39",
+   "b": "rss:bcab6afb7708bbb6",
+   "similarity": 0.5955,
+   "same_event": false,
+   "reason": "Both are Cyber Monday shopping/deals posts, but one covers laptop deals and the other covers TV deals, so they are different happenings and shopping posts never match news articles."
+  },
+  {
+   "a": "guardian:ab90b7aec958b941",
+   "b": "rss:bf58f1a748492df7",
+   "similarity": 0.5944,
+   "same_event": false,
+   "reason": "Both are shopping/deal roundups for Cyber Monday, not reports on the same specific news happening; Article A covers general cheap deals while Article B covers iPad deals."
+  },
+  {
+   "a": "rss:3152c933d511d52d",
+   "b": "rss:deca0555c52b460f",
+   "similarity": 0.5941,
+   "same_event": false,
+   "reason": "Both are Cyber Monday shopping deal roundups, but for different products (smartwatches versus streaming services), so they cover different happenings and shopping posts never match news articles."
+  },
+  {
+   "a": "guardian:a890d9dfc117fcd7",
+   "b": "rss:bf58f1a748492df7",
+   "similarity": 0.5929,
+   "same_event": false,
+   "reason": "Both are Cyber Monday shopping deal roundups for different products (general UK products vs. iPads), and shopping posts never match a news article as the same event."
+  },
+  {
+   "a": "rss:a2e0259b451e9148",
+   "b": "rss:d4391988ce982164",
+   "similarity": 0.5925,
+   "same_event": false,
+   "reason": "Article A covers local impacts in rural England of the Iran war (e.g., disruptions at a military airfield), while Article B analyzes Iran's overland supply routes and a U.S. strategic shift; they are different happenings, though both relate to the broader Iran conflict."
+  },
+  {
+   "a": "guardian:8249a68f1fb5f668",
+   "b": "guardian:a890d9dfc117fcd7",
+   "similarity": 0.5909,
+   "same_event": false,
+   "reason": "Both are Guardian shopping roundups tied to Cyber Monday, but they are different deal guides with different products and no shared specific happening."
+  },
+  {
+   "a": "guardian:77846fe43f7cb634",
+   "b": "guardian:ab90b7aec958b941",
+   "similarity": 0.5892,
+   "same_event": false,
+   "reason": "Both are shopping/deals roundups for Cyber Monday, which never match a news article, and they cover different product selections."
+  },
+  {
+   "a": "guardian:ab90b7aec958b941",
+   "b": "rss:9290a230c262d55a",
+   "similarity": 0.5884,
+   "same_event": false,
+   "reason": "Both are shopping/deals roundups for Cyber Monday, which are shopping posts rather than news reports of a specific happening, and they cover different product categories."
+  },
+  {
+   "a": "guardian:f87574c0930e056d",
+   "b": "rss:bcab6afb7708bbb6",
+   "similarity": 0.5876,
+   "same_event": false,
+   "reason": "Both are shopping roundups for Cyber Monday deals, not reports on the same specific news happening, and shopping posts never match news articles."
+  },
+  {
+   "a": "guardian:a890d9dfc117fcd7",
+   "b": "rss:2f9fbfa6c3c0da0c",
+   "similarity": 0.5871,
+   "same_event": false,
+   "reason": "Article A is a UK shopping roundup of Cyber Monday deals across many retailers, while Article B covers Nordstrom's US Cyber Monday sale; these are different shopping promotions, not the same news event."
+  },
+  {
+   "a": "rss:0c2f858ec8b22644",
+   "b": "rss:a2d84c4c231b00fd",
+   "similarity": 0.5833,
+   "same_event": true,
+   "reason": "Both articles report on Scott Jennings' same comments suggesting 2028 hopefuls like Vance and Rubio should resign from the Trump administration to run."
+  },
+  {
+   "a": "guardian:a890d9dfc117fcd7",
+   "b": "rss:6e8a99a3a6d192dd",
+   "similarity": 0.583,
+   "same_event": false,
+   "reason": "Article A is a UK shopping roundup of Cyber Monday deals across many categories, while Article B covers US clothing deals at Macy's and Aerie; these are shopping posts about different sales rather than the same specific happening."
+  },
+  {
+   "a": "guardian:ab90b7aec958b941",
+   "b": "rss:d302bc284d51b6e1",
+   "similarity": 0.5794,
+   "same_event": false,
+   "reason": "Article A is a shopping roundup of Cyber Monday product deals, while Article B is a sportsbook promo code post; neither reports on the same specific happening."
+  },
+  {
+   "a": "rss:6e8a99a3a6d192dd",
+   "b": "rss:bf58f1a748492df7",
+   "similarity": 0.5786,
+   "same_event": false,
+   "reason": "Both articles are Cyber Monday shopping roundups for different products (clothing versus iPads), not reports on the same specific happening."
+  },
+  {
+   "a": "guardian:77846fe43f7cb634",
+   "b": "rss:7502a54e55aaa6e8",
+   "similarity": 0.5743,
+   "same_event": false,
+   "reason": "Both are shopping/deals roundups for Cyber Monday, which are not news reports of a specific happening, and they cover different product lists."
+  },
+  {
+   "a": "rss:61ca1622d6305317",
+   "b": "rss:f1849624f3eb7715",
+   "similarity": 0.5703,
+   "same_event": false,
+   "reason": "Article A covers the unveiling of the White House holiday decor theme, while Article B covers a separate event where Melania Trump hosted foster children and military families."
+  },
+  {
+   "a": "rss:a0344d00e7650d39",
+   "b": "rss:bf58f1a748492df7",
+   "similarity": 0.5689,
+   "same_event": false,
+   "reason": "Article A covers MacBook and laptop deals while Article B covers iPad deals; both are shopping roundups for Cyber Monday, not the same specific happening."
+  },
+  {
+   "a": "rss:1795904a9472c81d",
+   "b": "rss:90cdc7e604e4e458",
+   "similarity": 0.5683,
+   "same_event": false,
+   "reason": "Article A covers expert warnings about Cyber Monday scam risks following tech outages, while Article B is an opinion piece about concentrating government cybersecurity responsibilities, and they do not describe the same specific happening."
+  },
+  {
+   "a": "rss:bcab6afb7708bbb6",
+   "b": "rss:d302bc284d51b6e1",
+   "similarity": 0.5644,
+   "same_event": false,
+   "reason": "Article A is a shopping roundup of Cyber Monday TV deals, and Article B is a shopping/promo-code post for sportsbooks; neither reports on a specific shared happening, and shopping posts never match news articles."
+  },
+  {
+   "a": "guardian:f87574c0930e056d",
+   "b": "rss:9290a230c262d55a",
+   "similarity": 0.5641,
+   "same_event": false,
+   "reason": "Both are shopping/deals roundups for Cyber Monday, which are not news reports of a specific happening, so they do not describe the same event."
+  },
+  {
+   "a": "guardian:ab90b7aec958b941",
+   "b": "rss:deca0555c52b460f",
+   "similarity": 0.5604,
+   "same_event": false,
+   "reason": "Both are Cyber Monday shopping/deals roundups covering different products (heated blankets and packing cubes versus streaming subscriptions), and shopping posts are not news events."
+  },
+  {
+   "a": "rss:6e8a99a3a6d192dd",
+   "b": "rss:bcab6afb7708bbb6",
+   "similarity": 0.5554,
+   "same_event": false,
+   "reason": "Article A covers Cyber Monday clothing deals and Article B covers Cyber Monday TV deals, which are different shopping promotions rather than the same happening."
+  },
+  {
+   "a": "guardian:ab90b7aec958b941",
+   "b": "guardian:f87574c0930e056d",
+   "similarity": 0.555,
+   "same_event": false,
+   "reason": "Both are shopping-deal roundups for Cyber Monday, which are not news events, and they cover different product selections, so they do not describe the same happening."
+  },
+  {
+   "a": "rss:73e14debc6c44a3e",
+   "b": "rss:7502a54e55aaa6e8",
+   "similarity": 0.5546,
+   "same_event": false,
+   "reason": "Article A reports on Black Friday sales trends and consumer spending data, while Article B is a shopping deals roundup for Cyber Monday, which is not a news report on the same happening."
+  },
+  {
+   "a": "guardian:a890d9dfc117fcd7",
+   "b": "rss:3152c933d511d52d",
+   "similarity": 0.5521,
+   "same_event": false,
+   "reason": "Both are Cyber Monday shopping/deals roundups, but they cover different products and retailers and are not reporting on the same specific happening."
+  },
+  {
+   "a": "rss:2f9fbfa6c3c0da0c",
+   "b": "rss:3152c933d511d52d",
+   "similarity": 0.5472,
+   "same_event": false,
+   "reason": "Article A covers Nordstrom's Cyber Monday apparel and fashion sale, while Article B covers smartwatch deals from various retailers, so they are different shopping posts about separate happenings."
+  },
+  {
+   "a": "rss:b7d70f93f101087c",
+   "b": "rss:bcab6afb7708bbb6",
+   "similarity": 0.5472,
+   "same_event": false,
+   "reason": "Both are shopping roundup posts about different Cyber Monday deals (headphones versus TV), not reports on the same specific happening."
+  },
+  {
+   "a": "guardian:a890d9dfc117fcd7",
+   "b": "rss:b7d70f93f101087c",
+   "similarity": 0.5469,
+   "same_event": false,
+   "reason": "Both are Cyber Monday shopping/deals roundups, but they cover different products and sales rather than the same specific happening."
+  },
+  {
+   "a": "rss:1795904a9472c81d",
+   "b": "rss:7502a54e55aaa6e8",
+   "similarity": 0.5466,
+   "same_event": false,
+   "reason": "Article A covers expert warnings about Cyber Monday scam risks after tech outages, while Article B is a shopping deals roundup, which is not a news event."
+  },
+  {
+   "a": "rss:2f9fbfa6c3c0da0c",
+   "b": "rss:7502a54e55aaa6e8",
+   "similarity": 0.5454,
+   "same_event": false,
+   "reason": "Article A covers Nordstrom's Cyber Monday deals, while Article B is a roundup of Cyber Monday deals from multiple retailers; these are shopping/deal posts rather than reports on the same specific happening."
+  },
+  {
+   "a": "guardian:78abb8bea19001f7",
+   "b": "nyt:c5fbf616f3cf6175",
+   "similarity": 0.5445,
+   "same_event": false,
+   "reason": "Article A is a broad US politics live blog covering multiple events including Democrats' Senate leader vote, while Article B focuses specifically on Jensen Huang's upcoming congressional testimony; they overlap on the Nvidia hearings but are not the same specific event."
+  },
+  {
+   "a": "rss:a0344d00e7650d39",
+   "b": "rss:deca0555c52b460f",
+   "similarity": 0.5433,
+   "same_event": false,
+   "reason": "Both are Cyber Monday shopping/deals posts covering different products (laptops versus streaming subscriptions), not the same specific news happening."
+  },
+  {
+   "a": "rss:1795904a9472c81d",
+   "b": "rss:73e14debc6c44a3e",
+   "similarity": 0.5401,
+   "same_event": false,
+   "reason": "Article A covers cybersecurity risks and scam warnings for Cyber Monday, while Article B reports on Black Friday and Cyber Monday sales figures and consumer spending; they are different happenings despite the shared shopping-holiday topic."
+  },
+  {
+   "a": "nyt:c5fbf616f3cf6175",
+   "b": "rss:55f8e43975d08026",
+   "similarity": 0.54,
+   "same_event": true,
+   "reason": "Both articles concern the same congressional scrutiny of how advanced Nvidia chips reached China, with Article A previewing Huang's testimony and Article B commenting on the investigation prompted by new reports."
+  },
+  {
+   "a": "rss:56329842c35bef72",
+   "b": "rss:9f426499c012758e",
+   "similarity": 0.5381,
+   "same_event": false,
+   "reason": "Article A is about Israel authorizing foreign peacekeepers for Gaza, while Article B is about Trump urging Israel not to strike Iran; these are different happenings."
+  },
+  {
+   "a": "guardian:f87574c0930e056d",
+   "b": "rss:3152c933d511d52d",
+   "similarity": 0.5364,
+   "same_event": false,
+   "reason": "Both are Cyber Monday shopping/deals roundups, which are affiliate-style shopping content rather than reporting on one specific news happening, and they cover different products."
+  },
+  {
+   "a": "guardian:ab90b7aec958b941",
+   "b": "rss:a0344d00e7650d39",
+   "similarity": 0.5359,
+   "same_event": false,
+   "reason": "Article A is a roundup of cheap Cyber Monday deals on various products, while Article B is about laptop deals, specifically MacBook Neo; they describe different shopping happenings and not a single shared event."
+  },
+  {
+   "a": "rss:73e14debc6c44a3e",
+   "b": "rss:bf58f1a748492df7",
+   "similarity": 0.5343,
+   "same_event": false,
+   "reason": "Article A reports on overall Black Friday and Cyber Monday sales trends and consumer spending, while Article B is a shopping deals roundup for iPads, which is not the same happening."
+  },
+  {
+   "a": "guardian:a890d9dfc117fcd7",
+   "b": "rss:d302bc284d51b6e1",
+   "similarity": 0.5335,
+   "same_event": false,
+   "reason": "Article A is a UK shopping roundup of Cyber Monday product deals, while Article B is a US sportsbook promo-code post; these are shopping/promo content about different things, not the same happening."
+  },
+  {
+   "a": "guardian:77846fe43f7cb634",
+   "b": "rss:bcab6afb7708bbb6",
+   "similarity": 0.533,
+   "same_event": false,
+   "reason": "Both are shopping/deals roundup posts for Cyber Monday, but they cover different products (plastic-free goods versus TVs) and are not reporting on the same specific happening."
+  },
+  {
+   "a": "rss:2f9fbfa6c3c0da0c",
+   "b": "rss:d302bc284d51b6e1",
+   "similarity": 0.5326,
+   "same_event": false,
+   "reason": "Article A is a shopping/deals post about Nordstrom's Cyber Monday sale, while Article B is a sportsbook promo code post; both are shopping-type promos about different offers, not the same news happening."
+  },
+  {
+   "a": "rss:3152c933d511d52d",
+   "b": "rss:d302bc284d51b6e1",
+   "similarity": 0.532,
+   "same_event": false,
+   "reason": "Article A is a Cyber Monday smartwatch shopping deals roundup, while Article B is a Cyber Monday sportsbook promo codes post; they are different shopping/promo posts about unrelated products and do not cover the same happening."
+  },
+  {
+   "a": "rss:6e8a99a3a6d192dd",
+   "b": "rss:a0344d00e7650d39",
+   "similarity": 0.5292,
+   "same_event": false,
+   "reason": "Article A covers Cyber Monday clothing deals at Macy's and Aerie, while Article B covers Cyber Monday laptop deals on MacBooks; these are different shopping deal posts, not the same happening."
+  },
+  {
+   "a": "rss:6e8a99a3a6d192dd",
+   "b": "rss:deca0555c52b460f",
+   "similarity": 0.5283,
+   "same_event": false,
+   "reason": "Both are Cyber Monday shopping deal roundups, but for different products (clothing versus streaming services), so they are not the same specific happening."
+  },
+  {
+   "a": "rss:9290a230c262d55a",
+   "b": "rss:d302bc284d51b6e1",
+   "similarity": 0.5278,
+   "same_event": false,
+   "reason": "Article A is a shopping roundup of Cyber Monday TV deals, while Article B is a sportsbook promo code post; they cover different happenings and neither is a news event."
+  },
+  {
+   "a": "rss:d302bc284d51b6e1",
+   "b": "rss:deca0555c52b460f",
+   "similarity": 0.527,
+   "same_event": false,
+   "reason": "Article A is a sportsbook promo code post for Cyber Monday betting bonuses, while Article B is about Cyber Monday streaming service discounts; they are different shopping deals, not the same event."
+  },
+  {
+   "a": "rss:7502a54e55aaa6e8",
+   "b": "rss:b7d70f93f101087c",
+   "similarity": 0.5249,
+   "same_event": false,
+   "reason": "Both are Cyber Monday shopping deal roundups, which are shopping posts rather than news about a single specific happening, and they cover different products and retailers."
+  },
+  {
+   "a": "guardian:78abb8bea19001f7",
+   "b": "rss:84ea72e0000e7e10",
+   "similarity": 0.5236,
+   "same_event": false,
+   "reason": "Article A is a broad live blog about Congress's return, covering Nvidia hearings alongside Democrats' Senate leader vote, while Article B focuses specifically on Jensen Huang's split-screen appearance at Capitol Hill hearings versus the GTC conference; they overlap on the Huang hearings but are not reporting the same specific happening."
+  },
+  {
+   "a": "rss:9290a230c262d55a",
+   "b": "rss:a0344d00e7650d39",
+   "similarity": 0.5227,
+   "same_event": false,
+   "reason": "Article A is a shopping roundup of TV deals and Article B is a shopping roundup of laptop deals; they are different deal posts, not reporting on the same happening."
+  },
+  {
+   "a": "nyt:c5fbf616f3cf6175",
+   "b": "rss:730ec999f257bae5",
+   "similarity": 0.5218,
+   "same_event": true,
+   "reason": "Both articles concern Jensen Huang's upcoming congressional testimony about how Nvidia chips reached China, and Article B's compliance-program announcement is a follow-up reaction to that same situation."
+  },
+  {
+   "a": "guardian:a890d9dfc117fcd7",
+   "b": "rss:a0344d00e7650d39",
+   "similarity": 0.5182,
+   "same_event": false,
+   "reason": "Article A is a shopping roundup of UK Cyber Monday deals across many products, while Article B is a US-focused post about laptop deals; neither describes the same specific happening."
+  },
+  {
+   "a": "guardian:ab90b7aec958b941",
+   "b": "rss:73e14debc6c44a3e",
+   "similarity": 0.5164,
+   "same_event": false,
+   "reason": "Article A is a shopping deals roundup, which never matches a news article, and Article B reports on Black Friday and Cyber Monday sales trends, a different happening."
+  },
+  {
+   "a": "rss:9a5a83c1854efccb",
+   "b": "rss:d62e0dbbaa72515e",
+   "similarity": 0.5163,
+   "same_event": false,
+   "reason": "Article A is about Xi Jinping's purges making Chinese officials fearful of governing, while Article B is about Kim Jong Un's state visit to China; these are different happenings despite both involving Xi."
+  },
+  {
+   "a": "nyt:c5fbf616f3cf6175",
+   "b": "rss:351d9e8639c6763c",
+   "similarity": 0.5153,
+   "same_event": false,
+   "reason": "Article A covers Huang's upcoming congressional testimony about advanced chips reaching China, while Article B covers Rep. Khanna's denial about knowing of allegations before his wife's family trust sold Nvidia shares, which is a different happening."
+  },
+  {
+   "a": "guardian:77846fe43f7cb634",
+   "b": "rss:6e8a99a3a6d192dd",
+   "similarity": 0.5133,
+   "same_event": false,
+   "reason": "Both are Cyber Monday shopping/deals posts, which never match a news article, and they cover different products (plastic-free goods vs. clothing) rather than the same happening."
+  },
+  {
+   "a": "rss:351d9e8639c6763c",
+   "b": "rss:84ea72e0000e7e10",
+   "similarity": 0.5118,
+   "same_event": false,
+   "reason": "Article A covers Rep. Ro Khanna denying prior knowledge of allegations before a family trust's Nvidia share sale, while Article B covers Jensen Huang's upcoming Capitol Hill hearings and the Nvidia GTC conference; these are different happenings, though related."
+  },
+  {
+   "a": "guardian:77846fe43f7cb634",
+   "b": "rss:73e14debc6c44a3e",
+   "similarity": 0.5117,
+   "same_event": false,
+   "reason": "Article A is a shopping guide of plastic-free product deals, which is a shopping post, while Article B reports on Black Friday and Cyber Monday sales trends and spending data; they are different happenings."
+  },
+  {
+   "a": "nyt:08474c89615a51e1",
+   "b": "rss:9a5a83c1854efccb",
+   "similarity": 0.5103,
+   "same_event": false,
+   "reason": "Article A covers Kim Jong-un's trip to China and Xi's diplomatic leverage, while Article B covers Xi's purges and their effect on Chinese officials' willingness to act; these are different happenings."
+  },
+  {
+   "a": "rss:2f9fbfa6c3c0da0c",
+   "b": "rss:a0344d00e7650d39",
+   "similarity": 0.5099,
+   "same_event": false,
+   "reason": "Article A promotes Nordstrom's Cyber Monday sale on fashion items, while Article B promotes laptop deals; these are different shopping promotions, not the same happening."
+  },
+  {
+   "a": "rss:16f7d48d39f0a850",
+   "b": "rss:84ea72e0000e7e10",
+   "similarity": 0.5069,
+   "same_event": false,
+   "reason": "Article A focuses on Rep. Ro Khanna's stock trading controversy and his denial about Huang's affair, while Article B covers Jensen Huang's congressional hearing and the Nvidia GTC conference clash; they are related but describe different happenings."
+  },
+  {
+   "a": "nyt:c5fbf616f3cf6175",
+   "b": "rss:270d6ff70ebca8cb",
+   "similarity": 0.5063,
+   "same_event": true,
+   "reason": "Both articles concern Nvidia CEO Jensen Huang's upcoming congressional testimony about advanced chips reaching China, with Article B reporting a change to the format of the same scheduled closed-door testimony."
+  },
+  {
+   "a": "rss:06c2547b59868b1a",
+   "b": "rss:2f9fbfa6c3c0da0c",
+   "similarity": 0.5058,
+   "same_event": false,
+   "reason": "Article A is a Kate Spade Outlet Cyber Monday shopping promotion and Article B is a Nordstrom Cyber Monday sale roundup; both are retail deal posts about different sales, not the same news happening."
+  },
+  {
+   "a": "guardian:f87574c0930e056d",
+   "b": "rss:deca0555c52b460f",
+   "similarity": 0.5048,
+   "same_event": false,
+   "reason": "Both are Cyber Monday shopping/deals roundups for different products (durable goods vs. streaming services), not reporting on the same specific happening."
+  },
+  {
+   "a": "guardian:ab90b7aec958b941",
+   "b": "rss:4b86d2745e832b0a",
+   "similarity": 0.5043,
+   "same_event": false,
+   "reason": "Article A is a roundup of Cyber Monday shopping deals on household goods, while Article B is a promotional post for a sports betting app's promo code; they describe different happenings."
+  },
+  {
+   "a": "rss:06c2547b59868b1a",
+   "b": "rss:6e8a99a3a6d192dd",
+   "similarity": 0.5042,
+   "same_event": false,
+   "reason": "Article A is a shopping deals post for Kate Spade Outlet, and Article B is a shopping roundup of Cyber Monday clothing deals at Macy's and Aerie; these are different deal listings, not the same happening."
+  },
+  {
+   "a": "rss:2f9fbfa6c3c0da0c",
+   "b": "rss:4b86d2745e832b0a",
+   "similarity": 0.5026,
+   "same_event": false,
+   "reason": "Article A is a Nordstrom Cyber Monday shopping deals post and Article B is an Underdog betting promo code post; they are different shopping/promotional items, not the same news event."
+  },
+  {
+   "a": "rss:33a60a27ec53a6a1",
+   "b": "rss:dd8e96fce1eae15f",
+   "similarity": 0.5026,
+   "same_event": false,
+   "reason": "Article A covers SpaceX disputing a Washington Post report on Iran's use of Starlink, while Article B covers a US strike on an Iranian sea drone in the Strait of Hormuz; these are different happenings."
+  },
+  {
+   "a": "rss:b7d70f93f101087c",
+   "b": "rss:deca0555c52b460f",
+   "similarity": 0.5025,
+   "same_event": false,
+   "reason": "Article A is a shopping post about Cyber Monday headphone deals, and Article B covers Cyber Monday streaming service deals; these are different deal roundups, not the same specific happening."
+  },
+  {
+   "a": "rss:0d44ffbed4021e29",
+   "b": "rss:16f7d48d39f0a850",
+   "similarity": 0.5019,
+   "same_event": false,
+   "reason": "Article A covers Rep. Randy Fine's call for harsh penalties and a House GOP vote on stock trading limits, while Article B covers the controversy over Rep. Ro Khanna's own stock trades and his comments on Jensen Huang; these are different happenings, though both touch on congressional stock trading."
+  },
+  {
+   "a": "rss:2f9fbfa6c3c0da0c",
+   "b": "rss:bcab6afb7708bbb6",
+   "similarity": 0.5019,
+   "same_event": false,
+   "reason": "Article A covers Nordstrom's Cyber Monday apparel and fashion deals, while Article B covers Cyber Monday TV deals from various retailers, which are different shopping listings rather than the same happening."
+  },
+  {
+   "a": "rss:1795904a9472c81d",
+   "b": "rss:6e8a99a3a6d192dd",
+   "similarity": 0.5014,
+   "same_event": false,
+   "reason": "Article A covers security experts warning about Cyber Monday scam risks after tech outages, while Article B is a shopping deals roundup of clothing discounts, which is a different happening."
+  },
+  {
+   "a": "rss:2f9fbfa6c3c0da0c",
+   "b": "rss:73e14debc6c44a3e",
+   "similarity": 0.5009,
+   "same_event": false,
+   "reason": "Article A is a shopping/deals promotion for Nordstrom's Cyber Monday sale, while Article B reports on overall Black Friday and Cyber Monday sales trends and consumer spending, which are different happenings."
+  },
+  {
+   "a": "rss:351d9e8639c6763c",
+   "b": "rss:da9a5c3ce5c3cfdb",
+   "similarity": 0.5007,
+   "same_event": false,
+   "reason": "Article A concerns Rep. Ro Khanna denying prior knowledge of allegations before a family trust sold Nvidia shares, while Article B concerns congressional committees planning to question Jensen Huang about espionage and chip export allegations; these are different happenings."
+  },
+  {
+   "a": "rss:6e8a99a3a6d192dd",
+   "b": "rss:9290a230c262d55a",
+   "similarity": 0.5002,
+   "same_event": false,
+   "reason": "Both are Cyber Monday shopping deal roundups, but one covers clothing deals and the other covers TV deals, so they are different happenings and shopping posts never match news articles."
+  },
+  {
+   "a": "guardian:f87574c0930e056d",
+   "b": "rss:b7d70f93f101087c",
+   "similarity": 0.5001,
+   "same_event": false,
+   "reason": "Both are shopping/deals roundups for Cyber Monday, not reports on a single specific news happening, so they cannot be the same event."
+  }
+ ],
+ "guard_splits": [
+  {
+   "article": "nyt:0edbb241f799f884",
+   "against": "rss:1358b13c8c982386",
+   "similarity": 0.4087,
+   "article_headline": "The New York Times: Spain Swings Right, and Europe Wonders if a Wave Is Building",
+   "against_headline": "BBC News: Who are Spain's People's Party and what do they stand for?"
+  },
+  {
+   "article": "rss:c5503ee24be34dc5",
+   "against": "nyt:6942c7e309fd781b",
+   "similarity": 0.4426,
+   "article_headline": "NBC News: Spain\u2019s right triumphs, cheering Trump and sending shock waves across Europe",
+   "against_headline": "The New York Times: Spain\u2019s Far Right Weighs Joining Coalition, and S\u00e1nchez Quits as Socialist Chief"
+  },
+  {
+   "article": "rss:270d6ff70ebca8cb",
+   "against": "rss:55f8e43975d08026",
+   "similarity": 0.1475,
+   "article_headline": "NewsNation: Jensen Huang will now testify in classified interview",
+   "against_headline": "Wall Street Journal: Opinion | Nvidia and Failing U.S. Export Controls"
+  },
+  {
+   "article": "rss:da9a5c3ce5c3cfdb",
+   "against": "rss:ac535968a4adbc03",
+   "similarity": 0.2739,
+   "article_headline": "The Hill: Congress must Ignore memes and ask tough questions of Jensen Huang",
+   "against_headline": "NBC News: Nvidia to restrict foreign chip buyers, as Anthropic CEO calls for export controls"
+  },
+  {
+   "article": "rss:84ea72e0000e7e10",
+   "against": "rss:ac535968a4adbc03",
+   "similarity": 0.3237,
+   "article_headline": "NewsNation: Huang faces split-screen moment in Washington with hearings, Nvidia conference",
+   "against_headline": "NBC News: Nvidia to restrict foreign chip buyers, as Anthropic CEO calls for export controls"
+  },
+  {
+   "article": "nyt:c5fbf616f3cf6175",
+   "against": "rss:169d9bec84cc5225",
+   "similarity": 0.4679,
+   "article_headline": "The New York Times: Jensen Huang in the Hot Seat",
+   "against_headline": "The Hill: Nvidia tightens export control programs amid national security scandal"
+  }
+ ]
 }
