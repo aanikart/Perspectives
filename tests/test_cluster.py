@@ -96,6 +96,61 @@ def test_guard_keeps_tight_group():
     assert cluster.guard_chaining([0, 1, 2], emb, 0.5) == ([0, 1, 2], [])
 
 
+def test_guard_split_records_the_failing_pair():
+    # A~B 0.98, B~C 0.6-ish, A vs C low: C is split off, and the split names A (its worst match).
+    emb = cluster.normalize([[1, 0, 0], [0.9, 0.44, 0], [0.2, 0.98, 0]])
+    kept, splits = cluster.guard_chaining([0, 1, 2], emb, 0.5)
+    assert sorted(kept) == [0, 1]
+    assert [(s["index"], s["against"]) for s in splits] == [(2, 0)]
+    assert splits[0]["similarity"] < 0.5
+
+
+def test_guard_never_leaves_a_pair_below_low():
+    rng = np.random.default_rng(0)
+    emb = cluster.normalize(rng.normal(size=(12, 5)) + np.array([3, 0, 0, 0, 0]))
+    kept, _ = cluster.guard_chaining(list(range(12)), emb, 0.8)
+    if len(kept) > 2:
+        assert (emb[kept] @ emb[kept].T).min() >= 0.8
+
+
+def test_cluster_articles_needs_no_database():
+    arts = [dict(a) for a in FIX["articles"]
+            if a["id"].startswith(("rail-", "bread-")) and a["id"] != "rail-nypost-old"]
+    result, emb = cluster.cluster_articles(arts, fake_embedder)
+    names = sorted(sorted(arts[i]["id"] for i in g) for g in result.groups)
+    assert ["rail-bbc", "rail-fox", "rail-nbc"] in names and ["bread-vox"] in names
+    assert emb.shape[0] == len(arts)
+
+
+def test_guard_splits_recorded_with_article_ids(db_path):
+    run(db_path)
+    conn = sqlite3.connect(db_path)
+    rows = conn.execute("SELECT article_id, against_article_id, similarity FROM cluster_splits").fetchall()
+    assert len(rows) == 1
+    art, against, sim = rows[0]
+    assert {art, against} == {"chain-wsj", "chain-csm"} and sim < 0.5
+
+
+def test_llm_verdicts_and_splits_saved_with_reasons(db_path):
+    def check(a, b, usage):
+        return cluster.SameEvent(same_event=True, reason="Both report the same rate decision.")
+
+    run(db_path, llm_check=True, check_pair=check)
+    conn = sqlite3.connect(db_path)
+    rows = conn.execute("SELECT article_a, article_b, same_event, reason, similarity FROM cluster_checks").fetchall()
+    assert len(rows) == 1
+    a, b, same, reason, sim = rows[0]
+    assert {a, b} == {"rates-fed", "rates-ecb"} and same == 1
+    assert reason == "Both report the same rate decision." and 0.5 <= sim < 0.7
+    assert conn.execute("SELECT COUNT(*) FROM cluster_splits").fetchone()[0] == 1  # the chain
+
+
+def test_llm_no_answer_saved_as_null(db_path):
+    run(db_path, llm_check=True, check_pair=lambda a, b, u: None)
+    conn = sqlite3.connect(db_path)
+    assert conn.execute("SELECT same_event, reason FROM cluster_checks").fetchall() == [(None, None)]
+
+
 def test_stories_saved_with_counts(db_path):
     stats = run(db_path)
     conn = sqlite3.connect(db_path)
@@ -105,7 +160,7 @@ def test_stories_saved_with_counts(db_path):
     assert stats["stories"] == len(rows) == 7
     assert stats["single_article_stories"] == 4
     assert stats["multi_outlet_stories"] == 3 and stats["all_three_sides"] == 1
-    rail = next(r for r in rows.values() if r["n_articles"] == 3)
+    rail = next(r for r in rows.values() if r["rep_article_id"].startswith("rail-"))
     assert rail["headline"] in {a["title"] for a in FIX["articles"] if a["id"].startswith("rail-")}
     assert (rail["n_outlets"], rail["n_left"], rail["n_center"], rail["n_right"]) == (3, 1, 1, 1)
     assert rail["first_published"] == "2026-11-30T09:00:00+00:00"
@@ -130,10 +185,10 @@ def test_llm_call_cap_respected():
     emb = cluster.normalize([[1, k, 0, 0], [1, 0, k, 0], [1, 0, 0, k]])
     arts = [{"id": str(i), "outlet": "X", "title": "t", "published_at": "x"} for i in range(3)]
     calls = []
-    groups, stats = cluster.group(arts, emb, llm_check=True, max_llm_calls=2,
-                                  check_pair=lambda a, b, u: calls.append(1) or False)
-    assert len(calls) == 2 and stats["llm_cap_hit"]
-    assert sorted(map(len, groups)) == [1, 1, 1]
+    result = cluster.group(arts, emb, llm_check=True, max_llm_calls=2,
+                           check_pair=lambda a, b, u: calls.append(1) or False)
+    assert len(calls) == 2 and result.stats["llm_cap_hit"]
+    assert sorted(map(len, result.groups)) == [1, 1, 1]
 
 
 def test_llm_same_event_uses_cluster_check_prompt(monkeypatch):
@@ -145,7 +200,8 @@ def test_llm_same_event_uses_cluster_check_prompt(monkeypatch):
 
     monkeypatch.setattr(cluster.llm, "call_json", fake_call_json)
     a, b = FIX["articles"][0], FIX["articles"][1]
-    assert cluster.llm_same_event(a, b, llm.Usage()) is True
+    verdict = cluster.llm_same_event(a, b, llm.Usage())
+    assert verdict.same_event is True and verdict.reason == "Same vote."
     assert seen["prompt"] == "cluster_check" and seen["model"] == "claude-haiku-5-5"
     assert seen["vars"]["title_a"] == a["title"] and seen["vars"]["outlet_b"] == b["outlet"]
 

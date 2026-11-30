@@ -17,14 +17,22 @@ How it works:
 6. Chaining guard: A~B and B~C could pull A and C into one story even when A and C are
    unrelated. So every pair inside a story must be at least related (similarity >= LOW).
    While a pair isn't, the article least similar to the story's centroid is split off into
-   its own story.
+   its own story. This is strict on purpose: a wrong merge is worse than a missed one for
+   this app (a looser "match the main article" rule was tried and rejected; see
+   docs/design_decisions.md).
 7. Save `stories` and `story_articles`, plus how many outlets per side covered each story.
    Outlet lean is only counted for display; it is never used to group or drop articles.
+   Every LLM verdict (with its reason) goes to `cluster_checks`, and every article the guard
+   takes out goes to `cluster_splits`, so each grouping decision can be explained.
+
+`cluster_articles()` does steps 2-6 without touching the database (used by the evaluation);
+`run()` adds steps 1 and 7.
 
 Articles from the same outlet may be grouped (e.g. a live blog and a report on the same event).
 """
 import argparse
 import logging
+from dataclasses import dataclass, field
 from datetime import datetime, timedelta, timezone
 from typing import Callable
 
@@ -37,7 +45,9 @@ from pipeline.ratings import BUCKETS, load_ratings
 log = logging.getLogger("pipeline.cluster")
 
 Embedder = Callable[[list[str]], np.ndarray]   # texts -> one vector per text
-PairCheck = Callable[[dict, dict, llm.Usage], "bool | None"]
+# A pair check returns a SameEvent (verdict + reason), None (no valid answer), or a plain bool
+# (handy in tests; stored with an empty reason).
+PairCheck = Callable[[dict, dict, llm.Usage], "SameEvent | bool | None"]
 
 
 # ---------- embedding ----------
@@ -70,14 +80,20 @@ class SameEvent(BaseModel):
     reason: str
 
 
-def llm_same_event(a: dict, b: dict, usage: llm.Usage) -> bool | None:
-    """Ask the cheap model whether two articles report the same event. None = no valid answer."""
-    answer = llm.call_json(
+def llm_same_event(a: dict, b: dict, usage: llm.Usage) -> "SameEvent | None":
+    """Ask the cheap model whether two articles report the same event.
+    Returns the verdict with its reason, or None if there was no valid answer."""
+    return llm.call_json(
         "cluster_check",
         {"outlet_a": a["outlet"], "title_a": a["title"], "abstract_a": a.get("abstract") or "",
          "outlet_b": b["outlet"], "title_b": b["title"], "abstract_b": b.get("abstract") or ""},
         SameEvent, config.MODEL_CHEAP, usage)
-    return None if answer is None else answer.same_event
+
+
+def as_verdict(answer) -> "SameEvent | None":
+    if answer is None or isinstance(answer, SameEvent):
+        return answer
+    return SameEvent(same_event=bool(answer), reason="")
 
 
 # ---------- grouping ----------
@@ -101,21 +117,33 @@ def centroid(vectors: np.ndarray) -> np.ndarray:
     return c / np.linalg.norm(c)
 
 
-def guard_chaining(members: list[int], emb: np.ndarray, low: float) -> tuple[list[int], list[int]]:
+def guard_chaining(members: list[int], emb: np.ndarray, low: float) -> tuple[list[int], list[dict]]:
     """Split off members until every pair in the group has similarity >= low.
-    Returns (kept members, split-off members). Each split-off member becomes its own story."""
-    kept, split = list(members), []
+    Returns (kept members, splits). Each split is {index, against, similarity}: the article
+    taken out, the member it matched least, and that similarity. Each split-off article
+    becomes its own story."""
+    kept, splits = list(members), []
     while len(kept) > 2 and (emb[kept] @ emb[kept].T).min() < low:
-        sims = emb[kept] @ centroid(emb[kept])
-        split.append(kept.pop(int(np.argmin(sims))))
-    return kept, split
+        out = kept.pop(int(np.argmin(emb[kept] @ centroid(emb[kept]))))
+        sims_to_rest = emb[kept] @ emb[out]
+        worst = int(np.argmin(sims_to_rest))
+        splits.append({"index": out, "against": kept[worst], "similarity": float(sims_to_rest[worst])})
+    return kept, splits
+
+
+@dataclass
+class ClusterResult:
+    groups: list[list[int]]                             # article indexes per story
+    stats: dict
+    verdicts: list[dict] = field(default_factory=list)  # every LLM check: a, b, similarity, same_event, reason
+    splits: list[dict] = field(default_factory=list)    # every guard split: article, against, similarity
 
 
 def group(articles: list[dict], emb: np.ndarray, *, low: float = config.CLUSTER_LOW,
           high: float = config.CLUSTER_HIGH, llm_check: bool = False,
           check_pair: PairCheck = llm_same_event, max_llm_calls: int = config.CLUSTER_MAX_LLM_CALLS,
-          usage: llm.Usage | None = None) -> tuple[list[list[int]], dict]:
-    """Group article indexes into stories. Returns (list of groups, stats)."""
+          usage: llm.Usage | None = None) -> ClusterResult:
+    """Group article indexes into stories, given normalized embeddings. No database access."""
     usage = usage if usage is not None else llm.Usage()
     n = len(articles)
     sims = emb @ emb.T
@@ -132,6 +160,7 @@ def group(articles: list[dict], emb: np.ndarray, *, low: float = config.CLUSTER_
              "split_by_guard": 0}
 
     uf = UnionFind(n)
+    verdicts: list[dict] = []
     for i, j in high_pairs:
         uf.union(i, j)
 
@@ -146,23 +175,39 @@ def group(articles: list[dict], emb: np.ndarray, *, low: float = config.CLUSTER_
                             max_llm_calls)
                 break
             stats["llm_calls"] += 1
-            verdict = check_pair(articles[i], articles[j], usage)
+            verdict = as_verdict(check_pair(articles[i], articles[j], usage))
+            verdicts.append({"a": articles[i]["id"], "b": articles[j]["id"],
+                             "similarity": round(float(sims[i, j]), 4),
+                             "same_event": None if verdict is None else verdict.same_event,
+                             "reason": None if verdict is None else verdict.reason})
             if verdict is None:
                 stats["llm_failures"] += 1   # no answer -> don't merge
-            elif verdict:
+            elif verdict.same_event:
                 stats["llm_merges"] += 1
                 uf.union(i, j)
 
-    components: dict[int, list[int]] = {}
+    roots: dict[int, list[int]] = {}
     for i in range(n):
-        components.setdefault(uf.find(i), []).append(i)
-    groups = []
-    for members in components.values():
-        kept, split = guard_chaining(members, emb, low)
-        stats["split_by_guard"] += len(split)
+        roots.setdefault(uf.find(i), []).append(i)
+    groups, splits = [], []
+    for members in roots.values():
+        kept, s = guard_chaining(members, emb, low)
         groups.append(kept)
-        groups += [[s] for s in split]
-    return groups, stats
+        groups += [[x["index"]] for x in s]
+        splits += [{"article": articles[x["index"]]["id"], "against": articles[x["against"]]["id"],
+                    "similarity": round(x["similarity"], 4)} for x in s]
+    stats["split_by_guard"] = len(splits)
+    return ClusterResult(groups, stats, verdicts, splits)
+
+
+def cluster_articles(articles: list[dict], embedder: Embedder | None = None, **kw):
+    """Embed and group a list of articles ({id, outlet, title, abstract, ...}). No database
+    access: the evaluation calls this on frozen data. Returns (ClusterResult, embeddings)."""
+    if articles:
+        emb = normalize((embedder or minilm_embedder)([article_text(a) for a in articles]))
+    else:
+        emb = np.zeros((0, 1))
+    return group(articles, emb, **kw), emb
 
 
 # ---------- building and saving stories ----------
@@ -206,14 +251,15 @@ def run(*, now: datetime | None = None, db_path=None, embedder: Embedder | None 
     since = (now - timedelta(hours=config.FEED_WINDOW_HOURS)).isoformat()
     db.init_db(db_path)
     articles = db.articles_published_between(since, now.isoformat(), db_path)
-    if articles:
-        emb = normalize((embedder or minilm_embedder)([article_text(a) for a in articles]))
-    else:
-        emb = np.zeros((0, 1))
-    groups, stats = group(articles, emb, llm_check=llm_check, check_pair=check_pair,
-                          max_llm_calls=max_llm_calls, usage=usage)
-    stories, links = build_stories(articles, emb, groups, run_id, load_ratings())
+    result, emb = cluster_articles(articles, embedder, llm_check=llm_check, check_pair=check_pair,
+                                   max_llm_calls=max_llm_calls, usage=usage)
+    stats = result.stats
+    stories, links = build_stories(articles, emb, result.groups, run_id, load_ratings())
     db.replace_stories(stories, links, db_path)
+    db.save_cluster_log(run_id, result.verdicts, result.splits, db_path)
+    for s in result.splits:
+        log.info("guard split %s off (similarity %.3f to %s, below CLUSTER_LOW)",
+                 s["article"], s["similarity"], s["against"])
 
     stats["stories"] = len(stories)
     stats["single_article_stories"] = sum(s["n_articles"] == 1 for s in stories)

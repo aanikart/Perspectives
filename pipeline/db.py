@@ -42,6 +42,22 @@ CREATE TABLE IF NOT EXISTS story_articles (
     similarity_to_centroid REAL NOT NULL,
     PRIMARY KEY (story_id, article_id)
 );
+-- Every borderline "same event?" LLM check, with the model's reason (appended per run).
+CREATE TABLE IF NOT EXISTS cluster_checks (
+    run_id      TEXT NOT NULL,
+    article_a   TEXT NOT NULL,
+    article_b   TEXT NOT NULL,
+    similarity  REAL NOT NULL,
+    same_event  INTEGER,          -- 1 / 0, NULL = no valid answer (not merged)
+    reason      TEXT
+);
+-- Every article the chaining guard took out of a story because some pair scored below CLUSTER_LOW.
+CREATE TABLE IF NOT EXISTS cluster_splits (
+    run_id             TEXT NOT NULL,
+    article_id         TEXT NOT NULL,  -- the article split off into its own story
+    against_article_id TEXT NOT NULL,  -- the remaining member it matched least
+    similarity         REAL NOT NULL   -- between those two
+);
 -- Token usage and estimated cost of every LLM step, per run.
 CREATE TABLE IF NOT EXISTS llm_usage (
     run_id        TEXT NOT NULL,
@@ -127,6 +143,24 @@ def replace_stories(stories: list[dict], links: list[dict], db_path: Path | str 
             conn.executemany(
                 "INSERT INTO story_articles (story_id, article_id, similarity_to_centroid) "
                 "VALUES (:story_id, :article_id, :similarity_to_centroid)", links)
+    finally:
+        conn.close()
+
+
+def save_cluster_log(run_id: str, verdicts: list[dict], splits: list[dict],
+                     db_path: Path | str | None = None) -> None:
+    """Append this run's LLM verdicts (with reasons) and guard splits."""
+    conn = connect(db_path)
+    try:
+        with conn:
+            conn.executemany(
+                "INSERT INTO cluster_checks (run_id, article_a, article_b, similarity, same_event, reason) "
+                "VALUES (?, ?, ?, ?, ?, ?)",
+                [(run_id, v["a"], v["b"], v["similarity"],
+                  None if v["same_event"] is None else int(v["same_event"]), v["reason"]) for v in verdicts])
+            conn.executemany(
+                "INSERT INTO cluster_splits (run_id, article_id, against_article_id, similarity) VALUES (?, ?, ?, ?)",
+                [(run_id, s["article"], s["against"], s["similarity"]) for s in splits])
     finally:
         conn.close()
 

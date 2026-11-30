@@ -86,7 +86,9 @@ def default_client():
     """One real Anthropic client per process (only created when a call is actually made)."""
     global _client
     if _client is None:
-        _client = anthropic.Anthropic(api_key=config.ANTHROPIC_API_KEY)
+        _client = anthropic.Anthropic(api_key=config.ANTHROPIC_API_KEY,
+                                      timeout=config.LLM_TIMEOUT_SECONDS,
+                                      max_retries=config.LLM_MAX_RETRIES)
     return _client
 
 

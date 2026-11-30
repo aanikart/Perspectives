@@ -128,3 +128,33 @@ def test_missing_key_skips_without_client(monkeypatch, caplog):
     monkeypatch.setattr(config, "ANTHROPIC_API_KEY", "")
     assert llm.call_json("cluster_check", VARS, SameEvent, config.MODEL_CHEAP, llm.Usage()) is None
     assert "not set" in caplog.text
+
+
+def test_client_has_short_timeout(monkeypatch):
+    """A hung request must not stall a run: the client gets a short timeout (no network here)."""
+    seen = {}
+
+    class FakeAnthropic:
+        def __init__(self, **kw):
+            seen.update(kw)
+
+    monkeypatch.setattr(llm, "_client", None)
+    monkeypatch.setattr(llm.anthropic, "Anthropic", FakeAnthropic)
+    llm.default_client()
+    assert seen["timeout"] == llm.config.LLM_TIMEOUT_SECONDS == 60
+    assert seen["max_retries"] == 2
+
+
+def test_timeout_returns_none(monkeypatch, caplog):
+    import httpx2
+
+    class Hangs:
+        class messages:
+            @staticmethod
+            def create(**kw):
+                raise llm.anthropic.APITimeoutError(httpx2.Request("POST", "https://api.anthropic.com/v1/messages"))
+
+    from pipeline.cluster import SameEvent
+    assert llm.call_json("cluster_check", {k: "x" for k in ("outlet_a", "title_a", "abstract_a",
+                         "outlet_b", "title_b", "abstract_b")}, SameEvent, "claude-haiku-5-5",
+                         llm.Usage(), client=Hangs()) is None

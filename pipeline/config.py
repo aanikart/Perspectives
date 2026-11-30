@@ -45,3 +45,7 @@ PRICES_PER_MTOK = {
     "claude-sonnet-5-5": (2.00, 10.00),
 }
 LLM_MAX_TOKENS = 512
+# Per-request timeout for LLM calls, in seconds. The SDK default (10 minutes, retried twice)
+# let one hung request stall a whole run for ~30 minutes; a short yes/no check never needs that.
+LLM_TIMEOUT_SECONDS = 60
+LLM_MAX_RETRIES = 2

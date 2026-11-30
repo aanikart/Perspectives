@@ -1,0 +1,2309 @@
+{
+ "mode": "on",
+ "date": "2026-11-30T20:38:15+00:00",
+ "low": 0.5,
+ "high": 0.7,
+ "stats": {
+  "articles": 156,
+  "pairs_high": 35,
+  "pairs_borderline": 138,
+  "pairs_low": 11917,
+  "llm_calls": 116,
+  "llm_merges": 11,
+  "llm_failures": 0,
+  "llm_cap_hit": false,
+  "split_by_guard": 3
+ },
+ "total_llm_verdicts": 116,
+ "pairs": [
+  {
+   "id_a": "rss:dc36cbd0969619c6",
+   "outlet_a": "The Hill",
+   "headline_a": "\u2018Punishment worse than death\u2019 \u2014 the torturous reality of lethal injection",
+   "id_b": "rss:a22e64454523635f",
+   "outlet_b": "NBC News",
+   "headline_b": "2026 Rockefeller Center Christmas Tree Arrives in New York City",
+   "same_event": "no",
+   "cosine": -0.1015,
+   "band": "low",
+   "predicted": "no",
+   "llm_asked": false,
+   "llm": null
+  },
+  {
+   "id_a": "rss:3152c933d511d52d",
+   "outlet_a": "NBC News",
+   "headline_a": "Cyber Monday smartwatch deals: Get Apple, Samsung and Garmin and more up to $300 off",
+   "id_b": "rss:bcab6afb7708bbb6",
+   "outlet_b": "New York Post",
+   "headline_b": "Best Cyber Monday TV deals we found out of thousands on the internet: Samsung, Sony, more",
+   "same_event": "no",
+   "cosine": 0.6871,
+   "band": "borderline",
+   "predicted": "no",
+   "llm_asked": true,
+   "llm": {
+    "same_event": false,
+    "reason": "Article A covers Cyber Monday smartwatch deals while Article B covers Cyber Monday TV deals, which are different shopping roundups rather than the same specific happening."
+   }
+  },
+  {
+   "id_a": "rss:8677c773c8641a56",
+   "outlet_a": "Wall Street Journal",
+   "headline_a": "Venezuelans Sour on Trump\u2019s Post-Maduro Strategy",
+   "id_b": "rss:71f4a30a6eb47ff8",
+   "outlet_b": "New York Post",
+   "headline_b": "Congo Ebola death toll exceeds 6K as health workers endure attacks",
+   "same_event": "no",
+   "cosine": 0.1418,
+   "band": "low",
+   "predicted": "no",
+   "llm_asked": false,
+   "llm": null
+  },
+  {
+   "id_a": "rss:0c2f858ec8b22644",
+   "outlet_a": "The Hill",
+   "headline_a": "Jennings: 2028 hopefuls like Vance, Rubio should resign from Trump administration",
+   "id_b": "rss:a2d84c4c231b00fd",
+   "outlet_b": "HuffPost",
+   "headline_b": "Scott Jennings Delivers Blunt 2028 Advice To JD Vance And Marco Rubio: 'I Will Say This...'",
+   "same_event": "yes",
+   "cosine": 0.5833,
+   "band": "borderline",
+   "predicted": "yes",
+   "llm_asked": true,
+   "llm": {
+    "same_event": true,
+    "reason": "Both articles report on Scott Jennings' same comments suggesting 2028 hopefuls like Vance and Rubio should resign from the Trump administration to run."
+   }
+  },
+  {
+   "id_a": "guardian:670bbd3cb6e85550",
+   "outlet_a": "The Guardian",
+   "headline_a": "Burnham urges Channel 4 to listen to Huw Edwards documentary critics before taking decision on airing \u2013 as it happened",
+   "id_b": "rss:6427e41cfd68b140",
+   "outlet_b": "BBC News",
+   "headline_b": "PM says Channel 4 must 'listen carefully' to abuse victims over Huw Edwards film",
+   "same_event": "yes",
+   "cosine": 0.6683,
+   "band": "borderline",
+   "predicted": "yes",
+   "llm_asked": true,
+   "llm": {
+    "same_event": true,
+    "reason": "Both articles report the same remarks by the PM (Andy Burnham) urging Channel 4 to listen to critics and abuse victims before deciding whether to air the Huw Edwards documentary."
+   }
+  },
+  {
+   "id_a": "rss:9f426499c012758e",
+   "outlet_a": "NewsNation",
+   "headline_a": "Trump says Israel shouldn't strike Iran until new government forms",
+   "id_b": "rss:ed17aa83d1cbdb7e",
+   "outlet_b": "The Hill",
+   "headline_b": "Trump says Israel should form government before new strikes on Iran: Axios",
+   "same_event": "yes",
+   "cosine": 0.8453,
+   "band": "high",
+   "predicted": "yes",
+   "llm_asked": false,
+   "llm": null
+  },
+  {
+   "id_a": "rss:b476f8de440dded1",
+   "outlet_a": "BBC News",
+   "headline_a": "Spain's right wing seeks coalition as PM resigns as party leader over election loss",
+   "id_b": "rss:f176fd4a9815811f",
+   "outlet_b": "Fox News",
+   "headline_b": "Spain's shift to the right sets the stage for Europe's 2027 election battles",
+   "same_event": "yes",
+   "cosine": 0.6276,
+   "band": "borderline",
+   "predicted": "yes",
+   "llm_asked": false,
+   "llm": null
+  },
+  {
+   "id_a": "rss:72d697f951652922",
+   "outlet_a": "BBC News",
+   "headline_a": "Should I fix my energy bill? Four things to consider as prices soar",
+   "id_b": "rss:a627593d13baf2e7",
+   "outlet_b": "National Review",
+   "headline_b": "A Ban on Drug Ads Is Bad for Your Health",
+   "same_event": "no",
+   "cosine": 0.1343,
+   "band": "low",
+   "predicted": "no",
+   "llm_asked": false,
+   "llm": null
+  },
+  {
+   "id_a": "rss:e471e8c13e63466c",
+   "outlet_a": "National Review",
+   "headline_a": "Mamdani vs. Amazon",
+   "id_b": "rss:f6574214e0a95ee9",
+   "outlet_b": "Washington Times",
+   "headline_b": "Can't get no satisfaction: Only 18% of Americans happy about direction of country",
+   "same_event": "no",
+   "cosine": -0.023,
+   "band": "low",
+   "predicted": "no",
+   "llm_asked": false,
+   "llm": null
+  },
+  {
+   "id_a": "rss:34747658f0c56b36",
+   "outlet_a": "Wall Street Journal",
+   "headline_a": "Saudi Arabia Announces $136 Billion in Energy, Industry and Mining Deals",
+   "id_b": "rss:b66147c3d86c3be4",
+   "outlet_b": "BBC News",
+   "headline_b": "One England player - who makes Opta's team of the autumn?",
+   "same_event": "no",
+   "cosine": -0.0672,
+   "band": "low",
+   "predicted": "no",
+   "llm_asked": false,
+   "llm": null
+  },
+  {
+   "id_a": "rss:4b86d2745e832b0a",
+   "outlet_a": "Fox News",
+   "headline_a": "Underdog Promo Code FOXNEWS: New Users Grab a $50 Bonus on Cyber Monday",
+   "id_b": "rss:2b2ee5f37dd6c022",
+   "outlet_b": "NBC News",
+   "headline_b": "Virginia school district will reopen following abrupt closure over child abuse screening",
+   "same_event": "no",
+   "cosine": -0.0518,
+   "band": "low",
+   "predicted": "no",
+   "llm_asked": false,
+   "llm": null
+  },
+  {
+   "id_a": "guardian:8249a68f1fb5f668",
+   "outlet_a": "The Guardian",
+   "headline_a": "The 28 best household essentials worth stocking up on this Cyber Monday",
+   "id_b": "rss:d302bc284d51b6e1",
+   "outlet_b": "Fox News",
+   "headline_b": "Best Cyber Monday Sportsbook Promo Codes: $2000+ Up for Grabs for New Users",
+   "same_event": "no",
+   "cosine": 0.381,
+   "band": "low",
+   "predicted": "no",
+   "llm_asked": false,
+   "llm": null
+  },
+  {
+   "id_a": "rss:cbcdb772d84ca69a",
+   "outlet_a": "HuffPost",
+   "headline_a": "\u2018He Doesn\u2019t Give A F**k\u2019: Critics Trash Trump Over \u2018Pathetic\u2019 Reply To Bombshell Report",
+   "id_b": "rss:3965195ff994389a",
+   "outlet_b": "The Hill",
+   "headline_b": "We are living in an age of real-life Bond villains",
+   "same_event": "no",
+   "cosine": 0.1339,
+   "band": "low",
+   "predicted": "no",
+   "llm_asked": false,
+   "llm": null
+  },
+  {
+   "id_a": "rss:614bb5529241aa15",
+   "outlet_a": "Washington Times",
+   "headline_a": "Jace Yarbrough flipped a Dem-held House seat. Now he's rallying GOP to hang tough on immigration",
+   "id_b": "rss:dd41dfef1f9aff4c",
+   "outlet_b": "National Review",
+   "headline_b": "Britain\u2019s Abortion Warning for America",
+   "same_event": "no",
+   "cosine": 0.1562,
+   "band": "low",
+   "predicted": "no",
+   "llm_asked": false,
+   "llm": null
+  },
+  {
+   "id_a": "rss:41c145b3ef78c976",
+   "outlet_a": "Fox News",
+   "headline_a": "Ex-NFL star criticizes 49ers' Kyle Juszczyk for airing out vulgarity directed at wife with reporters",
+   "id_b": "rss:55f8e43975d08026",
+   "outlet_b": "Wall Street Journal",
+   "headline_b": "Opinion | Nvidia and Failing U.S. Export Controls",
+   "same_event": "no",
+   "cosine": -0.0212,
+   "band": "low",
+   "predicted": "no",
+   "llm_asked": false,
+   "llm": null
+  },
+  {
+   "id_a": "guardian:f87574c0930e056d",
+   "outlet_a": "The Guardian",
+   "headline_a": "The 25 best US Cyber Monday deals on durable products you\u2019ll own for life",
+   "id_b": "rss:2f9fbfa6c3c0da0c",
+   "outlet_b": "New York Post",
+   "headline_b": "The North Star of savings: Nordstrom\u2019s Cyber Monday deals hit up to $100 off UGG, Edikted, more",
+   "same_event": "no",
+   "cosine": 0.4324,
+   "band": "low",
+   "predicted": "no",
+   "llm_asked": false,
+   "llm": null
+  },
+  {
+   "id_a": "rss:3062e547fa4f2a54",
+   "outlet_a": "Fox News",
+   "headline_a": "Crying Alabama fans who went viral during Iron Bowl shut down rumors they're from New Jersey",
+   "id_b": "rss:9a5a83c1854efccb",
+   "outlet_b": "Wall Street Journal",
+   "headline_b": "Xi Jinping Has Made His Government Afraid to Govern",
+   "same_event": "no",
+   "cosine": -0.0718,
+   "band": "low",
+   "predicted": "no",
+   "llm_asked": false,
+   "llm": null
+  },
+  {
+   "id_a": "rss:dcaaebdad01b8e1d",
+   "outlet_a": "Washington Examiner",
+   "headline_a": "Biden flouted USAID guidance against pressuring Big Tech on \u2018misinformation,\u2019 records show",
+   "id_b": "rss:cf3925380c537ddb",
+   "outlet_b": "Fox News",
+   "headline_b": "BetMGM Bonus Code FOXNEWS Offers $1500 First Bet Cover on Cyber Monday",
+   "same_event": "no",
+   "cosine": 0.1124,
+   "band": "low",
+   "predicted": "no",
+   "llm_asked": false,
+   "llm": null
+  },
+  {
+   "id_a": "rss:73e14debc6c44a3e",
+   "outlet_a": "The Hill",
+   "headline_a": "Black Friday sales up despite affordability concerns",
+   "id_b": "rss:1358b13c8c982386",
+   "outlet_b": "BBC News",
+   "headline_b": "Who are Spain's People's Party and what do they stand for?",
+   "same_event": "no",
+   "cosine": -0.0731,
+   "band": "low",
+   "predicted": "no",
+   "llm_asked": false,
+   "llm": null
+  },
+  {
+   "id_a": "rss:c173e4027cb66d89",
+   "outlet_a": "Fox News",
+   "headline_a": "Bill Maher, Jim Norton decry Mamdani's 'stupid' city-run grocery store idea, say capitalism critics are 'fake'",
+   "id_b": "rss:4a67135c61a31638",
+   "outlet_b": "Vox",
+   "headline_b": "Why online gamblers are obsessed with table tennis",
+   "same_event": "no",
+   "cosine": 0.2425,
+   "band": "low",
+   "predicted": "no",
+   "llm_asked": false,
+   "llm": null
+  },
+  {
+   "id_a": "rss:270d6ff70ebca8cb",
+   "outlet_a": "NewsNation",
+   "headline_a": "Jensen Huang will now testify in classified interview",
+   "id_b": "nyt:ee11d794cae402de",
+   "outlet_b": "The New York Times",
+   "headline_b": "A Twist on \u2018The Truman Show\u2019 Shocks Denmark Into Debate Over TV Bullying",
+   "same_event": "no",
+   "cosine": 0.1676,
+   "band": "low",
+   "predicted": "no",
+   "llm_asked": false,
+   "llm": null
+  },
+  {
+   "id_a": "rss:083770ec0c771078",
+   "outlet_a": "Washington Times",
+   "headline_a": "Estonia shuts Russian border over sabotage allegations",
+   "id_b": "rss:ef44c3d3af5213e7",
+   "outlet_b": "NBC News",
+   "headline_b": "Estonia shuts border with Russia as Europe toughens response to Kremlin aggression",
+   "same_event": "yes",
+   "cosine": 0.8599,
+   "band": "high",
+   "predicted": "yes",
+   "llm_asked": false,
+   "llm": null
+  },
+  {
+   "id_a": "rss:3af1fc42362c76ad",
+   "outlet_a": "Washington Times",
+   "headline_a": "French ex-President Sarkozy convicted of criminal conspiracy in appeal over Libyan campaign funding",
+   "id_b": "rss:3152c933d511d52d",
+   "outlet_b": "NBC News",
+   "headline_b": "Cyber Monday smartwatch deals: Get Apple, Samsung and Garmin and more up to $300 off",
+   "same_event": "no",
+   "cosine": -0.0613,
+   "band": "low",
+   "predicted": "no",
+   "llm_asked": false,
+   "llm": null
+  },
+  {
+   "id_a": "rss:c50ce4daecd00a21",
+   "outlet_a": "Washington Times",
+   "headline_a": "'Justice reform' has town grappling with parole of man who viciously killed 18-year-old Cathy Pelto",
+   "id_b": "rss:a9c68daf497138d6",
+   "outlet_b": "NewsNation",
+   "headline_b": "AI shopping assistants promise savings. Are they worth the cost?",
+   "same_event": "no",
+   "cosine": -0.0641,
+   "band": "low",
+   "predicted": "no",
+   "llm_asked": false,
+   "llm": null
+  },
+  {
+   "id_a": "guardian:78abb8bea19001f7",
+   "outlet_a": "The Guardian",
+   "headline_a": "Congress returns ahead of Nvidia hearings and Democrats\u2019 vote for Senate leader \u2013 US politics live",
+   "id_b": "rss:d0350cacd7668db5",
+   "outlet_b": "HuffPost",
+   "headline_b": "New York Senate Leader Andrea Stewart-Cousins, First Woman In The Role, Dies At 76",
+   "same_event": "no",
+   "cosine": 0.2412,
+   "band": "low",
+   "predicted": "no",
+   "llm_asked": false,
+   "llm": null
+  },
+  {
+   "id_a": "rss:6e8a99a3a6d192dd",
+   "outlet_a": "New York Post",
+   "headline_a": "Retail therapy on a budget \u2014 Cyber Monday clothing deals hit 80% off at Macy\u2019s, Aerie, more",
+   "id_b": "rss:a4fa5d718a97a21c",
+   "outlet_b": "NewsNation",
+   "headline_b": "Apple changes repair policy for cracked iPhone Duo screens",
+   "same_event": "no",
+   "cosine": 0.1961,
+   "band": "low",
+   "predicted": "no",
+   "llm_asked": false,
+   "llm": null
+  },
+  {
+   "id_a": "rss:76e294daaa7738f4",
+   "outlet_a": "BBC News",
+   "headline_a": "Cold, snow and ice more likely according to Met Office winter forecast",
+   "id_b": "rss:cac1815ca582fb6a",
+   "outlet_b": "Vox",
+   "headline_b": "Will we ever see another game like GTA VI?",
+   "same_event": "no",
+   "cosine": 0.0116,
+   "band": "low",
+   "predicted": "no",
+   "llm_asked": false,
+   "llm": null
+  },
+  {
+   "id_a": "rss:5cf8b2687591e6a1",
+   "outlet_a": "NewsNation",
+   "headline_a": "Fort Hood shooter in court to fight scheduled execution",
+   "id_b": "rss:a83d0c34089d51d5",
+   "outlet_b": "NBC News",
+   "headline_b": "Fort Hood shooter is in court asking to delay his death sentence",
+   "same_event": "yes",
+   "cosine": 0.8168,
+   "band": "high",
+   "predicted": "yes",
+   "llm_asked": false,
+   "llm": null
+  },
+  {
+   "id_a": "rss:1fe1d3d63373b90a",
+   "outlet_a": "BBC News",
+   "headline_a": "BBC Sound of 2027: Meet your new favourite artists",
+   "id_b": "guardian:8249a68f1fb5f668",
+   "outlet_b": "The Guardian",
+   "headline_b": "The 28 best household essentials worth stocking up on this Cyber Monday",
+   "same_event": "no",
+   "cosine": 0.2335,
+   "band": "low",
+   "predicted": "no",
+   "llm_asked": false,
+   "llm": null
+  },
+  {
+   "id_a": "rss:16f7d48d39f0a850",
+   "outlet_a": "The Hill",
+   "headline_a": "5 things to know about Ro Khanna\u2019s stock trading controversy",
+   "id_b": "rss:1d9ec0d33c54c19d",
+   "outlet_b": "Washington Examiner",
+   "headline_b": "Randy Fine floats death penalty for lawmakers found guilty of insider stock trading",
+   "same_event": "yes",
+   "cosine": 0.3584,
+   "band": "low",
+   "predicted": "no",
+   "llm_asked": false,
+   "llm": null
+  },
+  {
+   "id_a": "rss:c95e32a809b4f558",
+   "outlet_a": "National Review",
+   "headline_a": "A U.K.-EU Reset Is Bad News for the Special Relationship",
+   "id_b": "nyt:08474c89615a51e1",
+   "outlet_b": "The New York Times",
+   "headline_b": "Why Is Kim Jong-un Going to China, and What\u2019s in It for Xi?",
+   "same_event": "no",
+   "cosine": 0.1795,
+   "band": "low",
+   "predicted": "no",
+   "llm_asked": false,
+   "llm": null
+  },
+  {
+   "id_a": "rss:b331f5acf8172ea9",
+   "outlet_a": "Fox News",
+   "headline_a": "New Mexico State Police nab pregnant inmate on the run for days after allegedly hijacking corrections vehicle",
+   "id_b": "rss:391006895af446d2",
+   "outlet_b": "New York Post",
+   "headline_b": "Dax Shepard confesses he and Kristen Bell sleep in separate beds",
+   "same_event": "no",
+   "cosine": 0.119,
+   "band": "low",
+   "predicted": "no",
+   "llm_asked": false,
+   "llm": null
+  },
+  {
+   "id_a": "rss:169d9bec84cc5225",
+   "outlet_a": "The Hill",
+   "headline_a": "Nvidia tightens export control programs amid national security scandal",
+   "id_b": "rss:730ec999f257bae5",
+   "outlet_b": "Washington Examiner",
+   "headline_b": "Nvidia announces new national security compliance programs ahead of Huang\u2019s congressional testimony",
+   "same_event": "yes",
+   "cosine": 0.7275,
+   "band": "high",
+   "predicted": "no",
+   "llm_asked": false,
+   "llm": null
+  },
+  {
+   "id_a": "nyt:0edbb241f799f884",
+   "outlet_a": "The New York Times",
+   "headline_a": "Spain Swings Right, and Europe Wonders if a Wave Is Building",
+   "id_b": "rss:c5503ee24be34dc5",
+   "outlet_b": "NBC News",
+   "headline_b": "Spain\u2019s right triumphs, cheering Trump and sending shock waves across Europe",
+   "same_event": "yes",
+   "cosine": 0.748,
+   "band": "high",
+   "predicted": "yes",
+   "llm_asked": false,
+   "llm": null
+  },
+  {
+   "id_a": "guardian:109a9cf344b3df88",
+   "outlet_a": "The Guardian",
+   "headline_a": "US energy projects are getting dirtier as House considers fast-track approvals",
+   "id_b": "rss:09feb12ecf96b871",
+   "outlet_b": "Vox",
+   "headline_b": "Anti-trans parents tell the Supreme Court to give them a right that no one else has",
+   "same_event": "no",
+   "cosine": -0.1327,
+   "band": "low",
+   "predicted": "no",
+   "llm_asked": false,
+   "llm": null
+  },
+  {
+   "id_a": "rss:06c2547b59868b1a",
+   "outlet_a": "Fox News",
+   "headline_a": "Kate Spade Outlet Cyber Monday deals include crossbody bags and totes starting at just $25",
+   "id_b": "rss:6e8a99a3a6d192dd",
+   "outlet_b": "New York Post",
+   "headline_b": "Retail therapy on a budget \u2014 Cyber Monday clothing deals hit 80% off at Macy\u2019s, Aerie, more",
+   "same_event": "no",
+   "cosine": 0.5042,
+   "band": "borderline",
+   "predicted": "no",
+   "llm_asked": true,
+   "llm": {
+    "same_event": false,
+    "reason": "Article A is a shopping deals post for Kate Spade Outlet, and Article B is a shopping roundup for clothing deals at Macy's and Aerie; they cover different retailers and are not reporting on the same specific happening."
+   }
+  },
+  {
+   "id_a": "rss:33a60a27ec53a6a1",
+   "outlet_a": "HuffPost",
+   "headline_a": "SpaceX Claims Report Iran Used Starlink To Attack U.S. Forces Is 'Patently False'",
+   "id_b": "rss:8ddb0bf8fc713448",
+   "outlet_b": "NewsNation",
+   "headline_b": "SpaceX pushes back on reports that Iran used Starlink to attack US",
+   "same_event": "yes",
+   "cosine": 0.8183,
+   "band": "high",
+   "predicted": "yes",
+   "llm_asked": false,
+   "llm": null
+  },
+  {
+   "id_a": "rss:61ca1622d6305317",
+   "outlet_a": "The Hill",
+   "headline_a": "Melania Trump unveils White House holiday theme: See the photos",
+   "id_b": "rss:d290abbbf86d0d81",
+   "outlet_b": "Washington Times",
+   "headline_b": "Melania Trump showcases nature-inspired White House Christmas decor",
+   "same_event": "yes",
+   "cosine": 0.7681,
+   "band": "high",
+   "predicted": "yes",
+   "llm_asked": false,
+   "llm": null
+  },
+  {
+   "id_a": "nyt:6942c7e309fd781b",
+   "outlet_a": "The New York Times",
+   "headline_a": "Spain\u2019s Far Right Weighs Joining Coalition, and S\u00e1nchez Quits as Socialist Chief",
+   "id_b": "rss:78a37cd5e1e339c6",
+   "outlet_b": "New York Post",
+   "headline_b": "Kobe Bryant\u2019s widow Vanessa reveals real reason LeBron James didn\u2019t attend late NBA star\u2019s funeral",
+   "same_event": "no",
+   "cosine": 0.0551,
+   "band": "low",
+   "predicted": "no",
+   "llm_asked": false,
+   "llm": null
+  },
+  {
+   "id_a": "rss:2f9fbfa6c3c0da0c",
+   "outlet_a": "New York Post",
+   "headline_a": "The North Star of savings: Nordstrom\u2019s Cyber Monday deals hit up to $100 off UGG, Edikted, more",
+   "id_b": "rss:488ca0b5d1d3fc47",
+   "outlet_b": "Wall Street Journal",
+   "headline_b": "Conservatives Win Spanish Elections, Clearing Path to Government With Hard-Right",
+   "same_event": "no",
+   "cosine": -0.133,
+   "band": "low",
+   "predicted": "no",
+   "llm_asked": false,
+   "llm": null
+  },
+  {
+   "id_a": "rss:eec02f9c848a2940",
+   "outlet_a": "Fox News",
+   "headline_a": "Colorado giving Deion Sanders a fifth season, amid $25 million buyout. But, the Coach Prime honeymoon is over",
+   "id_b": "guardian:077e74ad319431ba",
+   "outlet_b": "The Guardian",
+   "headline_b": "The making of Yassir Zabiri: how Racing Santander found La Liga\u2019s latest sensation",
+   "same_event": "no",
+   "cosine": 0.1446,
+   "band": "low",
+   "predicted": "no",
+   "llm_asked": false,
+   "llm": null
+  },
+  {
+   "id_a": "rss:b7d70f93f101087c",
+   "outlet_a": "New York Post",
+   "headline_a": "Sound the savings: The best Cyber Monday headphone deals worth listening to",
+   "id_b": "rss:bf58f1a748492df7",
+   "outlet_b": "NBC News",
+   "headline_b": "The best iPad deals to shop during Cyber Monday",
+   "same_event": "no",
+   "cosine": 0.4833,
+   "band": "low",
+   "predicted": "no",
+   "llm_asked": false,
+   "llm": null
+  },
+  {
+   "id_a": "rss:84ea72e0000e7e10",
+   "outlet_a": "NewsNation",
+   "headline_a": "Huang faces split-screen moment in Washington with hearings, Nvidia conference",
+   "id_b": "rss:73e14debc6c44a3e",
+   "outlet_b": "The Hill",
+   "headline_b": "Black Friday sales up despite affordability concerns",
+   "same_event": "no",
+   "cosine": 0.0131,
+   "band": "low",
+   "predicted": "no",
+   "llm_asked": false,
+   "llm": null
+  },
+  {
+   "id_a": "rss:6d432a0a0ef7bbf1",
+   "outlet_a": "BBC News",
+   "headline_a": "Two men plead guilty to burglary at home of William and Catherine",
+   "id_b": "rss:da9a5c3ce5c3cfdb",
+   "outlet_b": "The Hill",
+   "headline_b": "Congress must Ignore memes and ask tough questions of Jensen Huang",
+   "same_event": "no",
+   "cosine": 0.0382,
+   "band": "low",
+   "predicted": "no",
+   "llm_asked": false,
+   "llm": null
+  },
+  {
+   "id_a": "rss:3cc91971c6ffb4bf",
+   "outlet_a": "NewsNation",
+   "headline_a": "Taliban erases women and girls' names in Afghanistan: Refugee",
+   "id_b": "rss:3a779e5f4164776f",
+   "outlet_b": "HuffPost",
+   "headline_b": "Storm Briefly Exposes One Of Trump's Biggest Public Sore Spots",
+   "same_event": "no",
+   "cosine": 0.1467,
+   "band": "low",
+   "predicted": "no",
+   "llm_asked": false,
+   "llm": null
+  },
+  {
+   "id_a": "guardian:8249a68f1fb5f668",
+   "outlet_a": "The Guardian",
+   "headline_a": "The 28 best household essentials worth stocking up on this Cyber Monday",
+   "id_b": "rss:30286f033234b9ad",
+   "outlet_b": "Wall Street Journal",
+   "headline_b": "Why Karl Marx\u2019s Ideas Are Making a Comeback in Europe",
+   "same_event": "no",
+   "cosine": 0.076,
+   "band": "low",
+   "predicted": "no",
+   "llm_asked": false,
+   "llm": null
+  },
+  {
+   "id_a": "rss:90cdc7e604e4e458",
+   "outlet_a": "National Review",
+   "headline_a": "Don\u2019t Put All of the Government\u2019s Cybersecurity Eggs in One Basket",
+   "id_b": "rss:b66147c3d86c3be4",
+   "outlet_b": "BBC News",
+   "headline_b": "One England player - who makes Opta's team of the autumn?",
+   "same_event": "no",
+   "cosine": 0.0167,
+   "band": "low",
+   "predicted": "no",
+   "llm_asked": false,
+   "llm": null
+  },
+  {
+   "id_a": "rss:6773adb2ef8fafae",
+   "outlet_a": "Washington Times",
+   "headline_a": "Chinese President Xi Jinping to meet North Korean leader Kim Jong-un in Beijing",
+   "id_b": "rss:f1849624f3eb7715",
+   "outlet_b": "The Hill",
+   "headline_b": "Watch live: Melania Trump hosts foster children, military families at White House",
+   "same_event": "no",
+   "cosine": 0.1606,
+   "band": "low",
+   "predicted": "no",
+   "llm_asked": false,
+   "llm": null
+  },
+  {
+   "id_a": "rss:2a17769fc6df80b2",
+   "outlet_a": "Washington Times",
+   "headline_a": "GAO: Too soon to say if HUD's $100M move will save money",
+   "id_b": "rss:ffc6004db06b97c2",
+   "outlet_b": "HuffPost",
+   "headline_b": "USC Marching Band Benched For UCLA Game After Vandalism Prank, Officials Say",
+   "same_event": "no",
+   "cosine": -0.0362,
+   "band": "low",
+   "predicted": "no",
+   "llm_asked": false,
+   "llm": null
+  },
+  {
+   "id_a": "rss:5cf8b2687591e6a1",
+   "outlet_a": "NewsNation",
+   "headline_a": "Fort Hood shooter in court to fight scheduled execution",
+   "id_b": "nyt:6942c7e309fd781b",
+   "outlet_b": "The New York Times",
+   "headline_b": "Spain\u2019s Far Right Weighs Joining Coalition, and S\u00e1nchez Quits as Socialist Chief",
+   "same_event": "no",
+   "cosine": 0.0068,
+   "band": "low",
+   "predicted": "no",
+   "llm_asked": false,
+   "llm": null
+  },
+  {
+   "id_a": "rss:105b2007709a6755",
+   "outlet_a": "NewsNation",
+   "headline_a": "Nancy Guthrie may have been sedated before being kidnapped, ex-FBI agent says",
+   "id_b": "rss:c50ce4daecd00a21",
+   "outlet_b": "Washington Times",
+   "headline_b": "'Justice reform' has town grappling with parole of man who viciously killed 18-year-old Cathy Pelto",
+   "same_event": "no",
+   "cosine": 0.236,
+   "band": "low",
+   "predicted": "no",
+   "llm_asked": false,
+   "llm": null
+  },
+  {
+   "id_a": "rss:eec02f9c848a2940",
+   "outlet_a": "Fox News",
+   "headline_a": "Colorado giving Deion Sanders a fifth season, amid $25 million buyout. But, the Coach Prime honeymoon is over",
+   "id_b": "rss:bf513cd0fc0d1e56",
+   "outlet_b": "HuffPost",
+   "headline_b": "Zohran Mamdani Has Surgery For Torn Achilles Tendon From Soccer Match Injury",
+   "same_event": "no",
+   "cosine": 0.1494,
+   "band": "low",
+   "predicted": "no",
+   "llm_asked": false,
+   "llm": null
+  },
+  {
+   "id_a": "rss:4712b2de175cdbfa",
+   "outlet_a": "The Hill",
+   "headline_a": "Democrats\u2019 favorability advantage largest since 2013: Gallup",
+   "id_b": "rss:56329842c35bef72",
+   "outlet_b": "NBC News",
+   "headline_b": "Trump-backed Gaza peacekeepers get a green light from Israel after delays",
+   "same_event": "no",
+   "cosine": 0.0808,
+   "band": "low",
+   "predicted": "no",
+   "llm_asked": false,
+   "llm": null
+  },
+  {
+   "id_a": "rss:0a6d85806a5bc4de",
+   "outlet_a": "HuffPost",
+   "headline_a": "Voters Delivered A Rebuke. But Trump Is Sticking To His Agenda.",
+   "id_b": "rss:b976375c72b32c16",
+   "outlet_b": "NBC News",
+   "headline_b": "Trump says flooding at East Potomac golf course should push courts to allow renovations",
+   "same_event": "no",
+   "cosine": 0.2854,
+   "band": "low",
+   "predicted": "no",
+   "llm_asked": false,
+   "llm": null
+  },
+  {
+   "id_a": "rss:47c79fd5101da292",
+   "outlet_a": "NewsNation",
+   "headline_a": "Pregnant inmate who drove off at Whataburger stop arrested in New Mexico",
+   "id_b": "rss:b331f5acf8172ea9",
+   "outlet_b": "Fox News",
+   "headline_b": "New Mexico State Police nab pregnant inmate on the run for days after allegedly hijacking corrections vehicle",
+   "same_event": "yes",
+   "cosine": 0.7179,
+   "band": "high",
+   "predicted": "yes",
+   "llm_asked": false,
+   "llm": null
+  },
+  {
+   "id_a": "guardian:e6dcccfc33466bd6",
+   "outlet_a": "The Guardian",
+   "headline_a": "Bristol men groomed and sexually exploited vulnerable girls, jury told",
+   "id_b": "rss:ba0201d045e7f18e",
+   "outlet_b": "National Review",
+   "headline_b": "Paying People to Quit Smoking Is a Real Drag",
+   "same_event": "no",
+   "cosine": 0.0284,
+   "band": "low",
+   "predicted": "no",
+   "llm_asked": false,
+   "llm": null
+  },
+  {
+   "id_a": "guardian:9f737e5f3506d4e5",
+   "outlet_a": "The Guardian",
+   "headline_a": "Will binning humanities for \u2018AI, finance and fake news\u2019 really prepare England\u2019s young people for real life?",
+   "id_b": "rss:0d44ffbed4021e29",
+   "outlet_b": "Fox News",
+   "headline_b": "Ro Khanna, Pelosi on notice as Republican pushes harshest possible punishment for insider trading in Congress",
+   "same_event": "no",
+   "cosine": 0.1112,
+   "band": "low",
+   "predicted": "no",
+   "llm_asked": false,
+   "llm": null
+  },
+  {
+   "id_a": "rss:2abc48a60530939c",
+   "outlet_a": "Fox News",
+   "headline_a": "Illinois coach Bret Bielema foolishly calls out reporter for simply criticizing team's poor finish to season",
+   "id_b": "rss:dd8e96fce1eae15f",
+   "outlet_b": "NewsNation",
+   "headline_b": "US forces strike Iran drone trying to lay sea mines in Strait of Hormuz",
+   "same_event": "no",
+   "cosine": 0.0454,
+   "band": "low",
+   "predicted": "no",
+   "llm_asked": false,
+   "llm": null
+  },
+  {
+   "id_a": "rss:0a7bee4b1fee9bbb",
+   "outlet_a": "The Hill",
+   "headline_a": "Iran preparing to break US blockade, top official says",
+   "id_b": "rss:2d41abcc243f0469",
+   "outlet_b": "Washington Examiner",
+   "headline_b": "Iran vows to break US blockade as Trump holds back on strikes",
+   "same_event": "yes",
+   "cosine": 0.8985,
+   "band": "high",
+   "predicted": "yes",
+   "llm_asked": false,
+   "llm": null
+  },
+  {
+   "id_a": "rss:3af1fc42362c76ad",
+   "outlet_a": "Washington Times",
+   "headline_a": "French ex-President Sarkozy convicted of criminal conspiracy in appeal over Libyan campaign funding",
+   "id_b": "rss:4eb0db90b59e66e3",
+   "outlet_b": "BBC News",
+   "headline_b": "Court rejects Sarkozy appeal in Libya campaign financing case",
+   "same_event": "yes",
+   "cosine": 0.7757,
+   "band": "high",
+   "predicted": "yes",
+   "llm_asked": false,
+   "llm": null
+  },
+  {
+   "id_a": "nyt:6511a9d8651c20a0",
+   "outlet_a": "The New York Times",
+   "headline_a": "Duterte Stands Trial for Crimes Against Humanity. Here\u2019s What to Know.",
+   "id_b": "rss:bc085519309b34bf",
+   "outlet_b": "BBC News",
+   "headline_b": "Ex-president Duterte pleads not guilty as his crimes against humanity trial opens",
+   "same_event": "yes",
+   "cosine": 0.7399,
+   "band": "high",
+   "predicted": "yes",
+   "llm_asked": false,
+   "llm": null
+  },
+  {
+   "id_a": "rss:351d9e8639c6763c",
+   "outlet_a": "Washington Times",
+   "headline_a": "Rep. Ro Khanna denies knowing Huang allegations before Nvidia selloff",
+   "id_b": "rss:84ea72e0000e7e10",
+   "outlet_b": "NewsNation",
+   "headline_b": "Huang faces split-screen moment in Washington with hearings, Nvidia conference",
+   "same_event": "no",
+   "cosine": 0.5118,
+   "band": "borderline",
+   "predicted": "no",
+   "llm_asked": true,
+   "llm": {
+    "same_event": false,
+    "reason": "Article A covers Rep. Ro Khanna denying prior knowledge of allegations before a family trust's Nvidia share sale, while Article B covers Jensen Huang's upcoming Capitol Hill hearings and the GTC conference; these are related stories but different happenings."
+   }
+  },
+  {
+   "id_a": "rss:7500973a32ee9979",
+   "outlet_a": "The Hill",
+   "headline_a": "Trump-backed crypto token tumbles over the weekend",
+   "id_b": "rss:bc85cc51a7911d9e",
+   "outlet_b": "Wall Street Journal",
+   "headline_b": "Americans Have More Riding on the Stock Market Than Ever",
+   "same_event": "yes",
+   "cosine": 0.2258,
+   "band": "low",
+   "predicted": "no",
+   "llm_asked": false,
+   "llm": null
+  },
+  {
+   "id_a": "rss:61ca1622d6305317",
+   "outlet_a": "The Hill",
+   "headline_a": "Melania Trump unveils White House holiday theme: See the photos",
+   "id_b": "rss:414d9870fdb91211",
+   "outlet_b": "Vox",
+   "headline_b": "Why are so many young guys taking Viagra?",
+   "same_event": "no",
+   "cosine": 0.0039,
+   "band": "low",
+   "predicted": "no",
+   "llm_asked": false,
+   "llm": null
+  },
+  {
+   "id_a": "rss:7066fd90df2db891",
+   "outlet_a": "Washington Times",
+   "headline_a": "Trump signs law requiring clarity on how much Social Security pays out and when",
+   "id_b": "rss:61ca1622d6305317",
+   "outlet_b": "The Hill",
+   "headline_b": "Melania Trump unveils White House holiday theme: See the photos",
+   "same_event": "no",
+   "cosine": 0.2598,
+   "band": "low",
+   "predicted": "no",
+   "llm_asked": false,
+   "llm": null
+  },
+  {
+   "id_a": "rss:b310b6c8980b2b3b",
+   "outlet_a": "National Review",
+   "headline_a": "May the Force Be with the New Lucas Museum",
+   "id_b": "rss:95d8d8d0e580a70b",
+   "outlet_b": "New York Post",
+   "headline_b": "Gayle King absent from \u2018CBS Mornings\u2019 after death of her son-in-law: \u2018With her family as they grieve\u2019",
+   "same_event": "no",
+   "cosine": -0.0455,
+   "band": "low",
+   "predicted": "no",
+   "llm_asked": false,
+   "llm": null
+  },
+  {
+   "id_a": "guardian:35e3d4c2e7bbec12",
+   "outlet_a": "The Guardian",
+   "headline_a": "Too good to be true? Five tips for spotting bogus wellness claims",
+   "id_b": "rss:4a3e0fb511ccf993",
+   "outlet_b": "Vox",
+   "headline_b": "The new Christian left could be good for conservatives, too",
+   "same_event": "no",
+   "cosine": -0.007,
+   "band": "low",
+   "predicted": "no",
+   "llm_asked": false,
+   "llm": null
+  },
+  {
+   "id_a": "rss:cfc85f5b608ab8e4",
+   "outlet_a": "BBC News",
+   "headline_a": "Ex-Labour adviser in alleged China spying scandal arrested for 'breaching Official Secrets Act'",
+   "id_b": "nyt:79860af46c692191",
+   "outlet_b": "The New York Times",
+   "headline_b": "How Many Species Are Out There?",
+   "same_event": "no",
+   "cosine": 0.013,
+   "band": "low",
+   "predicted": "no",
+   "llm_asked": false,
+   "llm": null
+  },
+  {
+   "id_a": "guardian:f87574c0930e056d",
+   "outlet_a": "The Guardian",
+   "headline_a": "The 25 best US Cyber Monday deals on durable products you\u2019ll own for life",
+   "id_b": "rss:4567f2bc73238b9f",
+   "outlet_b": "NBC News",
+   "headline_b": "Nebraska Sen. Deb Fischer\u2019s husband died by suicide, spokesperson says",
+   "same_event": "no",
+   "cosine": 0.0446,
+   "band": "low",
+   "predicted": "no",
+   "llm_asked": false,
+   "llm": null
+  },
+  {
+   "id_a": "rss:a22e64454523635f",
+   "outlet_a": "NBC News",
+   "headline_a": "2026 Rockefeller Center Christmas Tree Arrives in New York City",
+   "id_b": "rss:78a2499d42672549",
+   "outlet_b": "Fox News",
+   "headline_b": "Panthers look to avenge 30-point loss as they face Buccaneers on Monday Night Football",
+   "same_event": "no",
+   "cosine": -0.012,
+   "band": "low",
+   "predicted": "no",
+   "llm_asked": false,
+   "llm": null
+  },
+  {
+   "id_a": "rss:4e03ca15eb224431",
+   "outlet_a": "New York Post",
+   "headline_a": "John Harbaugh says he\u2019s \u2018never had more fun coaching\u2019 in emotional Giants locker room after 200th career win",
+   "id_b": "guardian:d38692d7739dd1b5",
+   "outlet_b": "The Guardian",
+   "headline_b": "Richard Fletcher obituary",
+   "same_event": "no",
+   "cosine": 0.1701,
+   "band": "low",
+   "predicted": "no",
+   "llm_asked": false,
+   "llm": null
+  },
+  {
+   "id_a": "rss:dd8e96fce1eae15f",
+   "outlet_a": "NewsNation",
+   "headline_a": "US forces strike Iran drone trying to lay sea mines in Strait of Hormuz",
+   "id_b": "rss:ebd7f1e34156a35a",
+   "outlet_b": "The Hill",
+   "headline_b": "US military aircraft destroys IRGC sea drone attempting to lay mines in Strait of Hormuz",
+   "same_event": "yes",
+   "cosine": 0.8137,
+   "band": "high",
+   "predicted": "yes",
+   "llm_asked": false,
+   "llm": null
+  },
+  {
+   "id_a": "rss:1604a90da7ba2626",
+   "outlet_a": "Christian Science Monitor",
+   "headline_a": "An ungraceful exit",
+   "id_b": "rss:30286f033234b9ad",
+   "outlet_b": "Wall Street Journal",
+   "headline_b": "Why Karl Marx\u2019s Ideas Are Making a Comeback in Europe",
+   "same_event": "no",
+   "cosine": 0.0769,
+   "band": "low",
+   "predicted": "no",
+   "llm_asked": false,
+   "llm": null
+  },
+  {
+   "id_a": "rss:ba0201d045e7f18e",
+   "outlet_a": "National Review",
+   "headline_a": "Paying People to Quit Smoking Is a Real Drag",
+   "id_b": "rss:dcaaebdad01b8e1d",
+   "outlet_b": "Washington Examiner",
+   "headline_b": "Biden flouted USAID guidance against pressuring Big Tech on \u2018misinformation,\u2019 records show",
+   "same_event": "no",
+   "cosine": 0.0396,
+   "band": "low",
+   "predicted": "no",
+   "llm_asked": false,
+   "llm": null
+  },
+  {
+   "id_a": "rss:7d94d7439c2da1fb",
+   "outlet_a": "HuffPost",
+   "headline_a": "Kim Jong Un To Visit China At The Invitation Of President Xi Jinping",
+   "id_b": "rss:062f566498407454",
+   "outlet_b": "Wall Street Journal",
+   "headline_b": "Interpol Meets in Hong Kong Despite Pushback Over City\u2019s Pursuit of Dissidents",
+   "same_event": "no",
+   "cosine": 0.3555,
+   "band": "low",
+   "predicted": "no",
+   "llm_asked": false,
+   "llm": null
+  },
+  {
+   "id_a": "rss:2338e5fdd5202a67",
+   "outlet_a": "BBC News",
+   "headline_a": "Watch: Melania Trump unveils White House Christmas decorations",
+   "id_b": "rss:f1849624f3eb7715",
+   "outlet_b": "The Hill",
+   "headline_b": "Watch live: Melania Trump hosts foster children, military families at White House",
+   "same_event": "yes",
+   "cosine": 0.6076,
+   "band": "borderline",
+   "predicted": "no",
+   "llm_asked": true,
+   "llm": {
+    "same_event": false,
+    "reason": "Article A covers the unveiling of White House Christmas decorations, while Article B covers a separate holiday event where Melania Trump hosted foster children and military families for activities."
+   }
+  },
+  {
+   "id_a": "rss:414d9870fdb91211",
+   "outlet_a": "Vox",
+   "headline_a": "Why are so many young guys taking Viagra?",
+   "id_b": "rss:72d697f951652922",
+   "outlet_b": "BBC News",
+   "headline_b": "Should I fix my energy bill? Four things to consider as prices soar",
+   "same_event": "no",
+   "cosine": -0.1065,
+   "band": "low",
+   "predicted": "no",
+   "llm_asked": false,
+   "llm": null
+  },
+  {
+   "id_a": "rss:da271d090ec51448",
+   "outlet_a": "Vox",
+   "headline_a": "I don\u2019t have much money. Is it okay if I don\u2019t give to charity?",
+   "id_b": "rss:b476f8de440dded1",
+   "outlet_b": "BBC News",
+   "headline_b": "Spain's right wing seeks coalition as PM resigns as party leader over election loss",
+   "same_event": "no",
+   "cosine": -0.0422,
+   "band": "low",
+   "predicted": "no",
+   "llm_asked": false,
+   "llm": null
+  },
+  {
+   "id_a": "rss:d4391988ce982164",
+   "outlet_a": "National Review",
+   "headline_a": "Iran\u2019s Overland Scramble Is a Turning Point",
+   "id_b": "rss:a22e64454523635f",
+   "outlet_b": "NBC News",
+   "headline_b": "2026 Rockefeller Center Christmas Tree Arrives in New York City",
+   "same_event": "no",
+   "cosine": 0.0251,
+   "band": "low",
+   "predicted": "no",
+   "llm_asked": false,
+   "llm": null
+  },
+  {
+   "id_a": "guardian:fa737c9a1113c4e5",
+   "outlet_a": "The Guardian",
+   "headline_a": "Far-right Vox vows to be \u2018decisive force\u2019 in Spain\u2019s future as S\u00e1nchez stands down",
+   "id_b": "nyt:6942c7e309fd781b",
+   "outlet_b": "The New York Times",
+   "headline_b": "Spain\u2019s Far Right Weighs Joining Coalition, and S\u00e1nchez Quits as Socialist Chief",
+   "same_event": "yes",
+   "cosine": 0.7422,
+   "band": "high",
+   "predicted": "yes",
+   "llm_asked": false,
+   "llm": null
+  },
+  {
+   "id_a": "guardian:a890d9dfc117fcd7",
+   "outlet_a": "The Guardian",
+   "headline_a": "162 best UK Cyber Monday deals on the products we love, from cosy lamps to Lego",
+   "id_b": "rss:9290a230c262d55a",
+   "outlet_b": "NBC News",
+   "headline_b": "The 21+ best Cyber Monday TV deals, according to our shopping experts and avid TV watchers",
+   "same_event": "no",
+   "cosine": 0.6396,
+   "band": "borderline",
+   "predicted": "no",
+   "llm_asked": true,
+   "llm": {
+    "same_event": false,
+    "reason": "Both are shopping/deals roundups for Cyber Monday, which are shopping posts rather than news reporting on a specific happening, and they cover different products."
+   }
+  },
+  {
+   "id_a": "rss:f5692479f3334a22",
+   "outlet_a": "NBC News",
+   "headline_a": "Hackers used AI to breach U.K. pension agency, prime minister says",
+   "id_b": "rss:47b4eb5704651bf0",
+   "outlet_b": "HuffPost",
+   "headline_b": "Somali American Uber Driver Attacked Near Minneapolis Has Died",
+   "same_event": "no",
+   "cosine": 0.0881,
+   "band": "low",
+   "predicted": "no",
+   "llm_asked": false,
+   "llm": null
+  },
+  {
+   "id_a": "rss:7809615222014392",
+   "outlet_a": "The Hill",
+   "headline_a": "Trump says he\u2019s \u2018working hard\u2019 on legislation to bolster US TV, film production",
+   "id_b": "rss:a2e0259b451e9148",
+   "outlet_b": "Christian Science Monitor",
+   "headline_b": "How the Iran war ripples unexpectedly out to rolling English farm country",
+   "same_event": "no",
+   "cosine": 0.0673,
+   "band": "low",
+   "predicted": "no",
+   "llm_asked": false,
+   "llm": null
+  },
+  {
+   "id_a": "rss:deca0555c52b460f",
+   "outlet_a": "NBC News",
+   "headline_a": "Cyber Monday streaming deals from Hulu, YouTube and more",
+   "id_b": "rss:d302bc284d51b6e1",
+   "outlet_b": "Fox News",
+   "headline_b": "Best Cyber Monday Sportsbook Promo Codes: $2000+ Up for Grabs for New Users",
+   "same_event": "no",
+   "cosine": 0.527,
+   "band": "borderline",
+   "predicted": "no",
+   "llm_asked": true,
+   "llm": {
+    "same_event": false,
+    "reason": "Article A is a sportsbook promo code post and Article B is a streaming deals shopping piece; both are shopping or deals content about different offers, not the same news happening."
+   }
+  },
+  {
+   "id_a": "rss:bc085519309b34bf",
+   "outlet_a": "BBC News",
+   "headline_a": "Ex-president Duterte pleads not guilty as his crimes against humanity trial opens",
+   "id_b": "nyt:8df9731d3875a73a",
+   "outlet_b": "The New York Times",
+   "headline_b": "Deported to an Unfamiliar Country, a Mother Leaves 4 American Children Behind",
+   "same_event": "no",
+   "cosine": 0.1324,
+   "band": "low",
+   "predicted": "no",
+   "llm_asked": false,
+   "llm": null
+  },
+  {
+   "id_a": "guardian:077e74ad319431ba",
+   "outlet_a": "The Guardian",
+   "headline_a": "The making of Yassir Zabiri: how Racing Santander found La Liga\u2019s latest sensation",
+   "id_b": "rss:deca0555c52b460f",
+   "outlet_b": "NBC News",
+   "headline_b": "Cyber Monday streaming deals from Hulu, YouTube and more",
+   "same_event": "no",
+   "cosine": -0.0417,
+   "band": "low",
+   "predicted": "no",
+   "llm_asked": false,
+   "llm": null
+  },
+  {
+   "id_a": "rss:e93c65b5ef9ff8a7",
+   "outlet_a": "HuffPost",
+   "headline_a": "MAGA Is Losing It Over This 'DISGUSTING' Thanksgiving Day Parade Performance",
+   "id_b": "rss:308b388e8942fe01",
+   "outlet_b": "Washington Times",
+   "headline_b": "Rep. Ro Khanna tops Congress stock trades since January 2025, analysis shows",
+   "same_event": "no",
+   "cosine": 0.1808,
+   "band": "low",
+   "predicted": "no",
+   "llm_asked": false,
+   "llm": null
+  },
+  {
+   "id_a": "guardian:77846fe43f7cb634",
+   "outlet_a": "The Guardian",
+   "headline_a": "The 20 best US Cyber Monday deals for a plastic-free life",
+   "id_b": "rss:7502a54e55aaa6e8",
+   "outlet_b": "NBC News",
+   "headline_b": "Live updates: 247+ best Cyber Monday deals from Walmart, Apple, Amazon and more",
+   "same_event": "no",
+   "cosine": 0.5743,
+   "band": "borderline",
+   "predicted": "no",
+   "llm_asked": true,
+   "llm": {
+    "same_event": false,
+    "reason": "Both are shopping/deals roundups for Cyber Monday, which are not news reports of a specific happening, and they cover different product selections."
+   }
+  },
+  {
+   "id_a": "rss:8ef8e600000c42ce",
+   "outlet_a": "Fox News",
+   "headline_a": "Fanatics Sportsbook Promo Code FOXNEWS: Claim $1000 in FanCash on Cyber Monday",
+   "id_b": "rss:deca0555c52b460f",
+   "outlet_b": "NBC News",
+   "headline_b": "Cyber Monday streaming deals from Hulu, YouTube and more",
+   "same_event": "no",
+   "cosine": 0.3647,
+   "band": "low",
+   "predicted": "no",
+   "llm_asked": false,
+   "llm": null
+  },
+  {
+   "id_a": "rss:2391031fa6a4ad2f",
+   "outlet_a": "Vox",
+   "headline_a": "How a traffic-clogged city became a model for urban cycling",
+   "id_b": "rss:cfc85f5b608ab8e4",
+   "outlet_b": "BBC News",
+   "headline_b": "Ex-Labour adviser in alleged China spying scandal arrested for 'breaching Official Secrets Act'",
+   "same_event": "no",
+   "cosine": -0.0851,
+   "band": "low",
+   "predicted": "no",
+   "llm_asked": false,
+   "llm": null
+  },
+  {
+   "id_a": "rss:1795904a9472c81d",
+   "outlet_a": "Washington Times",
+   "headline_a": "Experts flag increased Cyber Monday risks following widespread tech outages",
+   "id_b": "rss:c95e32a809b4f558",
+   "outlet_b": "National Review",
+   "headline_b": "A U.K.-EU Reset Is Bad News for the Special Relationship",
+   "same_event": "no",
+   "cosine": 0.088,
+   "band": "low",
+   "predicted": "no",
+   "llm_asked": false,
+   "llm": null
+  },
+  {
+   "id_a": "rss:0d44ffbed4021e29",
+   "outlet_a": "Fox News",
+   "headline_a": "Ro Khanna, Pelosi on notice as Republican pushes harshest possible punishment for insider trading in Congress",
+   "id_b": "rss:9cd5a19d60d54be7",
+   "outlet_b": "NewsNation",
+   "headline_b": "A magnitude 7.4 earthquake shakes southwestern Alaskan islands but doesn't cause a tsunami",
+   "same_event": "no",
+   "cosine": 0.0558,
+   "band": "low",
+   "predicted": "no",
+   "llm_asked": false,
+   "llm": null
+  },
+  {
+   "id_a": "nyt:c5fbf616f3cf6175",
+   "outlet_a": "The New York Times",
+   "headline_a": "Jensen Huang in the Hot Seat",
+   "id_b": "rss:270d6ff70ebca8cb",
+   "outlet_b": "NewsNation",
+   "headline_b": "Jensen Huang will now testify in classified interview",
+   "same_event": "yes",
+   "cosine": 0.5063,
+   "band": "borderline",
+   "predicted": "yes",
+   "llm_asked": true,
+   "llm": {
+    "same_event": true,
+    "reason": "Both articles concern Nvidia CEO Jensen Huang's upcoming Capitol Hill congressional testimony about advanced chips reaching China, with Article B reporting a change to the format of that same testimony."
+   }
+  },
+  {
+   "id_a": "guardian:ab90b7aec958b941",
+   "outlet_a": "The Guardian",
+   "headline_a": "30+ cheap US Cyber Monday deals: the best sales on heated blankets, packing cubes, sleep masks and more",
+   "id_b": "rss:a0344d00e7650d39",
+   "outlet_b": "New York Post",
+   "headline_b": "Cyber Monday is your last chance to save on MacBook Neo, more big laptop deals",
+   "same_event": "no",
+   "cosine": 0.5359,
+   "band": "borderline",
+   "predicted": "no",
+   "llm_asked": true,
+   "llm": {
+    "same_event": false,
+    "reason": "Article A is a shopping roundup of Cyber Monday deals on heated blankets, packing cubes and sleep masks, while Article B is a deals post about MacBook Neo and laptop sales; these are different shopping posts, not the same news happening."
+   }
+  },
+  {
+   "id_a": "rss:55f8e43975d08026",
+   "outlet_a": "Wall Street Journal",
+   "headline_a": "Opinion | Nvidia and Failing U.S. Export Controls",
+   "id_b": "rss:ac535968a4adbc03",
+   "outlet_b": "NBC News",
+   "headline_b": "Nvidia to restrict foreign chip buyers, as Anthropic CEO calls for export controls",
+   "same_event": "yes",
+   "cosine": 0.6922,
+   "band": "borderline",
+   "predicted": "no",
+   "llm_asked": true,
+   "llm": {
+    "same_event": false,
+    "reason": "Article A is an opinion piece about reports of Chinese access to high-end chips and calls for congressional investigation, while Article B reports Nvidia's new restrictions on foreign chip buyers and the Anthropic CEO's call for export controls; they share a topic but not a specific happening."
+   }
+  },
+  {
+   "id_a": "rss:7d94d7439c2da1fb",
+   "outlet_a": "HuffPost",
+   "headline_a": "Kim Jong Un To Visit China At The Invitation Of President Xi Jinping",
+   "id_b": "rss:d62e0dbbaa72515e",
+   "outlet_b": "Wall Street Journal",
+   "headline_b": "Kim Jong Un\u2019s First State Visit to China Signals His Growing Clout",
+   "same_event": "yes",
+   "cosine": 0.8218,
+   "band": "high",
+   "predicted": "yes",
+   "llm_asked": false,
+   "llm": null
+  },
+  {
+   "id_a": "rss:bc85cc51a7911d9e",
+   "outlet_a": "Wall Street Journal",
+   "headline_a": "Americans Have More Riding on the Stock Market Than Ever",
+   "id_b": "rss:351d9e8639c6763c",
+   "outlet_b": "Washington Times",
+   "headline_b": "Rep. Ro Khanna denies knowing Huang allegations before Nvidia selloff",
+   "same_event": "no",
+   "cosine": 0.1454,
+   "band": "low",
+   "predicted": "no",
+   "llm_asked": false,
+   "llm": null
+  },
+  {
+   "id_a": "rss:5cf8b2687591e6a1",
+   "outlet_a": "NewsNation",
+   "headline_a": "Fort Hood shooter in court to fight scheduled execution",
+   "id_b": "rss:8677c773c8641a56",
+   "outlet_b": "Wall Street Journal",
+   "headline_b": "Venezuelans Sour on Trump\u2019s Post-Maduro Strategy",
+   "same_event": "no",
+   "cosine": -0.0307,
+   "band": "low",
+   "predicted": "no",
+   "llm_asked": false,
+   "llm": null
+  },
+  {
+   "id_a": "rss:e7e38e877fb83fc8",
+   "outlet_a": "National Review",
+   "headline_a": "PETA\u2019s Ridiculous Protest During the Rockettes\u2019 Christmas Spectacular",
+   "id_b": "rss:78a37cd5e1e339c6",
+   "outlet_b": "New York Post",
+   "headline_b": "Kobe Bryant\u2019s widow Vanessa reveals real reason LeBron James didn\u2019t attend late NBA star\u2019s funeral",
+   "same_event": "no",
+   "cosine": -0.0006,
+   "band": "low",
+   "predicted": "no",
+   "llm_asked": false,
+   "llm": null
+  },
+  {
+   "id_a": "rss:31a05b6f410497a9",
+   "outlet_a": "NewsNation",
+   "headline_a": "Tele-ICUs cannot replace physicians, doctor says after Conor Hylton's death",
+   "id_b": "rss:c77e8a0d8b1c9571",
+   "outlet_b": "BBC News",
+   "headline_b": "Littler draws Kist in World Championship first round",
+   "same_event": "no",
+   "cosine": 0.0183,
+   "band": "low",
+   "predicted": "no",
+   "llm_asked": false,
+   "llm": null
+  }
+ ],
+ "usage": {
+  "run_id": "eval-cluster-20261130T203815Z",
+  "rows": [
+   {
+    "run_id": "eval-cluster-20261130T203815Z",
+    "timestamp": "2026-11-30T20:38:15+00:00",
+    "step": "cluster_check",
+    "model": "claude-haiku-5-5",
+    "calls": 116,
+    "input_tokens": 41467,
+    "output_tokens": 9920,
+    "est_cost_usd": 0.0091067
+   }
+  ],
+  "summary": "LLM usage: 116 calls, 41467 input + 9920 output tokens, est. $0.0091"
+ },
+ "all_llm_verdicts": [
+  {
+   "a": "rss:c5503ee24be34dc5",
+   "b": "rss:f176fd4a9815811f",
+   "similarity": 0.6965,
+   "same_event": true,
+   "reason": "Both articles cover the same Spanish election result, a win by the right-wing People's Party and Vox, and the reactions to it across Europe."
+  },
+  {
+   "a": "rss:55f8e43975d08026",
+   "b": "rss:ac535968a4adbc03",
+   "similarity": 0.6922,
+   "same_event": false,
+   "reason": "Article A is an opinion piece about reports of Chinese access to high-end chips and calls for congressional investigation, while Article B reports Nvidia's new restrictions on foreign chip buyers and the Anthropic CEO's call for export controls; they share a topic but not a specific happening."
+  },
+  {
+   "a": "rss:3152c933d511d52d",
+   "b": "rss:bcab6afb7708bbb6",
+   "similarity": 0.6871,
+   "same_event": false,
+   "reason": "Article A covers Cyber Monday smartwatch deals while Article B covers Cyber Monday TV deals, which are different shopping roundups rather than the same specific happening."
+  },
+  {
+   "a": "rss:3152c933d511d52d",
+   "b": "rss:7502a54e55aaa6e8",
+   "similarity": 0.6855,
+   "same_event": false,
+   "reason": "Both are Cyber Monday shopping/deals roundups, but they cover different specific deal listings (smartwatches versus general multi-brand deals), so they are not reporting the same happening."
+  },
+  {
+   "a": "rss:270d6ff70ebca8cb",
+   "b": "rss:da9a5c3ce5c3cfdb",
+   "similarity": 0.6844,
+   "same_event": true,
+   "reason": "Both articles concern the same scheduled congressional closed-door testimony by Jensen Huang on export-related national security concerns, with Article A describing a change in who participates in that testimony."
+  },
+  {
+   "a": "guardian:a890d9dfc117fcd7",
+   "b": "rss:bcab6afb7708bbb6",
+   "similarity": 0.6799,
+   "same_event": false,
+   "reason": "Article A is a general roundup of Cyber Monday deals across many product categories, while Article B covers only TV deals; these are different shopping posts, not the same specific happening."
+  },
+  {
+   "a": "nyt:c5fbf616f3cf6175",
+   "b": "rss:84ea72e0000e7e10",
+   "similarity": 0.6748,
+   "same_event": true,
+   "reason": "Both articles describe Jensen Huang's upcoming Capitol Hill testimony to lawmakers this week, the same congressional hearing."
+  },
+  {
+   "a": "guardian:a890d9dfc117fcd7",
+   "b": "guardian:ab90b7aec958b941",
+   "similarity": 0.6727,
+   "same_event": false,
+   "reason": "Both are Cyber Monday shopping/deals roundups, but Article A covers UK deals and Article B covers US deals, so they are different happenings and shopping posts never match news articles."
+  },
+  {
+   "a": "guardian:a890d9dfc117fcd7",
+   "b": "rss:7502a54e55aaa6e8",
+   "similarity": 0.669,
+   "same_event": false,
+   "reason": "Both are Cyber Monday shopping roundups, which are deal listings rather than news reports of a specific happening, and they cover different retailers and products."
+  },
+  {
+   "a": "guardian:fa737c9a1113c4e5",
+   "b": "rss:488ca0b5d1d3fc47",
+   "similarity": 0.6687,
+   "same_event": true,
+   "reason": "Both articles cover the aftermath of the same Spanish election, focusing on Vox's expected role in forming the next government with the Popular Party."
+  },
+  {
+   "a": "guardian:670bbd3cb6e85550",
+   "b": "rss:6427e41cfd68b140",
+   "similarity": 0.6683,
+   "same_event": true,
+   "reason": "Both articles report the same remarks by the PM (Andy Burnham) urging Channel 4 to listen to critics and abuse victims before deciding whether to air the Huw Edwards documentary."
+  },
+  {
+   "a": "rss:7502a54e55aaa6e8",
+   "b": "rss:a0344d00e7650d39",
+   "similarity": 0.6657,
+   "same_event": false,
+   "reason": "Both are Cyber Monday shopping/deal roundups, which are promotional content rather than news about one specific happening, so they do not describe the same event."
+  },
+  {
+   "a": "rss:730ec999f257bae5",
+   "b": "rss:ac535968a4adbc03",
+   "similarity": 0.6635,
+   "same_event": true,
+   "reason": "Both articles describe Nvidia's new compliance/export control measures restricting foreign access to its AI chips ahead of Jensen Huang's congressional testimony, the same happening."
+  },
+  {
+   "a": "rss:3152c933d511d52d",
+   "b": "rss:bf58f1a748492df7",
+   "similarity": 0.6601,
+   "same_event": false,
+   "reason": "Both are Cyber Monday shopping deal roundups for different products (smartwatches versus iPads), not reports on the same specific happening."
+  },
+  {
+   "a": "rss:d290abbbf86d0d81",
+   "b": "rss:f1849624f3eb7715",
+   "similarity": 0.6601,
+   "same_event": false,
+   "reason": "Article A covers the unveiling of nature-inspired Christmas decor, while Article B covers a separate event where Melania Trump hosted foster children and military families for holiday activities."
+  },
+  {
+   "a": "rss:3152c933d511d52d",
+   "b": "rss:9290a230c262d55a",
+   "similarity": 0.6587,
+   "same_event": false,
+   "reason": "Article A covers Cyber Monday smartwatch deals while Article B covers Cyber Monday TV deals; these are shopping posts about different products, not the same happening."
+  },
+  {
+   "a": "guardian:fa737c9a1113c4e5",
+   "b": "rss:f176fd4a9815811f",
+   "similarity": 0.6584,
+   "same_event": true,
+   "reason": "Both articles cover the same Spanish political developments, S\u00e1nchez stepping down and the resulting shift toward a PP-Vox arrangement, with Fox's piece analyzing the reaction to that same happening."
+  },
+  {
+   "a": "rss:6e8a99a3a6d192dd",
+   "b": "rss:7502a54e55aaa6e8",
+   "similarity": 0.6486,
+   "same_event": false,
+   "reason": "Article A is a shopping-focused piece on Cyber Monday clothing deals, and Article B is a live shopping roundup of Cyber Monday deals; these are shopping or deal posts rather than reporting on the same specific news happening."
+  },
+  {
+   "a": "rss:bcab6afb7708bbb6",
+   "b": "rss:bf58f1a748492df7",
+   "similarity": 0.6484,
+   "same_event": false,
+   "reason": "Both are Cyber Monday shopping roundups for different products (TVs versus iPads), not reports on the same specific happening."
+  },
+  {
+   "a": "rss:7502a54e55aaa6e8",
+   "b": "rss:bf58f1a748492df7",
+   "similarity": 0.6465,
+   "same_event": false,
+   "reason": "Article A is a general live roundup of Cyber Monday deals across many retailers, while Article B is a shopping post focused specifically on iPad deals; both are shopping content rather than reporting on the same specific happening."
+  },
+  {
+   "a": "guardian:ab90b7aec958b941",
+   "b": "rss:bcab6afb7708bbb6",
+   "similarity": 0.6423,
+   "same_event": false,
+   "reason": "Both are Cyber Monday shopping roundups, but they cover different products (heated blankets and sleep masks versus TV deals), and shopping deal posts never match a news article."
+  },
+  {
+   "a": "guardian:a890d9dfc117fcd7",
+   "b": "rss:9290a230c262d55a",
+   "similarity": 0.6396,
+   "same_event": false,
+   "reason": "Both are shopping/deals roundups for Cyber Monday, which are shopping posts rather than news reporting on a specific happening, and they cover different products."
+  },
+  {
+   "a": "guardian:ab90b7aec958b941",
+   "b": "rss:7502a54e55aaa6e8",
+   "similarity": 0.6357,
+   "same_event": false,
+   "reason": "Both are shopping roundups for Cyber Monday deals, which are shopping content rather than a single news happening, so they do not describe the same specific event."
+  },
+  {
+   "a": "guardian:a890d9dfc117fcd7",
+   "b": "guardian:f87574c0930e056d",
+   "similarity": 0.6324,
+   "same_event": false,
+   "reason": "Both are Cyber Monday shopping/deals roundups, but they cover different sets of product deals (UK vs US lists), so they do not describe the same specific happening."
+  },
+  {
+   "a": "guardian:77846fe43f7cb634",
+   "b": "guardian:a890d9dfc117fcd7",
+   "similarity": 0.6311,
+   "same_event": false,
+   "reason": "Both are Cyber Monday shopping/deals roundups, which are shopping posts rather than news about a specific happening, and they cover different product lists (US plastic-free deals vs. UK general deals)."
+  },
+  {
+   "a": "rss:9290a230c262d55a",
+   "b": "rss:bf58f1a748492df7",
+   "similarity": 0.6292,
+   "same_event": false,
+   "reason": "Both are shopping/deals posts about different products (TVs versus iPads), and shopping posts never match a news article about a specific happening."
+  },
+  {
+   "a": "rss:6e8a99a3a6d192dd",
+   "b": "rss:73e14debc6c44a3e",
+   "similarity": 0.6265,
+   "same_event": false,
+   "reason": "Article A is a shopping deals listing for Cyber Monday clothing sales, while Article B reports on overall Black Friday and Cyber Monday sales trends and spending data, so they do not describe the same specific happening."
+  },
+  {
+   "a": "rss:bf58f1a748492df7",
+   "b": "rss:deca0555c52b460f",
+   "similarity": 0.6259,
+   "same_event": false,
+   "reason": "Both are shopping/deals roundups for different products (iPads versus streaming services) during Cyber Monday, not reports on the same specific happening."
+  },
+  {
+   "a": "guardian:ab90b7aec958b941",
+   "b": "rss:6e8a99a3a6d192dd",
+   "similarity": 0.6236,
+   "same_event": false,
+   "reason": "Both articles are Cyber Monday shopping roundups covering different products and retailers, not a single specific happening."
+  },
+  {
+   "a": "guardian:ab90b7aec958b941",
+   "b": "rss:2f9fbfa6c3c0da0c",
+   "similarity": 0.621,
+   "same_event": false,
+   "reason": "Article A is a roundup of many Cyber Monday deals across retailers, while Article B covers a specific Nordstrom Cyber Monday sale; these are shopping/deal content rather than the same news happening."
+  },
+  {
+   "a": "rss:169d9bec84cc5225",
+   "b": "rss:55f8e43975d08026",
+   "similarity": 0.621,
+   "same_event": false,
+   "reason": "Article A reports Nvidia's announcement of tightened export compliance programs ahead of Huang's congressional hearings, while Article B is an opinion piece about new reports on Chinese access to chips urging congressional investigation; they are related topics but not clearly the same specific happening."
+  },
+  {
+   "a": "rss:2f9fbfa6c3c0da0c",
+   "b": "rss:6e8a99a3a6d192dd",
+   "similarity": 0.6188,
+   "same_event": false,
+   "reason": "Both are shopping/deal roundups for different retailers (Nordstrom vs. Macy's and Aerie), which are promotional posts rather than reports on the same news happening."
+  },
+  {
+   "a": "rss:16f7d48d39f0a850",
+   "b": "rss:308b388e8942fe01",
+   "similarity": 0.6143,
+   "same_event": false,
+   "reason": "Article A covers Khanna's denial of knowledge about Jensen Huang's affair and related controversy ahead of testimony, while Article B reports a Georgetown analysis counting Khanna's stock trades since January 2025; these are different happenings, though both concern his stock trading."
+  },
+  {
+   "a": "rss:2338e5fdd5202a67",
+   "b": "rss:f1849624f3eb7715",
+   "similarity": 0.6076,
+   "same_event": false,
+   "reason": "Article A covers the unveiling of White House Christmas decorations, while Article B covers a separate holiday event where Melania Trump hosted foster children and military families for activities."
+  },
+  {
+   "a": "guardian:ab90b7aec958b941",
+   "b": "rss:3152c933d511d52d",
+   "similarity": 0.6048,
+   "same_event": false,
+   "reason": "Both are Cyber Monday shopping/deals roundups covering different products, and shopping deal posts are not news events, so they do not describe the same happening."
+  },
+  {
+   "a": "rss:55f8e43975d08026",
+   "b": "rss:730ec999f257bae5",
+   "similarity": 0.6042,
+   "same_event": false,
+   "reason": "Article A is an opinion piece on reports of Chinese access to high-end chips and calls for congressional investigation, while Article B reports on Nvidia's new compliance programs announced ahead of its executives' congressional testimony; they are related topics but not the same specific happening."
+  },
+  {
+   "a": "guardian:f87574c0930e056d",
+   "b": "rss:7502a54e55aaa6e8",
+   "similarity": 0.602,
+   "same_event": false,
+   "reason": "Both are Cyber Monday shopping/deals roundups, which are not news reports of a specific happening, and they cover different product selections."
+  },
+  {
+   "a": "guardian:a890d9dfc117fcd7",
+   "b": "rss:deca0555c52b460f",
+   "similarity": 0.6019,
+   "same_event": false,
+   "reason": "Both are Cyber Monday shopping/deals roundups, but they cover different products (general UK home and lifestyle goods versus streaming subscriptions), and shopping posts never match news articles."
+  },
+  {
+   "a": "rss:7502a54e55aaa6e8",
+   "b": "rss:d302bc284d51b6e1",
+   "similarity": 0.5971,
+   "same_event": false,
+   "reason": "Both articles are shopping or promo roundups for Cyber Monday deals, which are not news reports of the same specific happening."
+  },
+  {
+   "a": "rss:3152c933d511d52d",
+   "b": "rss:6e8a99a3a6d192dd",
+   "similarity": 0.5968,
+   "same_event": false,
+   "reason": "Both are Cyber Monday shopping deal roundups for different product categories (smartwatches vs. clothing), not reports on the same specific happening."
+  },
+  {
+   "a": "rss:3152c933d511d52d",
+   "b": "rss:a0344d00e7650d39",
+   "similarity": 0.5957,
+   "same_event": false,
+   "reason": "Article A is a shopping roundup of smartwatch deals, and Article B is a shopping roundup of laptop deals; they are different deal posts, not the same specific happening."
+  },
+  {
+   "a": "rss:a0344d00e7650d39",
+   "b": "rss:bcab6afb7708bbb6",
+   "similarity": 0.5955,
+   "same_event": false,
+   "reason": "Both are Cyber Monday shopping deal roundups (laptops vs. TVs), which are shopping posts rather than reports on the same specific news happening."
+  },
+  {
+   "a": "guardian:ab90b7aec958b941",
+   "b": "rss:bf58f1a748492df7",
+   "similarity": 0.5944,
+   "same_event": false,
+   "reason": "Both are shopping/deal roundups for Cyber Monday, not reports on the same specific happening; the iPad deals article covers different products than the general deals list."
+  },
+  {
+   "a": "rss:3152c933d511d52d",
+   "b": "rss:deca0555c52b460f",
+   "similarity": 0.5941,
+   "same_event": false,
+   "reason": "Both are Cyber Monday shopping deal roundups, but they cover different products (smartwatches versus streaming services), so they are not the same specific happening."
+  },
+  {
+   "a": "guardian:a890d9dfc117fcd7",
+   "b": "rss:bf58f1a748492df7",
+   "similarity": 0.5929,
+   "same_event": false,
+   "reason": "Both are Cyber Monday shopping/deals roundups for different products (general UK deals versus iPad deals), not reports on the same specific happening."
+  },
+  {
+   "a": "rss:a2e0259b451e9148",
+   "b": "rss:d4391988ce982164",
+   "similarity": 0.5925,
+   "same_event": false,
+   "reason": "Article A covers the ripple effects of the Iran war on a rural English farming community near a military airfield, while Article B analyzes Iran's overland supply evasion and a new U.S. strategic focus; these are different happenings."
+  },
+  {
+   "a": "guardian:8249a68f1fb5f668",
+   "b": "guardian:a890d9dfc117fcd7",
+   "similarity": 0.5909,
+   "same_event": false,
+   "reason": "Both are Guardian shopping/deals roundups for Cyber Monday, but they are separate product guides rather than reports on the same specific happening."
+  },
+  {
+   "a": "guardian:77846fe43f7cb634",
+   "b": "guardian:ab90b7aec958b941",
+   "similarity": 0.5892,
+   "same_event": false,
+   "reason": "Both are shopping/deals roundups for Cyber Monday, which never match a news article, and they cover different product sets, so they are not the same happening."
+  },
+  {
+   "a": "guardian:ab90b7aec958b941",
+   "b": "rss:9290a230c262d55a",
+   "similarity": 0.5884,
+   "same_event": false,
+   "reason": "Both are shopping deal roundups for Cyber Monday, but they cover different products (heated blankets and travel gear versus TV deals), and shopping posts never match news articles."
+  },
+  {
+   "a": "guardian:f87574c0930e056d",
+   "b": "rss:bcab6afb7708bbb6",
+   "similarity": 0.5876,
+   "same_event": false,
+   "reason": "Both are shopping roundups for Cyber Monday deals, not reports on the same specific news happening; the rule excludes shopping or deal posts from matching."
+  },
+  {
+   "a": "guardian:a890d9dfc117fcd7",
+   "b": "rss:2f9fbfa6c3c0da0c",
+   "similarity": 0.5871,
+   "same_event": false,
+   "reason": "Article A is a UK shopping roundup of Cyber Monday deals across many retailers, while Article B covers Nordstrom's US Cyber Monday sale; these are different shopping posts, not the same happening."
+  },
+  {
+   "a": "rss:0c2f858ec8b22644",
+   "b": "rss:a2d84c4c231b00fd",
+   "similarity": 0.5833,
+   "same_event": true,
+   "reason": "Both articles report on Scott Jennings' same comments suggesting 2028 hopefuls like Vance and Rubio should resign from the Trump administration to run."
+  },
+  {
+   "a": "guardian:a890d9dfc117fcd7",
+   "b": "rss:6e8a99a3a6d192dd",
+   "similarity": 0.583,
+   "same_event": false,
+   "reason": "Both are Cyber Monday shopping roundups, but Article A is a UK deals list across many categories while Article B is a US clothing deals piece, so they cover different happenings and shopping posts do not match news articles."
+  },
+  {
+   "a": "guardian:ab90b7aec958b941",
+   "b": "rss:d302bc284d51b6e1",
+   "similarity": 0.5794,
+   "same_event": false,
+   "reason": "Article A is a shopping roundup of Cyber Monday product deals, while Article B is a sportsbook promo code post; neither reports on the same specific happening, and shopping/promo content does not match news."
+  },
+  {
+   "a": "rss:6e8a99a3a6d192dd",
+   "b": "rss:bf58f1a748492df7",
+   "similarity": 0.5786,
+   "same_event": false,
+   "reason": "Both articles are shopping deal roundups for Cyber Monday, but they cover different products and retailers, not the same specific happening."
+  },
+  {
+   "a": "guardian:77846fe43f7cb634",
+   "b": "rss:7502a54e55aaa6e8",
+   "similarity": 0.5743,
+   "same_event": false,
+   "reason": "Both are shopping/deals roundups for Cyber Monday, which are not news reports of a specific happening, and they cover different product selections."
+  },
+  {
+   "a": "rss:61ca1622d6305317",
+   "b": "rss:f1849624f3eb7715",
+   "similarity": 0.5703,
+   "same_event": false,
+   "reason": "Article A covers the unveiling of the White House holiday decor theme, while Article B covers a separate event where Melania Trump hosted foster children and military families."
+  },
+  {
+   "a": "rss:a0344d00e7650d39",
+   "b": "rss:bf58f1a748492df7",
+   "similarity": 0.5689,
+   "same_event": false,
+   "reason": "Article A covers Cyber Monday laptop deals including the MacBook Neo, while Article B covers iPad deals; these are shopping posts about different products and do not describe the same happening."
+  },
+  {
+   "a": "rss:1795904a9472c81d",
+   "b": "rss:90cdc7e604e4e458",
+   "similarity": 0.5683,
+   "same_event": false,
+   "reason": "Article A covers expert warnings about Cyber Monday scam risks after tech outages, while Article B is an opinion piece about concentrating government cybersecurity responsibilities, so they describe different happenings."
+  },
+  {
+   "a": "rss:bcab6afb7708bbb6",
+   "b": "rss:d302bc284d51b6e1",
+   "similarity": 0.5644,
+   "same_event": false,
+   "reason": "Article A is a shopping roundup of Cyber Monday TV deals, while Article B is a shopping roundup of sportsbook promo codes; they cover different products and no common happening."
+  },
+  {
+   "a": "guardian:f87574c0930e056d",
+   "b": "rss:9290a230c262d55a",
+   "similarity": 0.5641,
+   "same_event": false,
+   "reason": "Both are shopping/deals roundups for Cyber Monday, which are not news reports of a specific happening, so they cannot describe the same event."
+  },
+  {
+   "a": "guardian:ab90b7aec958b941",
+   "b": "rss:deca0555c52b460f",
+   "similarity": 0.5604,
+   "same_event": false,
+   "reason": "Both are Cyber Monday shopping/deals roundups covering different products (heated blankets and packing cubes versus streaming services), and shopping posts do not match news articles about a specific happening."
+  },
+  {
+   "a": "rss:6e8a99a3a6d192dd",
+   "b": "rss:bcab6afb7708bbb6",
+   "similarity": 0.5554,
+   "same_event": false,
+   "reason": "Both are Cyber Monday shopping roundups, but one covers clothing deals and the other covers TV deals, so they are different happenings rather than the same event."
+  },
+  {
+   "a": "guardian:ab90b7aec958b941",
+   "b": "guardian:f87574c0930e056d",
+   "similarity": 0.555,
+   "same_event": false,
+   "reason": "Both are Cyber Monday shopping/deals roundups, but they cover different sets of products and deals, so they are not reporting on the same specific happening."
+  },
+  {
+   "a": "rss:73e14debc6c44a3e",
+   "b": "rss:7502a54e55aaa6e8",
+   "similarity": 0.5546,
+   "same_event": false,
+   "reason": "Article A reports on Black Friday sales trends and consumer spending data, while Article B is a shopping deals roundup for Cyber Monday, which is not the same happening."
+  },
+  {
+   "a": "guardian:a890d9dfc117fcd7",
+   "b": "rss:3152c933d511d52d",
+   "similarity": 0.5521,
+   "same_event": false,
+   "reason": "Both are Cyber Monday shopping/deals roundups for different products (general UK deals vs. US smartwatch deals), which are shopping posts and not reports on the same specific event."
+  },
+  {
+   "a": "rss:2f9fbfa6c3c0da0c",
+   "b": "rss:3152c933d511d52d",
+   "similarity": 0.5472,
+   "same_event": false,
+   "reason": "Article A covers Nordstrom's Cyber Monday apparel and fashion deals, while Article B covers smartwatch deals from various retailers; these are shopping posts about different happenings, not the same news event."
+  },
+  {
+   "a": "rss:b7d70f93f101087c",
+   "b": "rss:bcab6afb7708bbb6",
+   "similarity": 0.5472,
+   "same_event": false,
+   "reason": "Both are shopping deal roundups (headphones vs. TV deals), which are not news events and describe different products and sales."
+  },
+  {
+   "a": "guardian:a890d9dfc117fcd7",
+   "b": "rss:b7d70f93f101087c",
+   "similarity": 0.5469,
+   "same_event": false,
+   "reason": "Both are shopping deal roundups for Cyber Monday, which are not news reports of a specific happening, and they cover different products and retailers."
+  },
+  {
+   "a": "rss:1795904a9472c81d",
+   "b": "rss:7502a54e55aaa6e8",
+   "similarity": 0.5466,
+   "same_event": false,
+   "reason": "Article A is about security experts warning of Cyber Monday scam risks after tech outages, while Article B is a shopping deals roundup, which is a shopping post and a different happening."
+  },
+  {
+   "a": "rss:2f9fbfa6c3c0da0c",
+   "b": "rss:7502a54e55aaa6e8",
+   "similarity": 0.5454,
+   "same_event": false,
+   "reason": "Article A covers Nordstrom's Cyber Monday sale, while Article B is a roundup of Cyber Monday deals from many retailers; these are shopping deal posts rather than reports on the same specific happening."
+  },
+  {
+   "a": "guardian:78abb8bea19001f7",
+   "b": "nyt:c5fbf616f3cf6175",
+   "similarity": 0.5445,
+   "same_event": false,
+   "reason": "Article A is a broad US politics live blog covering multiple events, including Democrats' Senate leader vote, while Article B focuses specifically on Jensen Huang's upcoming Capitol Hill testimony about Nvidia chips in China; they overlap on the Nvidia hearings but are not the same specific happening."
+  },
+  {
+   "a": "rss:a0344d00e7650d39",
+   "b": "rss:deca0555c52b460f",
+   "similarity": 0.5433,
+   "same_event": false,
+   "reason": "Both are Cyber Monday shopping/deals posts covering different products (laptops versus streaming services), not the same specific news happening."
+  },
+  {
+   "a": "rss:1795904a9472c81d",
+   "b": "rss:73e14debc6c44a3e",
+   "similarity": 0.5401,
+   "same_event": false,
+   "reason": "Article A covers cybersecurity risks and scam warnings for Cyber Monday, while Article B reports on Black Friday and Cyber Monday sales figures; they share a topic but not the same specific happening."
+  },
+  {
+   "a": "nyt:c5fbf616f3cf6175",
+   "b": "rss:55f8e43975d08026",
+   "similarity": 0.54,
+   "same_event": true,
+   "reason": "Both articles concern the same congressional scrutiny of Nvidia chips reaching China, with Article A describing the upcoming testimony and Article B commenting on the reports prompting the investigation."
+  },
+  {
+   "a": "rss:56329842c35bef72",
+   "b": "rss:9f426499c012758e",
+   "similarity": 0.5381,
+   "same_event": false,
+   "reason": "Article A is about Israel authorizing foreign peacekeepers for Gaza, while Article B is about Trump urging Israel not to strike Iran; these are different happenings."
+  },
+  {
+   "a": "guardian:f87574c0930e056d",
+   "b": "rss:3152c933d511d52d",
+   "similarity": 0.5364,
+   "same_event": false,
+   "reason": "Both are Cyber Monday shopping/deals posts, which never match a news article, and they cover different product roundups (durable goods vs. smartwatches)."
+  },
+  {
+   "a": "guardian:ab90b7aec958b941",
+   "b": "rss:a0344d00e7650d39",
+   "similarity": 0.5359,
+   "same_event": false,
+   "reason": "Article A is a shopping roundup of Cyber Monday deals on heated blankets, packing cubes and sleep masks, while Article B is a deals post about MacBook Neo and laptop sales; these are different shopping posts, not the same news happening."
+  },
+  {
+   "a": "rss:73e14debc6c44a3e",
+   "b": "rss:bf58f1a748492df7",
+   "similarity": 0.5343,
+   "same_event": false,
+   "reason": "Article A reports on overall Black Friday and Cyber Monday spending trends, while Article B is a shopping deals roundup for iPads, which is not the same happening."
+  },
+  {
+   "a": "guardian:a890d9dfc117fcd7",
+   "b": "rss:d302bc284d51b6e1",
+   "similarity": 0.5335,
+   "same_event": false,
+   "reason": "Article A is a UK Cyber Monday product-deals shopping roundup, while Article B is a US sportsbook promo-code post; both are shopping/promo content about different offers, not the same happening."
+  },
+  {
+   "a": "guardian:77846fe43f7cb634",
+   "b": "rss:bcab6afb7708bbb6",
+   "similarity": 0.533,
+   "same_event": false,
+   "reason": "Both are shopping/deals roundups for Cyber Monday, but cover different products (plastic-free goods vs. TVs), and shopping posts never match a news article."
+  },
+  {
+   "a": "rss:2f9fbfa6c3c0da0c",
+   "b": "rss:d302bc284d51b6e1",
+   "similarity": 0.5326,
+   "same_event": false,
+   "reason": "Article A is a retail shopping deal post for Nordstrom's Cyber Monday sale, while Article B is a sportsbook promo code affiliate post; they cover different deals and are not the same happening."
+  },
+  {
+   "a": "rss:3152c933d511d52d",
+   "b": "rss:d302bc284d51b6e1",
+   "similarity": 0.532,
+   "same_event": false,
+   "reason": "Article A is a Cyber Monday smartwatch shopping deals roundup, while Article B is a Cyber Monday sportsbook promo code post; they are different shopping/promotional pieces about unrelated products and not the same happening."
+  },
+  {
+   "a": "rss:6e8a99a3a6d192dd",
+   "b": "rss:a0344d00e7650d39",
+   "similarity": 0.5292,
+   "same_event": false,
+   "reason": "Article A covers Cyber Monday clothing deals at Macy's and Aerie, while Article B covers Cyber Monday laptop deals on MacBooks; these are different shopping promotions, not the same happening."
+  },
+  {
+   "a": "rss:6e8a99a3a6d192dd",
+   "b": "rss:deca0555c52b460f",
+   "similarity": 0.5283,
+   "same_event": false,
+   "reason": "Both are Cyber Monday shopping deal roundups for different products (clothing versus streaming services), which are different happenings and shopping posts that do not match news articles."
+  },
+  {
+   "a": "rss:9290a230c262d55a",
+   "b": "rss:d302bc284d51b6e1",
+   "similarity": 0.5278,
+   "same_event": false,
+   "reason": "Article A is a shopping roundup of Cyber Monday TV deals, while Article B is a promo-code post about sportsbook bonuses; they cover different happenings and neither is a news event."
+  },
+  {
+   "a": "rss:d302bc284d51b6e1",
+   "b": "rss:deca0555c52b460f",
+   "similarity": 0.527,
+   "same_event": false,
+   "reason": "Article A is a sportsbook promo code post and Article B is a streaming deals shopping piece; both are shopping or deals content about different offers, not the same news happening."
+  },
+  {
+   "a": "rss:7502a54e55aaa6e8",
+   "b": "rss:b7d70f93f101087c",
+   "similarity": 0.5249,
+   "same_event": false,
+   "reason": "Both are Cyber Monday shopping/deal roundups, which are not news events, and they cover different products and sales rather than one specific happening."
+  },
+  {
+   "a": "guardian:78abb8bea19001f7",
+   "b": "rss:84ea72e0000e7e10",
+   "similarity": 0.5236,
+   "same_event": false,
+   "reason": "Article A is a broad live blog about Congress returning, covering Nvidia hearings and a Senate leader vote, while Article B focuses specifically on Jensen Huang's congressional hearings and the split-screen conflict with the GTC conference; they overlap on the Nvidia hearings but are not the same specific happening."
+  },
+  {
+   "a": "rss:9290a230c262d55a",
+   "b": "rss:a0344d00e7650d39",
+   "similarity": 0.5227,
+   "same_event": false,
+   "reason": "Article A is a shopping roundup of Cyber Monday TV deals, while Article B is a shopping post about laptop deals; neither reports on the same specific happening."
+  },
+  {
+   "a": "nyt:c5fbf616f3cf6175",
+   "b": "rss:730ec999f257bae5",
+   "similarity": 0.5218,
+   "same_event": true,
+   "reason": "Both articles cover Jensen Huang's upcoming congressional testimony about Nvidia chips reaching China, and Article B's compliance announcement is a follow-up reaction to that same testimony and controversy."
+  },
+  {
+   "a": "guardian:a890d9dfc117fcd7",
+   "b": "rss:a0344d00e7650d39",
+   "similarity": 0.5182,
+   "same_event": false,
+   "reason": "Article A is a shopping roundup of UK Cyber Monday deals across many products, while Article B is a US-focused post about laptop deals on MacBook Neo; they are different deal posts, not the same specific happening."
+  },
+  {
+   "a": "guardian:ab90b7aec958b941",
+   "b": "rss:73e14debc6c44a3e",
+   "similarity": 0.5164,
+   "same_event": false,
+   "reason": "Article A is a shopping deals roundup for Cyber Monday, while Article B reports on Mastercard SpendingPulse data about Black Friday and Cyber Monday sales trends; they are not about the same specific happening."
+  },
+  {
+   "a": "rss:9a5a83c1854efccb",
+   "b": "rss:d62e0dbbaa72515e",
+   "similarity": 0.5163,
+   "same_event": false,
+   "reason": "Article A is about Xi Jinping's purges making Chinese officials fearful of acting, while Article B is about Kim Jong Un's state visit to China; these are different happenings despite both involving Xi."
+  },
+  {
+   "a": "nyt:c5fbf616f3cf6175",
+   "b": "rss:351d9e8639c6763c",
+   "similarity": 0.5153,
+   "same_event": false,
+   "reason": "Article A covers Huang's upcoming congressional testimony about Nvidia chips in China, while Article B covers Rep. Ro Khanna denying prior knowledge of allegations before a family trust's share sale; these are different happenings, though both involve Jensen Huang."
+  },
+  {
+   "a": "guardian:77846fe43f7cb634",
+   "b": "rss:6e8a99a3a6d192dd",
+   "similarity": 0.5133,
+   "same_event": false,
+   "reason": "Both are Cyber Monday shopping/deal posts, which are not news events; Article A covers plastic-free product deals while Article B covers clothing deals, so they are different happenings."
+  },
+  {
+   "a": "rss:351d9e8639c6763c",
+   "b": "rss:84ea72e0000e7e10",
+   "similarity": 0.5118,
+   "same_event": false,
+   "reason": "Article A covers Rep. Ro Khanna denying prior knowledge of allegations before a family trust's Nvidia share sale, while Article B covers Jensen Huang's upcoming Capitol Hill hearings and the GTC conference; these are related stories but different happenings."
+  },
+  {
+   "a": "guardian:77846fe43f7cb634",
+   "b": "rss:73e14debc6c44a3e",
+   "similarity": 0.5117,
+   "same_event": false,
+   "reason": "Article A is a shopping guide of plastic-free product deals, which is a shopping post, while Article B reports on Black Friday and Cyber Monday sales data and affordability concerns; they are different happenings."
+  },
+  {
+   "a": "nyt:08474c89615a51e1",
+   "b": "rss:9a5a83c1854efccb",
+   "similarity": 0.5103,
+   "same_event": false,
+   "reason": "Article A covers Kim Jong-un's visit to China and Xi's diplomatic leverage, while Article B covers Xi's purges and their effect on Chinese officials' willingness to govern; these are different happenings."
+  },
+  {
+   "a": "rss:2f9fbfa6c3c0da0c",
+   "b": "rss:a0344d00e7650d39",
+   "similarity": 0.5099,
+   "same_event": false,
+   "reason": "Article A is a shopping deals post about Nordstrom's Cyber Monday sale, while Article B is a shopping deals post about laptop deals at other retailers, so they describe different happenings and are shopping content."
+  },
+  {
+   "a": "rss:16f7d48d39f0a850",
+   "b": "rss:84ea72e0000e7e10",
+   "similarity": 0.5069,
+   "same_event": false,
+   "reason": "Article A focuses on Rep. Ro Khanna's stock trading controversy and his denial about Huang's affair, while Article B covers Jensen Huang's congressional testimony and the split-screen with Nvidia's GTC conference; they share context but describe different happenings."
+  },
+  {
+   "a": "nyt:c5fbf616f3cf6175",
+   "b": "rss:270d6ff70ebca8cb",
+   "similarity": 0.5063,
+   "same_event": true,
+   "reason": "Both articles concern Nvidia CEO Jensen Huang's upcoming Capitol Hill congressional testimony about advanced chips reaching China, with Article B reporting a change to the format of that same testimony."
+  },
+  {
+   "a": "rss:06c2547b59868b1a",
+   "b": "rss:2f9fbfa6c3c0da0c",
+   "similarity": 0.5058,
+   "same_event": false,
+   "reason": "Article A is a Kate Spade Outlet Cyber Monday shopping promotion and Article B is a Nordstrom Cyber Monday sale roundup; both are retail deal posts about different sales, not the same news happening."
+  },
+  {
+   "a": "guardian:f87574c0930e056d",
+   "b": "rss:deca0555c52b460f",
+   "similarity": 0.5048,
+   "same_event": false,
+   "reason": "Both are shopping or deals roundups for Cyber Monday, not reports on the same specific news happening, and shopping posts are not treated as matching news articles."
+  },
+  {
+   "a": "guardian:ab90b7aec958b941",
+   "b": "rss:4b86d2745e832b0a",
+   "similarity": 0.5043,
+   "same_event": false,
+   "reason": "Article A is a roundup of Cyber Monday shopping deals on household goods, while Article B is a promotional post for a sports betting app's promo code; they cover different happenings and Article B is a promotional post rather than news."
+  },
+  {
+   "a": "rss:06c2547b59868b1a",
+   "b": "rss:6e8a99a3a6d192dd",
+   "similarity": 0.5042,
+   "same_event": false,
+   "reason": "Article A is a shopping deals post for Kate Spade Outlet, and Article B is a shopping roundup for clothing deals at Macy's and Aerie; they cover different retailers and are not reporting on the same specific happening."
+  },
+  {
+   "a": "rss:2f9fbfa6c3c0da0c",
+   "b": "rss:4b86d2745e832b0a",
+   "similarity": 0.5026,
+   "same_event": false,
+   "reason": "Article A is a shopping deals post for Nordstrom's Cyber Monday sale, while Article B is a promotional sign-up offer for the Underdog betting app; they are different promotions and not the same news event."
+  },
+  {
+   "a": "rss:33a60a27ec53a6a1",
+   "b": "rss:dd8e96fce1eae15f",
+   "similarity": 0.5026,
+   "same_event": false,
+   "reason": "Article A concerns a dispute between SpaceX and The Washington Post over reports of Iran using Starlink, while Article B describes a US strike on an Iranian sea drone in the Strait of Hormuz; these are different happenings."
+  },
+  {
+   "a": "rss:b7d70f93f101087c",
+   "b": "rss:deca0555c52b460f",
+   "similarity": 0.5025,
+   "same_event": false,
+   "reason": "Article A covers Cyber Monday headphone deals while Article B covers Cyber Monday streaming service deals, which are different shopping topics and not the same specific happening."
+  },
+  {
+   "a": "rss:0d44ffbed4021e29",
+   "b": "rss:16f7d48d39f0a850",
+   "similarity": 0.5019,
+   "same_event": false,
+   "reason": "Article A covers Rep. Randy Fine's call for harsh punishment for insider trading and a House GOP vote on stock trading limits, while Article B covers the controversy over Rep. Ro Khanna's stock trades and his denial about Jensen Huang's affair; these are different happenings, though both touch on congressional stock trading."
+  },
+  {
+   "a": "rss:2f9fbfa6c3c0da0c",
+   "b": "rss:bcab6afb7708bbb6",
+   "similarity": 0.5019,
+   "same_event": false,
+   "reason": "Article A covers Nordstrom's Cyber Monday apparel deals, while Article B covers general Cyber Monday TV deals from various retailers; these are shopping roundups, not the same specific happening."
+  },
+  {
+   "a": "rss:1795904a9472c81d",
+   "b": "rss:6e8a99a3a6d192dd",
+   "similarity": 0.5014,
+   "same_event": false,
+   "reason": "Article A covers cybersecurity risks and scam warnings tied to Cyber Monday, while Article B is a shopping deals roundup of clothing discounts, so they describe different happenings."
+  },
+  {
+   "a": "rss:2f9fbfa6c3c0da0c",
+   "b": "rss:73e14debc6c44a3e",
+   "similarity": 0.5009,
+   "same_event": false,
+   "reason": "Article A is a shopping/deals promotion for Nordstrom's Cyber Monday sale, while Article B reports on overall Black Friday and Cyber Monday sales trends and spending data, which are different happenings."
+  },
+  {
+   "a": "rss:351d9e8639c6763c",
+   "b": "rss:da9a5c3ce5c3cfdb",
+   "similarity": 0.5007,
+   "same_event": false,
+   "reason": "Article A is about Rep. Ro Khanna denying prior knowledge of Huang allegations before a family trust's Nvidia share sale, while Article B is about congressional committees scheduling testimony from Huang on espionage and chip export concerns; these are different happenings despite the shared subject of Jensen Huang."
+  },
+  {
+   "a": "rss:6e8a99a3a6d192dd",
+   "b": "rss:9290a230c262d55a",
+   "similarity": 0.5002,
+   "same_event": false,
+   "reason": "Both are Cyber Monday shopping deal roundups, but Article A covers clothing deals and Article B covers TV deals, so they are different happenings and shopping posts do not match news events."
+  },
+  {
+   "a": "guardian:f87574c0930e056d",
+   "b": "rss:b7d70f93f101087c",
+   "similarity": 0.5001,
+   "same_event": false,
+   "reason": "Both are shopping/deal roundups for Cyber Monday rather than reports on a single specific news happening, so they do not describe the same event."
+  }
+ ],
+ "guard_splits": [
+  {
+   "article": "rss:169d9bec84cc5225",
+   "main": "nyt:c5fbf616f3cf6175",
+   "similarity": 0.4679,
+   "article_headline": "The Hill: Nvidia tightens export control programs amid national security scandal",
+   "main_headline": "The New York Times: Jensen Huang in the Hot Seat"
+  },
+  {
+   "article": "rss:ac535968a4adbc03",
+   "main": "nyt:c5fbf616f3cf6175",
+   "similarity": 0.4805,
+   "article_headline": "NBC News: Nvidia to restrict foreign chip buyers, as Anthropic CEO calls for export controls",
+   "main_headline": "The New York Times: Jensen Huang in the Hot Seat"
+  },
+  {
+   "article": "rss:da9a5c3ce5c3cfdb",
+   "main": "nyt:c5fbf616f3cf6175",
+   "similarity": 0.4912,
+   "article_headline": "The Hill: Congress must Ignore memes and ask tough questions of Jensen Huang",
+   "main_headline": "The New York Times: Jensen Huang in the Hot Seat"
+  }
+ ]
+}

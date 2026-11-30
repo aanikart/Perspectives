@@ -1,6 +1,6 @@
 {
  "mode": "off",
- "date": "2026-11-30T19:57:24+00:00",
+ "date": "2026-11-30T21:02:31+00:00",
  "low": 0.5,
  "high": 0.7,
  "stats": {
@@ -37,7 +37,7 @@
    "id_b": "rss:bcab6afb7708bbb6",
    "outlet_b": "New York Post",
    "headline_b": "Best Cyber Monday TV deals we found out of thousands on the internet: Samsung, Sony, more",
-   "same_event": "yes",
+   "same_event": "no",
    "cosine": 0.6871,
    "band": "borderline",
    "predicted": "no",
@@ -1418,5 +1418,6 @@
   }
  ],
  "usage": null,
- "all_llm_verdicts": []
+ "all_llm_verdicts": [],
+ "guard_splits": []
 }

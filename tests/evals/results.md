@@ -2,32 +2,48 @@
 
 ## Clustering
 
-Method: pipeline/cluster.py grouping over all 156 frozen articles; 100 hand-labeled pairs (23 yes / 77 no); bands HIGH >= 0.7, LOW >= 0.5, chosen a priori, not tuned on this set. A pair counts as "same" if both articles land in the same story.
+Method: pipeline/cluster.py grouping over all 156 frozen articles; 100 hand-labeled pairs (22 yes / 78 no); bands HIGH >= 0.7, LOW >= 0.5, chosen a priori, not tuned on this set. A pair counts as "same" if both articles land in the same story.
 
-| LLM check | TP | FP | FN | TN | Precision | Recall | F1 | Accuracy |
+### How evaluation shaped the design
+
+Strict guard (current): every pair in a story must be >= LOW. A looser guard (every article >= LOW to the story's main, most central, article) was tried after the first evaluation and rejected: it tied overall but broke a direct 0.728 match, and for this app a wrong merge is worse than a missed one (docs/design_decisions.md). Label correction: row 2 (two Cyber Monday deal posts) yes -> no, per the shopping rule. These pairs informed those decisions, so they are not a clean held-out test; see the held-out plan in README.md.
+
+| Version | TP | FP | FN | TN | Precision | Recall | F1 | Accuracy |
 |---|---|---|---|---|---|---|---|---|
-| off | 14 | 0 | 9 | 77 | 1.00 | 0.61 | 0.76 | 0.91 |
-| on | 17 | 0 | 6 | 77 | 1.00 | 0.74 | 0.85 | 0.94 |
+| First evaluation, LLM off, labels as first reported | 14 | 0 | 9 | 77 | 1.00 | 0.61 | 0.76 | 0.91 |
+| First evaluation, LLM on, labels as first reported | 17 | 0 | 6 | 77 | 1.00 | 0.74 | 0.85 | 0.94 |
+| Rejected looser guard, LLM off, corrected labels | 14 | 0 | 8 | 78 | 1.00 | 0.64 | 0.78 | 0.92 |
+| Rejected looser guard, LLM on, corrected labels | 17 | 0 | 5 | 78 | 1.00 | 0.77 | 0.87 | 0.95 |
+| **Current (strict guard), LLM off**, corrected labels | 14 | 0 | 8 | 78 | 1.00 | 0.64 | 0.78 | 0.92 |
+| **Current (strict guard), LLM on**, corrected labels | 17 | 0 | 5 | 78 | 1.00 | 0.77 | 0.87 | 0.95 |
+
+### Current version (strict guard)
+
+The LLM-on numbers come from the first live run (same rule; not re-run, to avoid new API calls). That run predates split logging, so its guard splits are not listed.
+
+| Version | TP | FP | FN | TN | Precision | Recall | F1 | Accuracy |
+|---|---|---|---|---|---|---|---|---|
+| LLM check off | 14 | 0 | 8 | 78 | 1.00 | 0.64 | 0.78 | 0.92 |
+| LLM check on | 17 | 0 | 5 | 78 | 1.00 | 0.77 | 0.87 | 0.95 |
 
 Labeled pairs per similarity band (label yes / no):
 
 | Band | Pairs | yes | no |
 |---|---|---|---|
 | high | 14 | 14 | 0 |
-| borderline | 13 | 7 | 6 |
+| borderline | 13 | 6 | 7 |
 | low | 73 | 2 | 71 |
 
 LLM-on run (claude-haiku-5-5, run_id `eval-cluster-20261130T195640Z`): 117 borderline pairs asked (cap 200), 11 merged, 0 failed, 6 articles split off by the chaining guard; 41800 input + 10143 output tokens, est. $0.0093. Labeled borderline pairs with an LLM verdict: 12 of 13.
 
-Run dates: off 2026-11-30T19:57:24+00:00, on 2026-11-30T19:56:40+00:00
+Run dates: off 2026-11-30T21:02:31+00:00, on 2026-11-30T19:56:40+00:00
 
 ### Wrong pairs, LLM check off: FP (0)
 
 - none
 
-### Wrong pairs, LLM check off: FN (9)
+### Wrong pairs, LLM check off: FN (8)
 
-- NBC News: "Cyber Monday smartwatch deals: Get Apple, Samsung and Garmin and more up to $300 off" / New York Post: "Best Cyber Monday TV deals we found out of thousands on the internet: Samsung, Sony, more" (cos 0.687, borderline, label yes) LLM: not asked
 - The Hill: "Jennings: 2028 hopefuls like Vance, Rubio should resign from Trump administration" / HuffPost: "Scott Jennings Delivers Blunt 2028 Advice To JD Vance And Marco Rubio: 'I Will Say This...'" (cos 0.583, borderline, label yes) LLM: not asked
 - The Guardian: "Burnham urges Channel 4 to listen to Huw Edwards documentary critics before taking decision on airing – as it happened" / BBC News: "PM says Channel 4 must 'listen carefully' to abuse victims over Huw Edwards film" (cos 0.668, borderline, label yes) LLM: not asked
 - BBC News: "Spain's right wing seeks coalition as PM resigns as party leader over election loss" / Fox News: "Spain's shift to the right sets the stage for Europe's 2027 election battles" (cos 0.628, borderline, label yes) LLM: not asked
@@ -41,9 +57,8 @@ Run dates: off 2026-11-30T19:57:24+00:00, on 2026-11-30T19:56:40+00:00
 
 - none
 
-### Wrong pairs, LLM check on: FN (6)
+### Wrong pairs, LLM check on: FN (5)
 
-- NBC News: "Cyber Monday smartwatch deals: Get Apple, Samsung and Garmin and more up to $300 off" / New York Post: "Best Cyber Monday TV deals we found out of thousands on the internet: Samsung, Sony, more" (cos 0.687, borderline, label yes) LLM: different: Article A covers smartwatch deals and Article B covers TV deals on Cyber Monday; these are different shopping roundups, not the same specific happening.
 - The Hill: "5 things to know about Ro Khanna’s stock trading controversy" / Washington Examiner: "Randy Fine floats death penalty for lawmakers found guilty of insider stock trading" (cos 0.358, low, label yes)
 - The New York Times: "Spain Swings Right, and Europe Wonders if a Wave Is Building" / NBC News: "Spain’s right triumphs, cheering Trump and sending shock waves across Europe" (cos 0.748, high, label yes)
 - The Hill: "Trump-backed crypto token tumbles over the weekend" / Wall Street Journal: "Americans Have More Riding on the Stock Market Than Ever" (cos 0.226, low, label yes)
@@ -60,6 +75,14 @@ Run dates: off 2026-11-30T19:57:24+00:00, on 2026-11-30T19:56:40+00:00
 ### Broken by the LLM check (1)
 
 - The New York Times: "Spain Swings Right, and Europe Wonders if a Wave Is Building" / NBC News: "Spain’s right triumphs, cheering Trump and sending shock waves across Europe" (cos 0.748, high, label yes)
+
+### Articles split off by the guard, LLM check off (0)
+
+- none
+
+### Articles split off by the guard, LLM check on
+
+- not recorded (this run predates split logging)
 
 ### Cosine per labeled pair
 
@@ -80,7 +103,7 @@ Run dates: off 2026-11-30T19:57:24+00:00, on 2026-11-30T19:56:40+00:00
 | 13 | The Hill | Washington Examiner | 0.728 | high | yes | yes | yes |
 | 14 | NewsNation | Fox News | 0.718 | high | yes | yes | yes |
 | 15 | Wall Street Journal | NBC News | 0.692 | borderline | yes | no | yes |
-| 16 | NBC News | New York Post | 0.687 | borderline | yes | no | no |
+| 16 | NBC News | New York Post | 0.687 | borderline | no | no | no |
 | 17 | The Guardian | BBC News | 0.668 | borderline | yes | no | yes |
 | 18 | The Guardian | NBC News | 0.640 | borderline | no | no | no |
 | 19 | BBC News | Fox News | 0.628 | borderline | yes | no | yes |
