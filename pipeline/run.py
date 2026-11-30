@@ -1,8 +1,10 @@
-"""Run the pipeline once: `python -m pipeline.run`. (Currently: ingest stage only.)"""
+"""Run the pipeline once: `python -m pipeline.run [--llm-check]`. (Currently: ingest + cluster.)"""
+import argparse
 import logging
 from collections import Counter
+from datetime import datetime, timezone
 
-from pipeline import config, db
+from pipeline import cluster, config, db, llm
 from pipeline.ingest import guardian, nyt, rss
 from pipeline.ingest.commerce import drop_commerce
 from pipeline.ingest.util import cap_per_window
@@ -42,9 +44,13 @@ def ingest_all(dropped_per_outlet: Counter | None = None) -> dict[str, int]:
     return counts
 
 
-def main() -> None:
+def main(argv: list[str] | None = None) -> None:
+    parser = argparse.ArgumentParser(description="Run the pipeline once.")
+    cluster.add_llm_check_flag(parser)
+    args = parser.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
     logging.getLogger("httpx").setLevel(logging.WARNING)  # its request log would print the api-key
+    logging.getLogger("httpx2").setLevel(logging.WARNING)  # transport used by the anthropic SDK
     db.init_db()
     dropped = Counter()
     counts = ingest_all(dropped)
@@ -52,6 +58,15 @@ def main() -> None:
         print(f"{name}: {n} new articles")
     print(f"total: {sum(counts.values())} new articles")
     print("commerce filter dropped:", ", ".join(f"{o} {n}" for o, n in dropped.most_common()) or "none")
+
+    # Stage 2: cluster the last 48 hours into stories. LLM check only with --llm-check.
+    usage = llm.Usage()
+    now = datetime.now(timezone.utc)
+    run_id = now.strftime("%Y%m%dT%H%M%SZ")
+    stats = cluster.run(now=now, llm_check=args.llm_check, usage=usage, run_id=run_id)
+    usage.save(run_id)
+    print(cluster.summary(stats))
+    print(usage.summary())
 
 
 if __name__ == "__main__":

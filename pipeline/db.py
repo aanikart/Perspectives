@@ -20,6 +20,39 @@ CREATE TABLE IF NOT EXISTS articles (
     section      TEXT,
     fetched_at   TEXT NOT NULL    -- ISO 8601 UTC
 );
+
+-- Stories for the current 48-hour window; rebuilt on every clustering run.
+CREATE TABLE IF NOT EXISTS stories (
+    id                TEXT PRIMARY KEY,   -- "<run_id>-<n>"
+    run_id            TEXT NOT NULL,
+    created_at        TEXT NOT NULL,
+    headline          TEXT NOT NULL,      -- title of the article closest to the story's centroid
+    rep_article_id    TEXT NOT NULL,
+    first_published   TEXT NOT NULL,
+    last_published    TEXT NOT NULL,
+    n_articles        INTEGER NOT NULL,   -- 1 = single-article story
+    n_outlets         INTEGER NOT NULL,
+    n_left            INTEGER NOT NULL,   -- distinct outlets per side; shown, never used to group
+    n_center          INTEGER NOT NULL,
+    n_right           INTEGER NOT NULL
+);
+CREATE TABLE IF NOT EXISTS story_articles (
+    story_id               TEXT NOT NULL REFERENCES stories(id),
+    article_id             TEXT NOT NULL REFERENCES articles(id),
+    similarity_to_centroid REAL NOT NULL,
+    PRIMARY KEY (story_id, article_id)
+);
+-- Token usage and estimated cost of every LLM step, per run.
+CREATE TABLE IF NOT EXISTS llm_usage (
+    run_id        TEXT NOT NULL,
+    timestamp     TEXT NOT NULL,
+    step          TEXT NOT NULL,   -- prompt name, e.g. "cluster_check"
+    model         TEXT NOT NULL,
+    calls         INTEGER NOT NULL,
+    input_tokens  INTEGER NOT NULL,
+    output_tokens INTEGER NOT NULL,
+    est_cost_usd  REAL NOT NULL
+);
 """
 
 
@@ -60,5 +93,52 @@ def save_articles(articles: list[Article], db_path: Path | str | None = None) ->
         with conn:
             conn.executemany(sql, [{**asdict(a), "fetched_at": fetched_at} for a in articles])
         return conn.total_changes - before
+    finally:
+        conn.close()
+
+
+def articles_published_between(since: str, until: str, db_path: Path | str | None = None) -> list[dict]:
+    """Articles with since < published_at <= until (ISO UTC strings), oldest first."""
+    conn = connect(db_path)
+    try:
+        rows = conn.execute(
+            "SELECT id, outlet, url, title, abstract, published_at FROM articles "
+            "WHERE published_at > ? AND published_at <= ? ORDER BY published_at, id",
+            (since, until)).fetchall()
+    finally:
+        conn.close()
+    return [dict(r) for r in rows]
+
+
+def replace_stories(stories: list[dict], links: list[dict], db_path: Path | str | None = None) -> None:
+    """Replace all stories with this run's (the table holds the current window only).
+    Delete + insert in one transaction, so re-running never duplicates."""
+    conn = connect(db_path)
+    try:
+        with conn:
+            conn.execute("DELETE FROM story_articles")
+            conn.execute("DELETE FROM stories")
+            conn.executemany(
+                """INSERT INTO stories (id, run_id, created_at, headline, rep_article_id,
+                   first_published, last_published, n_articles, n_outlets, n_left, n_center, n_right)
+                   VALUES (:id, :run_id, :created_at, :headline, :rep_article_id, :first_published,
+                   :last_published, :n_articles, :n_outlets, :n_left, :n_center, :n_right)""",
+                stories)
+            conn.executemany(
+                "INSERT INTO story_articles (story_id, article_id, similarity_to_centroid) "
+                "VALUES (:story_id, :article_id, :similarity_to_centroid)", links)
+    finally:
+        conn.close()
+
+
+def save_llm_usage(rows: list[dict], db_path: Path | str | None = None) -> None:
+    """Append one row per (step, model) of a run to llm_usage."""
+    conn = connect(db_path)
+    try:
+        with conn:
+            conn.executemany(
+                """INSERT INTO llm_usage (run_id, timestamp, step, model, calls, input_tokens,
+                   output_tokens, est_cost_usd) VALUES (:run_id, :timestamp, :step, :model, :calls,
+                   :input_tokens, :output_tokens, :est_cost_usd)""", rows)
     finally:
         conn.close()

@@ -1,0 +1,270 @@
+{
+ "_note": "Hand-made test articles (fictional). 'vector' is a fake embedding so similarities are controlled. Test 'now' is 2026-11-30T12:00:00+00:00.",
+ "now": "2026-11-30T12:00:00+00:00",
+ "articles": [
+  {
+   "id": "rail-nbc",
+   "outlet": "NBC News",
+   "url": "https://example.com/rail-nbc",
+   "title": "Senate passes bipartisan rail safety bill after months of talks",
+   "abstract": "The bill adds new inspection rules for trains carrying hazardous materials.",
+   "published_at": "2026-11-30T09:00:00+00:00",
+   "vector": [
+    1,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.3,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "rail-bbc",
+   "outlet": "BBC News",
+   "url": "https://example.com/rail-bbc",
+   "title": "US Senate approves rail safety legislation",
+   "abstract": "Lawmakers voted 71-27 to tighten rules on freight trains.",
+   "published_at": "2026-11-30T10:00:00+00:00",
+   "vector": [
+    1,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.3,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "rail-fox",
+   "outlet": "Fox News",
+   "url": "https://example.com/rail-fox",
+   "title": "Rail safety bill clears Senate with bipartisan support",
+   "abstract": "The measure now heads to the House.",
+   "published_at": "2026-11-30T11:00:00+00:00",
+   "vector": [
+    1,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.3,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "fire-guardian",
+   "outlet": "The Guardian",
+   "url": "https://example.com/fire-guardian",
+   "title": "Wildfire forces evacuation of 3,000 homes near Boulder",
+   "abstract": "Strong winds pushed the blaze toward the city overnight.",
+   "published_at": "2026-11-29T20:00:00+00:00",
+   "vector": [
+    0.0,
+    1,
+    0.0,
+    0.0,
+    0.0,
+    0.3,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "fire-wtimes",
+   "outlet": "Washington Times",
+   "url": "https://example.com/fire-wtimes",
+   "title": "Thousands evacuated as Colorado wildfire spreads",
+   "abstract": "Officials said no injuries had been reported.",
+   "published_at": "2026-11-29T22:00:00+00:00",
+   "vector": [
+    0.0,
+    1,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.3,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "rates-fed",
+   "outlet": "The Hill",
+   "url": "https://example.com/rates-fed",
+   "title": "Fed holds interest rates steady at December meeting",
+   "abstract": "Policymakers signaled cuts could come next year.",
+   "published_at": "2026-11-30T06:00:00+00:00",
+   "vector": [
+    0.0,
+    0.0,
+    1,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.8,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "rates-ecb",
+   "outlet": "National Review",
+   "url": "https://example.com/rates-ecb",
+   "title": "European Central Bank cuts rates for the third time this year",
+   "abstract": "The ECB pointed to cooling inflation in the eurozone.",
+   "published_at": "2026-11-30T07:00:00+00:00",
+   "vector": [
+    0.0,
+    0.0,
+    1,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.8,
+    0.0
+   ]
+  },
+  {
+   "id": "bread-vox",
+   "outlet": "Vox",
+   "url": "https://example.com/bread-vox",
+   "title": "Why sourdough bread is having another moment",
+   "abstract": "Home bakers are back, and so are the starters.",
+   "published_at": "2026-11-30T08:00:00+00:00",
+   "vector": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "chain-wsj",
+   "outlet": "Wall Street Journal",
+   "url": "https://example.com/chain-wsj",
+   "title": "Chipmaker announces 2,000 layoffs",
+   "abstract": "The company cited weak demand for PC chips.",
+   "published_at": "2026-11-30T05:00:00+00:00",
+   "vector": [
+    0.0,
+    0.0,
+    0.0,
+    0.8,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.6
+   ]
+  },
+  {
+   "id": "chain-nn",
+   "outlet": "NewsNation",
+   "url": "https://example.com/chain-nn",
+   "title": "Chip industry faces a tough winter",
+   "abstract": "Layoffs and plant delays pile up across the sector.",
+   "published_at": "2026-11-30T05:30:00+00:00",
+   "vector": [
+    0.0,
+    0.0,
+    0.0,
+    1,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "chain-csm",
+   "outlet": "Christian Science Monitor",
+   "url": "https://example.com/chain-csm",
+   "title": "New chip plant in Ohio delayed to 2029",
+   "abstract": "Construction slowed as subsidies were renegotiated.",
+   "published_at": "2026-11-30T06:30:00+00:00",
+   "vector": [
+    0.0,
+    0.0,
+    0.0,
+    0.8,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    -0.6
+   ]
+  },
+  {
+   "id": "rail-nypost-old",
+   "outlet": "New York Post",
+   "url": "https://example.com/rail-nypost-old",
+   "title": "Senate rail safety bill stalls again",
+   "abstract": "Talks broke down over inspection rules.",
+   "published_at": "2026-11-27T09:00:00+00:00",
+   "vector": [
+    1,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.3,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ ]
+}

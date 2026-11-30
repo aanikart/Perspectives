@@ -21,3 +21,27 @@ HTTP_TIMEOUT = 20.0
 FEED_WINDOW_HOURS = 48  # the app shows stories from the last 48 hours
 MAX_PER_OUTLET = 25     # max articles per outlet in ANY 48-hour window, counting stored ones
                         # (see docs/design_decisions.md)
+
+# --- Clustering (pipeline/cluster.py) ---
+# Cosine-similarity bands for all-MiniLM-L6-v2 embeddings of "title. abstract".
+# Chosen a priori, NOT tuned on tests/evals (that labeled set is held out for evaluation):
+# MiniLM cosine for two paraphrases of the same sentence is usually ~0.7-0.9, for texts on the
+# same topic but different content usually ~0.4-0.65, and for unrelated news usually < 0.3.
+# So >= 0.70 is treated as "clearly the same event", 0.50-0.70 as "related, unsure" (borderline),
+# and < 0.50 as "different". HIGH sits at the top of the related range on purpose: a wrong merge
+# mislabels coverage, while a missed merge only shows the story twice.
+CLUSTER_LOW = 0.50
+CLUSTER_HIGH = 0.70
+EMBED_MODEL = "all-MiniLM-L6-v2"
+# Ask the cheap LLM "same event?" for borderline pairs. Off by default (costs money); turn on with
+# `--llm-check`. When off, borderline pairs are NOT merged.
+CLUSTER_LLM_CHECK = False
+CLUSTER_MAX_LLM_CALLS = 200   # per run, bounds cost; most similar borderline pairs are asked first
+
+# --- LLM usage / cost (pipeline/llm.py) ---
+# USD per million tokens: (input, output). Used only to log an estimated cost per run.
+PRICES_PER_MTOK = {
+    "claude-haiku-5-5": (0.10, 0.50),
+    "claude-sonnet-5-5": (2.00, 10.00),
+}
+LLM_MAX_TOKENS = 512
