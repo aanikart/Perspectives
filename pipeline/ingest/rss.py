@@ -72,6 +72,7 @@ def parse(raw: bytes | str, outlet: str) -> list[Article]:
             published_at=published,
             section=None,
             body=None,  # never store full text from feeds, even if content:encoded is present
+            categories=[t.get("term", "") for t in entry.get("tags", []) if t.get("term")],
         ))
     return articles
 

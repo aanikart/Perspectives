@@ -1,6 +1,6 @@
 """The one shape every ingest module returns."""
 import hashlib
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Optional
 
 
@@ -15,6 +15,8 @@ class Article:
     published_at: str            # ISO 8601, UTC
     section: Optional[str] = None
     body: Optional[str] = None   # only when the source officially provides full text
+    # Feed categories/tags, used only to filter commerce content at ingest (not stored).
+    categories: list[str] = field(default_factory=list)
 
 
 def make_id(source: str, url: str) -> str:

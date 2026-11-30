@@ -13,7 +13,10 @@ with concrete examples (story id, the bad claim, the source it contradicts) so t
 fix it.
 
 Evaluations to maintain:
-1. Clustering: precision/recall on `tests/evals/cluster_pairs.csv`.
+1. Clustering: precision/recall on `tests/evals/cluster_pairs.csv`. Load the data ONLY through
+   `tests/evals/data.py` (`load_cluster_pairs`, `load_cluster_articles`), which reads the frozen
+   `tests/evals/cluster_articles.json`. Never read `data/perspectives.db` for this eval: the live
+   database changes with every ingest and filter, and the labels must match the frozen text.
 2. Faithfulness: the judge checks every summary claim against its cited articles; report % supported.
 3. Order neutrality: summarize each story twice with shuffled source order; report how much the summaries differ.
 4. Feed balance: left/center/right share in our feed vs. a chronological feed.
