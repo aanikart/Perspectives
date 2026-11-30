@@ -1,0 +1,16 @@
+outlet,allsides_rating,bucket,source,checked_on,verified
+HuffPost,Left,left,https://www.allsides.com/news-source/huffpost-media-bias,2026-11-29,no
+Vox,Left,left,https://www.allsides.com/news-source/vox-news-media-bias,2026-11-29,no
+NBC News,Lean Left,left,https://www.allsides.com/news-source/nbc-news-media-bias,2026-11-29,no
+The New York Times,Lean Left,left,https://www.allsides.com/news-source/new-york-times-news-media-bias,2026-11-29,no
+The Guardian,Lean Left,left,https://www.allsides.com/news-source/guardian,2026-11-29,no
+BBC News,Center,center,https://www.allsides.com/news-source/bbc-news-media-bias,2026-11-29,no
+The Hill,Center,center,https://www.allsides.com/news-source/hill-media-bias,2026-11-29,no
+Axios,Center,center,https://www.allsides.com/news-source/axios-media-bias,2026-11-29,no
+Fox News,Right,right,https://www.allsides.com/news-source/fox-news-media-bias,2026-11-29,no
+National Review,Right,right,https://www.allsides.com/news-source/national-review,2026-11-29,no
+Washington Examiner,Lean Right,right,https://www.allsides.com/news-source/washington-examiner-media-bias,2026-11-29,no
+New York Post,Lean Right,right,https://www.allsides.com/news-source/new-york-post,2026-11-29,no
+Washington Times,Lean Right,right,https://www.allsides.com/news-source/washington-times-media-bias,2026-11-29,no
+Christian Science Monitor,Center,center,https://www.allsides.com/news-source/christian-science-monitor-media-bias,2026-11-30,yes
+NewsNation,Center,center,https://www.allsides.com/news-source/newsnation-media-bias,2026-11-30,yes

@@ -7,3 +7,4 @@ fastapi>=0.110
 uvicorn>=0.29
 anthropic>=0.40
 sentence-transformers>=3.0
+pyyaml>=6.0

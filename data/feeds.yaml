@@ -1,0 +1,50 @@
+# RSS feeds we ingest. Each feed is tagged with its outlet; the outlet name must match a row
+# in data/outlet_ratings.csv. Feeds checked on 2026-11-29 (HTTP 200, entries, newest < 7 days).
+# We store headline + summary + link only; full text in feeds (content:encoded) is ignored.
+feeds:
+  # left
+  - outlet: HuffPost
+    # The front-page feed (https://www.huffpost.com/section/front-page/feed) returned an empty
+    # channel on 2026-11-29, so we use HuffPost's own US News section feed instead
+    # (broader than the politics feed; 31 entries, checked 2026-11-30).
+    url: https://www.huffpost.com/section/us-news/feed
+    enabled: true
+  - outlet: Vox
+    url: https://www.vox.com/rss/index.xml
+    enabled: true
+  - outlet: NBC News
+    url: https://feeds.nbcnews.com/nbcnews/public/news
+    enabled: true
+  # center
+  - outlet: BBC News
+    url: https://feeds.bbci.co.uk/news/rss.xml
+    enabled: true
+  - outlet: The Hill
+    url: https://thehill.com/feed/
+    enabled: true
+  - outlet: Axios
+    url: https://api.axios.com/feed/
+    enabled: true
+  # NPR and PBS NewsHour were tested (working feeds) but rejected: AllSides rates both Lean Left.
+  - outlet: Christian Science Monitor
+    url: https://rss.csmonitor.com/feeds/all
+    enabled: true
+  - outlet: NewsNation
+    url: https://www.newsnationnow.com/feed/
+    enabled: true
+  # right
+  - outlet: Fox News
+    url: https://moxie.foxnews.com/google-publisher/latest.xml
+    enabled: true
+  - outlet: National Review
+    url: https://www.nationalreview.com/feed/
+    enabled: true
+  - outlet: Washington Examiner
+    url: https://www.washingtonexaminer.com/feed/
+    enabled: true
+  - outlet: New York Post
+    url: https://nypost.com/feed/
+    enabled: true
+  - outlet: Washington Times
+    url: https://www.washingtontimes.com/rss/headlines/news/
+    enabled: true

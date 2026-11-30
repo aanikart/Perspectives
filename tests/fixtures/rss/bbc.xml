@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?><rss xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom" version="2.0" xmlns:media="http://search.yahoo.com/mrss/">
+    <channel>
+        <title><![CDATA[BBC News]]></title>
+        <description><![CDATA[BBC News - News Front Page]]></description>
+        <link>https://www.bbc.co.uk/news</link>
+        <image>
+            <url>https://news.bbcimg.co.uk/nol/shared/img/bbc_news_120x60.gif</url>
+            <title>BBC News</title>
+            <link>https://www.bbc.co.uk/news</link>
+        </image>
+        <generator>RSS for Node</generator>
+        <lastBuildDate>Sun, 29 Nov 2026 23:21:27 GMT</lastBuildDate>
+        <atom:link href="https://feeds.bbci.co.uk/news/rss.xml" rel="self" type="application/rss+xml"/>
+        <copyright><![CDATA[Copyright: (C) British Broadcasting Corporation, see https://www.bbc.co.uk/usingthebbc/terms-of-use/#15metadataandrssfeeds for terms and conditions of reuse.]]></copyright>
+        <language><![CDATA[en-gb]]></language>
+        <ttl>15</ttl>
+        <item>
+            <title><![CDATA[DWP deploys extra staff with services still offline after cyber attack]]></title>
+            <description><![CDATA[Claimants should call the government helpline if their payments are late or they are concerned about the attack.]]></description>
+            <link>https://www.bbc.co.uk/news/articles/cxvg275y9de8o?at_medium=RSS&amp;at_campaign=rss</link>
+            <guid isPermaLink="false">https://www.bbc.co.uk/news/articles/cxvg275y9de8o#1</guid>
+            <pubDate>Sun, 29 Nov 2026 22:13:56 GMT</pubDate>
+            <media:thumbnail width="240" height="135" url="https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/a6ef/live/2c353ff0-ea95-11f1-a094-5fdc692f3e33.jpg"/>
+        </item>
+        <item>
+            <title><![CDATA[Huw Edwards documentary does him few favours - and leaves questions for Channel 4]]></title>
+            <description><![CDATA[The BBC's media editor Katie Razzall questions the public interest in the documentary about the disgraced former presenter.]]></description>
+            <link>https://www.bbc.co.uk/news/articles/cqy7re6378k8o?at_medium=RSS&amp;at_campaign=rss</link>
+            <guid isPermaLink="false">https://www.bbc.co.uk/news/articles/cqy7re6378k8o#1</guid>
+            <pubDate>Sun, 29 Nov 2026 20:01:22 GMT</pubDate>
+            <media:thumbnail width="240" height="134" url="https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/9ee4/live/23062040-ec32-11f1-8af5-9744093ca9e9.jpg"/>
+        </item>
+        <item>
+            <title><![CDATA[Man charged with 16-year-old girl's murder]]></title>
+            <description><![CDATA[Milon Matubber is due before magistrates over the death of the teenager at a house in east London.]]></description>
+            <link>https://www.bbc.co.uk/news/articles/cw7v21gpmer4o?at_medium=RSS&amp;at_campaign=rss</link>
+            <guid isPermaLink="false">https://www.bbc.co.uk/news/articles/cw7v21gpmer4o#1</guid>
+            <pubDate>Sun, 29 Nov 2026 16:20:02 GMT</pubDate>
+            <media:thumbnail width="240" height="135" url="https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/a0e2/live/f21b3420-ebf5-11f1-a13d-afbe46c7013a.jpg"/>
+        </item>
+        <item>
+            <title><![CDATA[Catherine wipes away tears listening to her children's messages during mountain challenge]]></title>
+            <description><![CDATA["Hello, Mummy. I love you so much", Princess Charlotte tells her mother in a motivational voice note featured in a new BBC documentary.]]></description>
+            <link>https://www.bbc.co.uk/news/videos/cm205vl77x57o?at_medium=RSS&amp;at_campaign=rss</link>
+            <guid isPermaLink="false">https://www.bbc.co.uk/news/videos/cm205vl77x57o#1</guid>
+            <pubDate>Sun, 29 Nov 2026 12:45:33 GMT</pubDate>
+            <media:thumbnail width="240" height="134" url="https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/eb63/live/a8ab8480-ebef-11f1-a13d-afbe46c7013a.jpg"/>
+        </item>
+        <item>
+            <title><![CDATA[Education secretary says curriculum shake-up will help teenagers 'find their passion']]></title>
+            <description><![CDATA[The revamp means teenagers can choose creative or technical options and drop some humanities subjects.]]></description>
+            <link>https://www.bbc.co.uk/news/articles/ckp80j72nry5o?at_medium=RSS&amp;at_campaign=rss</link>
+            <guid isPermaLink="false">https://www.bbc.co.uk/news/articles/ckp80j72nry5o#1</guid>
+            <pubDate>Sun, 29 Nov 2026 13:38:36 GMT</pubDate>
+            <media:thumbnail width="240" height="134" url="https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/5225/live/e1674410-ebe7-11f1-8b3e-2f7fe53d3e04.png"/>
+        </item>
+        
+    </channel>
+</rss>

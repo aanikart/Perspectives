@@ -18,3 +18,4 @@ MODEL_CHEAP = "claude-haiku-5-5"
 MODEL_MAIN = "claude-sonnet-5-5"
 
 HTTP_TIMEOUT = 20.0
+MAX_PER_OUTLET = 25  # newest articles kept per outlet per run (see docs/design_decisions.md)
