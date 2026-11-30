@@ -18,4 +18,6 @@ MODEL_CHEAP = "claude-haiku-5-5"
 MODEL_MAIN = "claude-sonnet-5-5"
 
 HTTP_TIMEOUT = 20.0
-MAX_PER_OUTLET = 25  # newest articles kept per outlet per run (see docs/design_decisions.md)
+FEED_WINDOW_HOURS = 48  # the app shows stories from the last 48 hours
+MAX_PER_OUTLET = 25     # max articles per outlet in ANY 48-hour window, counting stored ones
+                        # (see docs/design_decisions.md)

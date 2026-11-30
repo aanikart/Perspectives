@@ -31,6 +31,17 @@ def connect(db_path: Path | str | None = None) -> sqlite3.Connection:
     return conn
 
 
+def stored_urls_and_times(outlet: str, db_path: Path | str | None = None):
+    """(set of stored urls, list of stored published_at datetimes) for one outlet."""
+    conn = connect(db_path)
+    try:
+        rows = conn.execute("SELECT url, published_at FROM articles WHERE outlet = ?",
+                            (outlet,)).fetchall()
+    finally:
+        conn.close()
+    return {r["url"] for r in rows}, [datetime.fromisoformat(r["published_at"]) for r in rows]
+
+
 def init_db(db_path: Path | str | None = None) -> None:
     with connect(db_path) as conn:
         conn.executescript(SCHEMA)

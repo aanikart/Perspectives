@@ -5,24 +5,29 @@ from collections import Counter
 from pipeline import config, db
 from pipeline.ingest import guardian, nyt, rss
 from pipeline.ingest.commerce import drop_commerce
-from pipeline.ingest.util import cap_per_outlet
+from pipeline.ingest.util import cap_per_window
 
 log = logging.getLogger("pipeline.run")
 SOURCES = {"nyt": nyt.fetch, "guardian": guardian.fetch}
 
 
 def clean(articles, dropped_per_outlet: Counter):
-    """Drop commerce posts first (so they don't use up cap slots), then cap each outlet."""
+    """Drop commerce posts first (so they don't use up cap slots), then skip articles already
+    stored, then cap each outlet at MAX_PER_OUTLET per 48-hour window, counting stored ones."""
     kept, dropped = drop_commerce(articles)
     for a, reason in dropped:
         log.info("commerce filter dropped %s: %s (%s)", a.outlet, a.title[:80], reason)
         dropped_per_outlet[a.outlet] += 1
-    return cap_per_outlet(kept, config.MAX_PER_OUTLET)
+    stored_times, new = {}, []
+    for outlet in {a.outlet for a in kept}:
+        urls, stored_times[outlet] = db.stored_urls_and_times(outlet)
+        new += [a for a in kept if a.outlet == outlet and a.url not in urls]
+    return cap_per_window(new, stored_times, config.MAX_PER_OUTLET, config.FEED_WINDOW_HOURS)
 
 
 def ingest_all(dropped_per_outlet: Counter | None = None) -> dict[str, int]:
     """Fetch each source and save it. One failing source is logged and doesn't stop the others.
-    Commerce posts are dropped, then every outlet is capped at its newest MAX_PER_OUTLET."""
+    Commerce posts are dropped, then each outlet is capped per 48-hour window (see clean)."""
     dropped_per_outlet = dropped_per_outlet if dropped_per_outlet is not None else Counter()
     counts = {}
     for name, fetch in SOURCES.items():
