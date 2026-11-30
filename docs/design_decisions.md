@@ -7,3 +7,5 @@
 - Test fixtures: saved API responses keep only the fields our parsers read and 5 items each. No full article text (e.g. Guardian `bodyText`) is kept in the repo, so we don't redistribute publisher content beyond what the tests need.
 - HuffPost: its front-page RSS feed was empty, so we use HuffPost's own US News feed (same outlet, broad news) rather than the narrower politics feed.
 - Center outlets: to reach 5 left / 5 center / 5 right we tested AP News, NPR and PBS NewsHour. AP's feeds were dead. NPR and PBS NewsHour had working feeds, but on checking AllSides by hand (2026-11-30) both are rated Lean Left, so we rejected them as center rather than mislabel them. We added the Christian Science Monitor and NewsNation instead, both rated Center by AllSides (verified by hand).
+- The Guardian: listed as Lean Left; AllSides rates it Left. Still in the left bucket.
+- Axios removed: AllSides rates it Lean Left, not Center. Replaced with the Wall Street Journal (Center) to keep 5/5/5.

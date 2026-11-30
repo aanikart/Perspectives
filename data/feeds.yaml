@@ -22,8 +22,10 @@ feeds:
   - outlet: The Hill
     url: https://thehill.com/feed/
     enabled: true
-  - outlet: Axios
-    url: https://api.axios.com/feed/
+  # Axios removed: AllSides rates it Lean Left, not Center. Replaced with the Wall Street Journal.
+  - outlet: Wall Street Journal
+    # WSJ's world news feed: headlines + short summaries only (the site is paywalled; we never fetch pages).
+    url: https://feeds.content.dowjones.io/public/rss/RSSWorldNews
     enabled: true
   # NPR and PBS NewsHour were tested (working feeds) but rejected: AllSides rates both Lean Left.
   - outlet: Christian Science Monitor
