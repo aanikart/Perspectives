@@ -370,3 +370,75 @@ def test_summary_output_has_both_lengths(db_path):
     out = tag.summary(run(db_path, writer()))
     assert "short framing: 3 written (3 valid first try" in out
     assert "full framing: 3 written (3 valid first try" in out
+
+
+# ---------- --recheck: stored valid rows against today's rules ----------
+
+def store_old_rule_row(path, side, length, text):
+    """Make a stored row look like it was written (and passed) under older, looser rules."""
+    conn = sqlite3.connect(path)
+    with conn:
+        conn.execute("UPDATE framings SET text = ?, valid = 1 WHERE side = ? AND length = ?",
+                     (text, side, length))
+    conn.close()
+
+
+def test_recheck_regenerates_only_stale_valid_rows(db_path):
+    """Valid rows that fail today's checks (absence phrase, another side's citation) are rewritten
+    and their judgments replaced; still-passing rows and flagged rows are left alone."""
+    def first(prompt, n):   # right short is flagged; everything else passes
+        if is_short(prompt) and own_ids(prompt)[0] == "rss:rrr1":
+            return json.dumps({"framing": "Outlets lead with the ruling, unlike others [rss:rrr1]."})
+        return good_answer(prompt)
+    run(db_path, writer(first))
+    left_id = own_ids_for(db_path, "left")
+    store_old_rule_row(db_path, "left", "full", f"Outlets lead with the ruling and do not mention costs [{left_id}].")
+    store_old_rule_row(db_path, "center", "full", "Outlets lead with the ruling [rss:rrr1].")   # other side
+    before, js_before = framings(db_path), judgments(db_path)
+    w = writer(lambda prompt, n: good_answer(prompt))
+    stats = tag.run(db_path=db_path, usage=llm.Usage(), client=w, judge_client=judge_with("supported"),
+                    ratings=RATINGS, recheck=True)
+    assert {(s["side"], s["length"]) for s in stats["stale"]} == {("left", "full"), ("center", "full")}
+    assert len(w.requests) == 2 and stats["full"]["first_try"] == 2 and stats["short"]["items"] == 0
+    after = framings(db_path)
+    for side in ("left", "center"):
+        row = after[("run1-0001", side, "full")]
+        assert row["valid"] == 1 and "not mention" not in row["text"] and "rss:rrr1" not in row["text"]
+    untouched = lambda rows: {k: v for k, v in rows.items() if k[1:] not in {("left", "full"), ("center", "full")}}
+    assert untouched(after) == untouched(before)
+    assert after[("run1-0001", "right", "short")]["valid"] == 0          # flagged: not this mode's job
+    rewritten = [r for r in judgments(db_path) if r["length"] == "full" and r["side"] in ("left", "center")]
+    assert {r["attempt"] for r in rewritten} == {1} and len(rewritten) == 2
+    keep = lambda js: [r for r in js if not (r["length"] == "full" and r["side"] in ("left", "center"))]
+    assert keep(judgments(db_path)) == keep(js_before)
+
+
+def own_ids_for(path, side):
+    row = next(r for k, r in framings(path).items() if k[1] == side)
+    return json.loads(row["article_ids"])[0]
+
+
+def test_recheck_dry_run_lists_and_writes_nothing(db_path):
+    run(db_path, writer())
+    store_old_rule_row(db_path, "right", "short", "Outlets lead with the ruling, unlike others [rss:rrr1].")
+    rows, js = framings(db_path), judgments(db_path)
+    usage = llm.Usage()
+    stats = tag.run(db_path=db_path, usage=usage, client=FakeClient(no_calls),
+                    judge_client=FakeClient(no_calls), ratings=RATINGS, recheck=True, dry_run=True)
+    assert [(s["side"], s["length"]) for s in stats["stale"]] == [("right", "short")]
+    assert any('"unlike"' in r for r in stats["stale"][0]["reasons"])
+    assert framings(db_path) == rows and judgments(db_path) == js and usage.counts == {}
+    assert "recheck: 1 stored valid framing(s) fail the current checks" in tag.summary(stats)
+
+
+def test_recheck_with_nothing_stale_costs_nothing(db_path):
+    run(db_path, writer())
+    usage = llm.Usage()
+    stats = tag.run(db_path=db_path, usage=usage, client=FakeClient(no_calls),
+                    judge_client=FakeClient(no_calls), ratings=RATINGS, recheck=True)
+    assert stats["stale"] == [] and usage.counts == {}
+    assert stats["short"]["cached"] == stats["full"]["cached"] == 3
+
+
+def test_normal_run_summary_has_no_recheck_line(db_path):
+    assert "recheck" not in tag.summary(run(db_path, writer()))

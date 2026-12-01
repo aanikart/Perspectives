@@ -1,6 +1,8 @@
 """Stage 3: perspective framing, in two lengths.
 
-    python -m pipeline.tag          # frame the stories already in the database (no ingest/cluster)
+    python -m pipeline.tag                    # frame the stories already in the database
+    python -m pipeline.tag --recheck --dry-run  # list stored valid framings that fail today's rules
+    python -m pipeline.tag --recheck          # ... and regenerate exactly those
 
 For every story covered by at least 2 sides (left / center / right, from data/outlet_ratings.csv),
 the model describes each side's coverage twice:
@@ -23,6 +25,13 @@ outlets, so it describes the text in front of it, not what it expects from a lab
 Framings are keyed by a stable story key (hash of the sorted member article ids), because story
 ids change on every clustering run. A (side, length) that already has a valid framing for the
 same key is skipped, so re-runs cost nothing. Flagged ones are tried again on the next run.
+
+--recheck: rows written under older rules are not grandfathered. Every stored VALID framing is
+run again through the CURRENT deterministic checks (pipeline/checks.py: citations, banned
+phrases, absence phrases, length limits; no LLM). Only the ones that no longer pass are
+regenerated (same write -> check -> judge -> regenerate-once path; row and judgments replaced).
+Nothing else is written in this mode: no new or flagged framings, so the cost is exactly the
+stale rows.
 """
 import argparse
 import hashlib
@@ -105,18 +114,31 @@ def frame_side(side: str, by_side: dict[str, list[dict]], length: str, usage: ll
     return checks.write_checked(framing_task(side, by_side, length), usage, client, judge_client)
 
 
+def stale_problems(cached: dict | None, side: str, by_side: dict[str, list[dict]],
+                   length: str) -> list[dict]:
+    """Problems a stored VALID framing has under today's deterministic rules ([] = still fine).
+    Flagged or missing rows are not "stale": they are handled by a normal run."""
+    if not cached or not cached["valid"]:
+        return []
+    return checks.check_text(cached["text"], framing_task(side, by_side, length).rules)
+
+
 def now_iso() -> str:
     return datetime.now(timezone.utc).replace(microsecond=0).isoformat()
 
 
 def run(*, db_path=None, usage: llm.Usage | None = None, client=None, judge_client=None,
-        ratings: dict[str, str] | None = None) -> dict:
-    """Frame every side of every multi-side story, short and full. Returns stats per length."""
+        ratings: dict[str, str] | None = None, recheck: bool = False,
+        dry_run: bool = False) -> dict:
+    """Frame every side of every multi-side story, short and full. Returns stats per length.
+    recheck=True: regenerate ONLY stored valid framings that fail today's deterministic checks
+    (stats["stale"] lists them); dry_run=True with it: list them, write nothing."""
     usage = usage if usage is not None else llm.Usage()
     ratings = ratings if ratings is not None else load_ratings()
     db.init_db(db_path)
     stats = {"stories": 0, "single_side_skipped": 0, "multi_side": 0,
-             "short": checks.new_stats(), "full": checks.new_stats()}
+             "short": checks.new_stats(), "full": checks.new_stats(),
+             "recheck": recheck, "stale": []}
     for story_id, articles in db.story_members(db_path).items():
         stats["stories"] += 1
         by_side = split_by_side(articles, ratings)
@@ -128,7 +150,16 @@ def run(*, db_path=None, usage: llm.Usage | None = None, client=None, judge_clie
         for side in by_side:
             for length in config.LENGTHS:
                 cached = db.get_framing(key, side, length, db_path)
-                if cached and cached["valid"]:
+                if recheck:
+                    problems = stale_problems(cached, side, by_side, length)
+                    if not problems:     # still passes, or flagged/missing: not this mode's job
+                        stats[length]["cached"] += 1
+                        continue
+                    stats["stale"].append({"story_key": key, "side": side, "length": length,
+                                           "reasons": [p["reason"] for p in problems]})
+                    if dry_run:
+                        continue
+                elif cached and cached["valid"]:
                     stats[length]["cached"] += 1
                     if cached["story_id"] != story_id:
                         db.set_framing_story_id(key, side, length, story_id, db_path)
@@ -160,7 +191,12 @@ def run(*, db_path=None, usage: llm.Usage | None = None, client=None, judge_clie
 
 
 def summary(stats: dict) -> str:
-    return "\n".join(
+    stale = []
+    if stats.get("recheck"):
+        stale = [f"recheck: {len(stats['stale'])} stored valid framing(s) fail the current checks"]
+        stale += [f"  {s['story_key']} {s['side']} {s['length']}: " + "; ".join(s["reasons"])
+                  for s in stats["stale"]]
+    return "\n".join(stale +
         [f"framing: {stats['stories']} stories, {stats['single_side_skipped']} single-side skipped, "
          f"{stats['multi_side']} multi-side"]
         + checks.stats_lines("short framing", stats["short"])
@@ -168,13 +204,20 @@ def summary(stats: dict) -> str:
 
 
 def main(argv: list[str] | None = None) -> None:
-    argparse.ArgumentParser(description=__doc__.splitlines()[0]).parse_args(argv)
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--recheck", action="store_true",
+                        help="regenerate only stored valid framings that fail the current checks")
+    parser.add_argument("--dry-run", action="store_true",
+                        help="with --recheck: list the stale framings, call no model, write nothing")
+    args = parser.parse_args(argv)
+    if args.dry_run and not args.recheck:
+        parser.error("--dry-run only works with --recheck")
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
     logging.getLogger("httpx").setLevel(logging.WARNING)
     logging.getLogger("httpx2").setLevel(logging.WARNING)
     usage = llm.Usage()
     run_id = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
-    stats = run(usage=usage)
+    stats = run(usage=usage, recheck=args.recheck, dry_run=args.dry_run)
     usage.save(run_id)
     print(summary(stats))
     print(usage.summary())
