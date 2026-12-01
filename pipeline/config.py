@@ -56,3 +56,12 @@ FRAMING_EFFORT = "medium"     # writing, not a yes/no check
 FRAMING_MAX_TOKENS = 4096     # room for thinking + a 1-2 sentence JSON answer
 FRAMING_BODY_CHARS = 1500     # Guardian full text is cut to this many characters in the prompt
 FRAMING_MAX_SENTENCES = 2
+
+# --- Faithfulness judge (pipeline/judge.py) ---
+JUDGE_EFFORT = "medium"       # careful reading, not a quick yes/no
+JUDGE_MAX_TOKENS = 4096       # room for thinking + one verdict and reason per claim
+JUDGE_BODY_CHARS = 3000       # Guardian full text is cut to this many characters for the judge
+# Pass rule: passed = (score >= JUDGE_PASS_MIN_SCORE), where score = supported claims / all claims.
+# 1.0 means EVERY claim must be "supported"; one partially_supported or not_supported claim fails
+# the summary (it is then regenerated once, then flagged). Partial never counts as supported.
+JUDGE_PASS_MIN_SCORE = 1.0

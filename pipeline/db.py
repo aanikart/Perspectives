@@ -86,6 +86,21 @@ CREATE TABLE IF NOT EXISTS framings (
     created_at  TEXT NOT NULL,
     PRIMARY KEY (story_key, side)
 );
+-- Stage 4: the faithfulness judge's verdict on every claim (sentence) of a summary
+-- (pipeline/judge.py), with its reason, so each summary's score can be explained to a reader.
+-- attempt: 1 = first summary, 2 = the one regeneration. Re-judging the same attempt replaces it.
+CREATE TABLE IF NOT EXISTS judgments (
+    story_key   TEXT NOT NULL,     -- stable story key (same as framings)
+    attempt     INTEGER NOT NULL,
+    claim_index INTEGER NOT NULL,  -- 1-based sentence number in the summary
+    sentence    TEXT NOT NULL,     -- the summary sentence, citations included
+    cited_ids   TEXT NOT NULL,     -- JSON list of ids the sentence cites
+    verdict     TEXT NOT NULL,     -- supported / partially_supported / not_supported
+    reason      TEXT NOT NULL,
+    model       TEXT NOT NULL,
+    created_at  TEXT NOT NULL,
+    PRIMARY KEY (story_key, attempt, claim_index)
+);
 """
 
 
@@ -245,3 +260,42 @@ def set_framing_story_id(story_key: str, side: str, story_id: str,
                          (story_id, story_key, side))
     finally:
         conn.close()
+
+
+def save_judgments(rows: list[dict], db_path: Path | str | None = None) -> None:
+    """Store per-claim judge verdicts. Re-judging a (story_key, attempt) replaces its old rows."""
+    conn = connect(db_path)
+    try:
+        with conn:
+            for key in {(r["story_key"], r["attempt"]) for r in rows}:
+                conn.execute("DELETE FROM judgments WHERE story_key = ? AND attempt = ?", key)
+            conn.executemany(
+                """INSERT INTO judgments (story_key, attempt, claim_index, sentence, cited_ids,
+                   verdict, reason, model, created_at) VALUES (:story_key, :attempt, :claim_index,
+                   :sentence, :cited_ids, :verdict, :reason, :model, :created_at)""", rows)
+    finally:
+        conn.close()
+
+
+def all_judgments(db_path: Path | str | None = None) -> list[dict]:
+    conn = connect(db_path)
+    try:
+        rows = conn.execute("SELECT * FROM judgments ORDER BY story_key, attempt, claim_index").fetchall()
+    finally:
+        conn.close()
+    return [dict(r) for r in rows]
+
+
+def articles_by_id(ids, db_path: Path | str | None = None) -> dict[str, dict]:
+    """{id: {id, outlet, url, title, abstract, body}} for the given article ids."""
+    ids = list(ids)
+    if not ids:
+        return {}
+    conn = connect(db_path)
+    try:
+        rows = conn.execute(
+            f"SELECT id, outlet, url, title, abstract, body FROM articles WHERE id IN "
+            f"({','.join('?' * len(ids))})", ids).fetchall()
+    finally:
+        conn.close()
+    return {r["id"]: dict(r) for r in rows}
