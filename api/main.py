@@ -4,9 +4,12 @@ Run: uvicorn api.main:app --reload
 
 What a story needs to appear (see docs/design_decisions.md):
 - at least 2 sides (left/center/right) covered it, and
-- its neutral summary passed the citation check AND the judge (summaries.valid = 1).
+- its SHORT "what happened" passed the citation check AND the judge (summaries.valid = 1).
 Ranking uses only coverage breadth (distinct outlets) and recency, never outlet lean.
-Flagged (valid = 0) summaries and framings are never shown. Article bodies are never shown.
+
+Layers: the card shows the SHORT texts; "Read more" opens the FULL texts in place.
+Flagged (valid = 0) rows are never shown. Every side that covered a story keeps its column even
+when its framing is flagged or missing. Article bodies are never shown.
 """
 from datetime import date
 from pathlib import Path
@@ -22,7 +25,14 @@ from pipeline.ratings import BUCKETS, load_ratings
 from pipeline.tag import story_key
 
 MAX_STORIES = 10   # a finite briefing with a clear end
-SIDE_LABELS = {"left": "Left", "center": "Center", "right": "Right"}
+LENGTHS = ("short", "full")
+SIDE_LABELS = {"left": "Left-leaning", "center": "Center", "right": "Right-leaning"}
+# Muted-column copy (reader-facing; see docs/design_decisions.md)
+NOT_COVERED = "Not covered by {} outlets in our sources."
+HELD_BACK = "Framing held back: it didn't pass our fact-check."
+NOT_READY = "Framing not ready yet."
+FULL_HELD_BACK = "The detailed version was held back: it didn't pass our fact-check."
+FULL_NOT_READY = "The detailed version isn't ready yet."
 
 app = FastAPI(title="Perspectives")
 templates = Jinja2Templates(directory=Path(__file__).parent / "templates")
@@ -48,71 +58,99 @@ def load_stories(db_path) -> list[dict]:
     return stories
 
 
-def valid_texts(db_path):
-    """({story_key: summary text}, {(story_key, side): framing text}), valid rows only."""
+def load_texts(db_path):
+    """Summaries {(story_key, length): row}, framings {(story_key, side, length): row} and
+    topics {story_key: topic}. Each row is {"text", "valid"}; flagged rows are kept here only
+    so the page can say "held back" instead of "not ready". Their text is never rendered."""
     conn = db.connect(db_path)
     try:
-        summaries = {r["story_key"]: r["text"] for r in
-                     conn.execute("SELECT story_key, text FROM summaries WHERE valid = 1")}
-        framings = {(r["story_key"], r["side"]): r["text"] for r in
-                    conn.execute("SELECT story_key, side, text FROM framings WHERE valid = 1")}
+        summaries = {(r["story_key"], r["length"]): {"text": r["text"], "valid": r["valid"]}
+                     for r in conn.execute("SELECT story_key, length, text, valid FROM summaries")}
+        framings = {(r["story_key"], r["side"], r["length"]): {"text": r["text"], "valid": r["valid"]}
+                    for r in conn.execute("SELECT story_key, side, length, text, valid FROM framings")}
+        topics = {r["story_key"]: r["topic"] for r in conn.execute("SELECT story_key, topic FROM story_topics")}
     finally:
         conn.close()
-    return summaries, framings
+    return summaries, framings, topics
 
 
 def split_citations(text: str, numbers: dict[str, int]) -> list[dict]:
-    """Split AI text into plain-text parts and citation parts.
-    [a][b, c] -> parts {"text": ...} and {"cite": n, "id": article_id}. Unknown ids are dropped,
-    so a raw id is never shown to the reader."""
-    parts, pos = [], 0
+    """Split AI text into text parts and citation parts.
+    Adjacent citations ("[a][b, c]", "[a] [b]") become ONE part {"cites": [1, 2, 5]} (sorted,
+    no duplicates), shown as a single superscript. Unknown ids are dropped, so a raw id is
+    never shown. Whitespace before a citation is removed so it sits right after the word/period."""
+    parts: list[dict] = []
+    pos = 0
     for m in CITATION.finditer(text):
-        if m.start() > pos:
-            parts.append({"text": text[pos:m.start()]})
-        for aid in (i.strip() for i in m.group(1).split(",")):
-            if aid in numbers:
-                parts.append({"cite": numbers[aid], "id": aid})
+        between = text[pos:m.start()]
+        ids = [numbers[i.strip()] for i in m.group(1).split(",") if i.strip() in numbers]
+        if parts and "cites" in parts[-1] and not between.strip():
+            parts[-1]["cites"] = sorted(set(parts[-1]["cites"]) | set(ids))   # same cluster
+        else:
+            if between.rstrip():
+                parts.append({"text": between.rstrip()})
+            if ids:
+                parts.append({"cites": sorted(set(ids))})
+            elif between != between.rstrip():
+                parts.append({"text": " "})
         pos = m.end()
     if pos < len(text):
         parts.append({"text": text[pos:]})
-    return parts
+    # an all-unknown citation group that ended up empty leaves nothing behind
+    return [p for p in parts if p.get("cites") or p.get("text")]
+
+
+def layer(row: dict | None, numbers: dict[str, int]) -> dict:
+    """One text at one length: {"status": "ok"|"held_back"|"missing", "parts": [...] or None}."""
+    if row is None:
+        return {"status": "missing", "parts": None}
+    if not row["valid"]:
+        return {"status": "held_back", "parts": None}
+    return {"status": "ok", "parts": split_citations(row["text"], numbers)}
 
 
 def briefing(db_path=None, ratings: dict[str, str] | None = None) -> list[dict]:
     """Today's stories, ready to render (also served as JSON)."""
     db_path = db_path or config.DB_PATH
     ratings = load_ratings() if ratings is None else ratings
-    summaries, framings = valid_texts(db_path)
+    summaries, framings, topics = load_texts(db_path)
+    order = {side: i for i, side in enumerate(BUCKETS)}
     out = []
     for s in load_stories(db_path):
         arts = s["articles"]
         for a in arts:
             a["side"] = ratings.get(a["outlet"])   # None = outlet without a rating
-        sides = [side for side in BUCKETS if any(a["side"] == side for a in arts)]
+        covered = [side for side in BUCKETS if any(a["side"] == side for a in arts)]
         key = story_key(a["id"] for a in arts)
-        if len(sides) < 2 or key not in summaries:
+        short = summaries.get((key, "short"))
+        if len(covered) < 2 or not (short and short["valid"]):
             continue
         # Originals listed by side, then outlet; citation numbers follow this list.
-        order = {side: i for i, side in enumerate(BUCKETS)}
         arts.sort(key=lambda a: (order.get(a["side"], len(BUCKETS)), a["outlet"], a["id"]))
         numbers = {a["id"]: n for n, a in enumerate(arts, 1)}
-        for a in arts:
-            a["number"] = numbers[a["id"]]
+        articles = [{"number": numbers[a["id"]], "id": a["id"], "outlet": a["outlet"], "side": a["side"],
+                     "title": a["title"], "url": a["url"]} for a in arts]
+        sides = []
+        for side in BUCKETS:   # all three columns, always in the same order
+            side_arts = [a for a in articles if a["side"] == side]
+            col = {"side": side, "label": SIDE_LABELS[side], "covered": bool(side_arts),
+                   "outlets": sorted({a["outlet"] for a in side_arts}), "articles": side_arts}
+            if side_arts:
+                col["framing"] = {n: layer(framings.get((key, side, n)), numbers) for n in LENGTHS}
+            else:
+                col["framing"] = None
+                col["note"] = NOT_COVERED.format(SIDE_LABELS[side].lower())
+            sides.append(col)
         out.append({
             "key": key,
+            "topic": topics.get(key),
             "headline": s["headline"],
             "n_outlets": len({a["outlet"] for a in arts}),
+            "outlets_by_side": {c["side"]: len(c["outlets"]) for c in sides},
             "last_published": max(a["published_at"] for a in arts),
-            "sides": [{"side": side, "label": SIDE_LABELS[side],
-                       "outlets": sorted({a["outlet"] for a in arts if a["side"] == side})}
-                      for side in sides],
-            "summary": split_citations(summaries[key], numbers),
-            "framings": [{"side": side, "label": SIDE_LABELS[side],
-                          "parts": (split_citations(framings[(key, side)], numbers)
-                                    if (key, side) in framings else None)}
-                         for side in sides],
-            "articles": [{k: a[k] for k in ("number", "id", "outlet", "side", "title", "url")}
-                         for a in arts],
+            "summary": {n: layer(summaries.get((key, n)), numbers) for n in LENGTHS},
+            "sides": sides,
+            "articles": articles,
         })
     # Breadth of coverage first, then recency. Lean is never part of the ranking.
     out.sort(key=lambda s: s["last_published"], reverse=True)
@@ -121,17 +159,18 @@ def briefing(db_path=None, ratings: dict[str, str] | None = None) -> list[dict]:
 
 
 def render_parts(parts: list[dict], articles: list[dict]) -> Markup:
-    """Text with each citation as a small numbered link to the original article."""
-    urls = {a["number"]: a for a in articles}
+    """Text with each citation cluster as ONE small superscript: <sup>1, 2, 5</sup>, where each
+    number links to that original article (same number as in the originals list)."""
+    by_number = {a["number"]: a for a in articles}
     html = []
     for p in parts:
         if "text" in p:
             html.append(escape(p["text"]))
-        else:
-            a = urls[p["cite"]]
-            html.append(Markup('<a class="cite" href="{}" target="_blank" rel="noopener" '
-                               'title="{}">[{}]</a>').format(a["url"], f'{a["outlet"]}: {a["title"]}',
-                                                              p["cite"]))
+            continue
+        links = [Markup('<a href="{}" target="_blank" rel="noopener" title="{}">{}</a>').format(
+                     by_number[n]["url"], f'{by_number[n]["outlet"]}: {by_number[n]["title"]}', n)
+                 for n in p["cites"]]
+        html.append(Markup('<sup class="cites">{}</sup>').format(Markup(", ").join(links)))
     return Markup("").join(html)
 
 
@@ -139,10 +178,15 @@ templates.env.globals["render_parts"] = render_parts
 
 
 @app.get("/", response_class=HTMLResponse)
-def index(request: Request):
+def index(request: Request, expand: str | None = None):
+    """?expand=first or ?expand=<story_key> renders that card's details open (for screenshots)."""
     stories = briefing()
+    open_key = stories[0]["key"] if expand == "first" and stories else expand
     return templates.TemplateResponse(request, "briefing.html", {
-        "stories": stories, "today": date.today().strftime("%A, %B %-d, %Y")})
+        "stories": stories, "open_key": open_key,
+        "today": date.today().strftime("%A, %B %-d, %Y"),
+        "notes": {"held_back": HELD_BACK, "missing": NOT_READY},
+        "full_notes": {"held_back": FULL_HELD_BACK, "missing": FULL_NOT_READY}})
 
 
 @app.get("/api/briefing")

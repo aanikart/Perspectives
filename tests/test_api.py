@@ -1,4 +1,4 @@
-"""Reader app tests: FastAPI TestClient against a temporary DB built from fixture data (no network).
+"""Reader app tests: FastAPI TestClient against a temporary v2 DB built from fixture data (no network).
 Stories reuse the made-up articles of the framing tests (tests/fixtures/framing_stories.json)."""
 import json
 import re
@@ -19,11 +19,13 @@ MULTI = FIX["stories"]["run1-0001"]        # left + center + right
 ONE_SIDE = FIX["stories"]["run1-0002"]     # center only
 KEY_MULTI = story_key(a["id"] for a in MULTI)
 KEY_ONE = story_key(a["id"] for a in ONE_SIDE)
+# originals are numbered by side, then outlet: 1 Left Daily, 2 Middle Times, 3 Right Post, 4 Right Wire
+URL = {a["id"]: a["url"] for a in MULTI}
 
-SUMMARY = ("A federal judge paused the planned execution. [guardian:aaa1][rss:ccc1] "
-           "The administration filed an appeal. [rss:rrr1, rss:rrr2]")
-LEFT_FRAMING = "Left coverage stresses the judge's reasoning. [guardian:aaa1]"
-FLAGGED_RIGHT = "FLAGGED right framing text. [rss:rrr1]"
+SHORT_SUMMARY = ("SHORT: A federal judge paused the planned execution. [guardian:aaa1][rss:ccc1] "
+                 "The administration filed an appeal. [rss:rrr1, rss:rrr2]")
+FULL_SUMMARY = ("FULL: A federal judge paused the execution on Monday. [guardian:aaa1] "
+                "The administration appealed within hours. [rss:rrr1][rss:rrr2] [rss:ccc1]")
 
 
 def build_db(path, stories: dict[str, list[dict]]):
@@ -43,15 +45,27 @@ def build_db(path, stories: dict[str, list[dict]]):
     db.replace_stories(rows, links, path)
 
 
-def add_summary(path, key, text, valid=1):
-    db.save_summary({"story_key": key, "story_id": "x", "article_ids": "[]", "text": text, "valid": valid,
-                     "attempts": 1, "judge_score": 1.0, "n_claims": 2, "n_supported": 2, "problems": None,
-                     "model": "test", "created_at": "x"}, path)
+def add_summary(path, key, text, length="short", valid=1):
+    db.save_summary({"story_key": key, "length": length, "story_id": "x", "article_ids": "[]", "text": text,
+                     "valid": valid, "attempts": 1, "judge_score": 1.0, "n_claims": 2, "n_supported": 2,
+                     "problems": None, "model": "test", "created_at": "x"}, path)
 
 
-def add_framing(path, key, side, text, valid=1):
-    db.save_framing({"story_key": key, "side": side, "story_id": "x", "article_ids": "[]", "text": text,
-                     "valid": valid, "attempts": 1, "problems": None, "model": "test", "created_at": "x"}, path)
+def add_framing(path, key, side, text, length="short", valid=1):
+    db.save_framing({"story_key": key, "side": side, "length": length, "story_id": "x", "article_ids": "[]",
+                     "text": text, "valid": valid, "attempts": 1, "problems": None, "model": "test",
+                     "created_at": "x"}, path)
+
+
+def visible_text(html: str) -> str:
+    """Roughly what the reader sees: no <style>/<script>, no tags."""
+    html = re.sub(r"<(style|script)\b.*?</\1>", " ", html, flags=re.S)
+    return re.sub(r"<[^>]+>", " ", html)
+
+
+def section(html: str, start: str, end: str) -> str:
+    i = html.index(start)
+    return html[i:html.index(end, i)]
 
 
 @pytest.fixture
@@ -62,53 +76,173 @@ def client(tmp_path, monkeypatch):
     return path, TestClient(main.app)
 
 
-def test_valid_multi_side_story_is_shown_with_linked_citations(client):
+@pytest.fixture
+def full_story(client):
+    """MULTI with both summaries; left framings valid, center short flagged + full missing,
+    right short valid + full flagged."""
     path, c = client
     build_db(path, {"s1": MULTI})
-    add_summary(path, KEY_MULTI, SUMMARY)
-    add_framing(path, KEY_MULTI, "left", LEFT_FRAMING)
-    add_framing(path, KEY_MULTI, "right", FLAGGED_RIGHT, valid=0)
+    db.save_topic(KEY_MULTI, "s1", "Crime & Justice", path)
+    add_summary(path, KEY_MULTI, SHORT_SUMMARY, "short")
+    add_summary(path, KEY_MULTI, FULL_SUMMARY, "full")
+    add_framing(path, KEY_MULTI, "left", "LEFT-SHORT stresses the judge. [guardian:aaa1]", "short")
+    add_framing(path, KEY_MULTI, "left", "LEFT-FULL stresses the judge's reasoning. [guardian:aaa1]", "full")
+    add_framing(path, KEY_MULTI, "center", "FLAGGED center short. [rss:ccc1]", "short", valid=0)
+    add_framing(path, KEY_MULTI, "right", "RIGHT-SHORT focuses on the appeal. [rss:rrr1]", "short")
+    add_framing(path, KEY_MULTI, "right", "FLAGGED right full. [rss:rrr2]", "full", valid=0)
+    return path, c
+
+
+def test_short_texts_on_card_full_texts_in_expand(full_story):
+    _, c = full_story
     html = c.get("/").text
+    card = section(html, 'class="story"', '<details class="more"')
+    more = section(html, '<details class="more"', '<details class="originals-box"')
+    assert "SHORT: A federal judge" in card and "FULL:" not in card
+    assert "LEFT-SHORT" in card and "RIGHT-SHORT" in card and "LEFT-FULL" not in card
+    assert "FULL: A federal judge" in more and "LEFT-FULL" in more
+    assert "SHORT:" not in more and "LEFT-SHORT" not in more
+    assert "Read more" in more
+    assert "FLAGGED" not in html                     # flagged rows are never shown
 
-    assert "A federal judge paused the planned execution." in html
-    # every citation is a numbered link to that article's original URL; no raw ids anywhere
-    urls = {a["id"]: a["url"] for a in MULTI}
-    cites = re.findall(r'<a class="cite" href="([^"]+)" target="_blank" rel="noopener"[^>]*>\[(\d+)\]</a>', html)
-    assert {u for u, _ in cites} == set(urls.values())
-    for aid in urls:
-        assert f"[{aid}" not in html
-    # each original is listed and linked
-    for a in MULTI:
-        assert f'href="{a["url"]}" target="_blank" rel="noopener">{escape(a["title"])}</a>' in html
-    # all three sides shown; the flagged right framing is hidden, not the side
-    assert str(escape("Left coverage stresses the judge's reasoning.")) in html
+
+def test_flagged_or_missing_framing_keeps_the_side_with_its_outlet_links(full_story):
+    _, c = full_story
+    html = c.get("/").text
+    card = section(html, 'class="story"', '<details class="more"')
+    more = section(html, '<details class="more"', '<details class="originals-box"')
+    held = str(escape(main.HELD_BACK))
+    # short: center flagged -> held back, with the center outlet link still there
+    center = section(card, 'class="col center', "</section>")
+    assert held in center and f'href="{URL["rss:ccc1"]}"' in center
+    # full: right flagged -> held back with both right outlet links; center missing -> not ready
+    right = section(more, 'class="col right', "</section>")
+    assert held in right
+    assert f'href="{URL["rss:rrr1"]}"' in right and f'href="{URL["rss:rrr2"]}"' in right
+    assert str(escape(main.NOT_READY)) in section(more, 'class="col center', "</section>")
+    # every covered side keeps its column in both layers
+    for part in (card, more):
+        assert part.count('<section class="col') == 3
+        assert "Not covered" not in part
+
+
+def test_side_that_did_not_cover_gets_a_muted_note(client):
+    path, c = client
+    story = make_story(1, 2, "2026-11-30T10:00:00+00:00")        # Left Daily + Right Post only
+    build_db(path, {"s1": story})
+    add_summary(path, story_key(a["id"] for a in story), f"Something happened. [{story[0]['id']}]")
+    html = c.get("/").text
+    center = section(html, 'class="col center', "</section>")
+    assert "Not covered by center outlets in our sources." in center and "muted" in center
+    assert "Not covered by left-leaning" not in html and "Not covered by right-leaning" not in html
+    assert main.NOT_COVERED.format("right-leaning") == "Not covered by right-leaning outlets in our sources."
+
+
+def test_flagged_full_summary_says_held_back(client):
+    path, c = client
+    build_db(path, {"s1": MULTI})
+    add_summary(path, KEY_MULTI, SHORT_SUMMARY, "short")
+    add_summary(path, KEY_MULTI, "FLAGGED full. [guardian:aaa1]", "full", valid=0)
+    html = c.get("/").text
     assert "FLAGGED" not in html
-    assert "No framing available." in html          # right (flagged) and center (missing)
-    assert "What's your take?" in html
+    assert str(escape(main.FULL_HELD_BACK)) in html
 
 
-def test_citation_numbers_match_originals_list():
+def test_citations_are_superscripts_linking_to_the_right_originals(full_story):
+    _, c = full_story
+    html = c.get("/").text
+    sups = re.findall(r'<sup class="cites">(.*?)</sup>', html)
+    links = [re.findall(r'<a href="([^"]+)" target="_blank" rel="noopener"[^>]*>(\d+)</a>', s) for s in sups]
+    # the short summary's first sentence cites [guardian:aaa1][rss:ccc1] -> ONE superscript "1, 2"
+    assert links[0] == [(URL["guardian:aaa1"], "1"), (URL["rss:ccc1"], "2")]
+    assert links[1] == [(URL["rss:rrr1"], "3"), (URL["rss:rrr2"], "4")]
+    # the full summary's "[rss:rrr1][rss:rrr2] [rss:ccc1]" also becomes one sorted superscript
+    full = section(html, '<details class="more"', "</details>")
+    assert re.search(r'<sup class="cites"><a [^>]*>2</a>, <a [^>]*>3</a>, <a [^>]*>4</a></sup>', full)
+    # numbers match the originals list
+    for a_id, n in (("guardian:aaa1", 1), ("rss:ccc1", 2), ("rss:rrr1", 3), ("rss:rrr2", 4)):
+        assert re.search(rf'<span class="num">{n}\.</span>.*?href="{re.escape(URL[a_id])}"', html, re.S)
+    # no bracket citations and no raw ids anywhere the reader can see
+    text = visible_text(html)
+    assert not re.search(r"\[\d", text)
+    for aid in URL:
+        assert aid not in html
+
+
+def test_split_citations_merges_adjacent_groups_and_drops_unknown_ids():
     numbers = {"a": 1, "b": 2}
-    parts = main.split_citations("One. [a] Two. [a, b][zzz]", numbers)
-    assert [p.get("cite") for p in parts if "cite" in p] == [1, 1, 2]   # unknown id dropped
-    assert all("zzz" not in p.get("text", "") for p in parts)
+    parts = main.split_citations("One. [b][a] Two. [a, b][zzz] Three [zzz] end.", numbers)
+    assert parts == [{"text": "One."}, {"cites": [1, 2]}, {"text": " Two."}, {"cites": [1, 2]},
+                     {"text": " Three"}, {"text": " "}, {"text": " end."}]
 
 
-def test_flagged_summary_hides_story(client):
+def test_originals_listed_collapsed_and_linked(full_story):
+    _, c = full_story
+    html = c.get("/").text
+    box = section(html, '<details class="originals-box"', "</details>")
+    assert "Read the originals (4)" in box and " open" not in box.split(">")[0]
+    for a in MULTI:
+        assert f'href="{a["url"]}" target="_blank" rel="noopener">{escape(a["title"])}</a>' in box
+
+
+def test_card_header_topic_chips_and_take(full_story):
+    _, c = full_story
+    html = c.get("/").text
+    assert '<p class="topic">Crime &amp; Justice</p>' in html
+    assert "Covered by 4 outlets:" in html
+    assert '<span class="chip left">1 left</span>' in html
+    assert '<span class="chip center">1 center</span>' in html
+    assert '<span class="chip right">2 right</span>' in html
+    assert "Today's briefing" in html and "Perspectives" in html
+    assert "✓ Fact-checked against sources" in html
+    assert "What's your take?" in html and "Write a note" in html and "localStorage" in html
+
+
+def test_reader_copy_never_mentions_our_inputs(full_story):
+    _, c = full_story
+    text = visible_text(c.get("/").text).lower()
+    for phrase in ("excerpt", "summary", "summaries", "text provided"):
+        assert phrase not in text
+
+
+def test_expand_param_opens_one_card(full_story):
+    _, c = full_story
+    closed = c.get("/").text
+    assert re.search(r'<details class="more" id="more-[^"]+">', closed)
+    for q in ("first", KEY_MULTI):
+        html = c.get(f"/?expand={q}").text
+        assert f'<details class="more" id="more-{KEY_MULTI}" open>' in html
+        assert f'<details class="originals-box" id="originals-{KEY_MULTI}" open>' in html
+
+
+def test_json_exposes_both_lengths_and_topic(full_story):
+    _, c = full_story
+    s = c.get("/api/briefing").json()["stories"][0]
+    assert s["topic"] == "Crime & Justice"
+    assert s["summary"]["short"]["status"] == "ok" and s["summary"]["full"]["status"] == "ok"
+    sides = {col["side"]: col for col in s["sides"]}
+    assert sides["left"]["framing"]["full"]["status"] == "ok"
+    assert sides["center"]["framing"]["short"] == {"status": "held_back", "parts": None}
+    assert sides["center"]["framing"]["full"] == {"status": "missing", "parts": None}
+    assert sides["right"]["framing"]["full"]["status"] == "held_back"
+    assert "FLAGGED" not in json.dumps(s)
+
+
+def test_flagged_or_missing_short_summary_hides_story(client):
     path, c = client
     build_db(path, {"s1": MULTI})
-    add_summary(path, KEY_MULTI, "FLAGGED summary. [guardian:aaa1]", valid=0)
+    add_summary(path, KEY_MULTI, "FLAGGED short. [guardian:aaa1]", "short", valid=0)
+    add_summary(path, KEY_MULTI, FULL_SUMMARY, "full")      # a valid FULL alone is not enough
     html = c.get("/").text
-    assert "FLAGGED" not in html
-    assert 'class="story"' not in html
+    assert "FLAGGED" not in html and 'class="story"' not in html
     assert c.get("/api/briefing").json()["stories"] == []
 
 
 def test_single_side_story_excluded_even_with_valid_summary(client):
     path, c = client
     build_db(path, {"s1": MULTI, "s2": ONE_SIDE})
-    add_summary(path, KEY_MULTI, SUMMARY)
-    add_summary(path, KEY_ONE, "ONE SIDE summary. [rss:ccc2]")
+    add_summary(path, KEY_MULTI, SHORT_SUMMARY)
+    add_summary(path, KEY_ONE, "ONE SIDE. [rss:ccc2]")
     data = c.get("/api/briefing").json()
     assert [s["key"] for s in data["stories"]] == [KEY_MULTI]
     assert "ONE SIDE" not in c.get("/").text
@@ -134,19 +268,18 @@ def test_at_most_ten_cards_ranked_by_outlets_then_recency(client):
     stories = {f"s{n}": make_story(n, 2 + n % 3, f"2026-11-30T{n:02d}:00:00+00:00") for n in range(12)}
     build_db(path, stories)
     for members in stories.values():
-        add_summary(path, story_key(a["id"] for a in members), f"Summary. [{members[0]['id']}]")
+        add_summary(path, story_key(a["id"] for a in members), f"Something. [{members[0]['id']}]")
     data = c.get("/api/briefing").json()["stories"]
     assert len(data) == 10
-    assert c.get("/").text.count('class="story"') == 10
+    html = c.get("/").text
+    assert html.count('class="story"') == 10 and "Story 10 of 10" in html
     ranks = [(s["n_outlets"], s["last_published"]) for s in data]
     assert ranks == sorted(ranks, reverse=True)
     assert data[0]["n_outlets"] == 4 and data[0]["last_published"].startswith("2026-11-30T11")
 
 
-def test_json_has_no_article_bodies(client):
-    path, c = client
-    build_db(path, {"s1": MULTI})
-    add_summary(path, KEY_MULTI, SUMMARY)
+def test_json_has_no_article_bodies(full_story):
+    _, c = full_story
     text = json.dumps(c.get("/api/briefing").json())
     for a in MULTI:
         if a.get("body"):

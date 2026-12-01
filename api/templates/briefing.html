@@ -5,83 +5,156 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Perspectives: today's briefing</title>
 <style>
-  :root { --cardinal: #8C1515; --ink: #2e2d29; --muted: #5f574f; --line: #e2ddd8; }
+  :root { --cardinal: #8C1515; --ink: #2e2d29; --muted: #6b645d; --line: #e4dfda;
+          --left: #2F6DB5; --center: #9C6ADE; --right: #C0392B; --ok: #1f7a4d; }
   * { box-sizing: border-box; }
   body { margin: 0; background: #faf9f7; color: var(--ink);
-         font: 18px/1.6 Georgia, "Times New Roman", serif; }
-  header { background: var(--cardinal); color: #fff; padding: 1.25rem 1rem; }
-  header .inner, main { max-width: 42rem; margin: 0 auto; }
-  header h1 { margin: 0; font-size: 1.8rem; letter-spacing: .02em; }
-  header p { margin: .2rem 0 0; opacity: .9; font-family: system-ui, sans-serif; font-size: .95rem; }
-  main { padding: 1rem; }
-  .intro { color: var(--muted); font-family: system-ui, sans-serif; font-size: .95rem; }
-  article.story { background: #fff; border: 1px solid var(--line); border-radius: 6px;
-                  padding: 1.25rem; margin: 1.5rem 0; }
-  h2 { margin: 0 0 .4rem; font-size: 1.35rem; line-height: 1.3; }
-  h3 { margin: 1.25rem 0 .4rem; font: 600 .8rem/1.4 system-ui, sans-serif;
-       text-transform: uppercase; letter-spacing: .06em; color: var(--cardinal); }
-  .covered { margin: 0; color: var(--muted); font: .9rem/1.5 system-ui, sans-serif; }
-  .covered b { color: var(--ink); }
-  p { margin: .4rem 0; }
+         font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 64rem; margin: 0 auto; padding: 1.5rem 1rem; }
   a { color: var(--cardinal); }
-  a.cite { font: .7rem system-ui, sans-serif; vertical-align: super; text-decoration: none;
-           margin-left: 1px; }
-  .side { margin: .5rem 0; }
-  .side .label { font: 600 .9rem system-ui, sans-serif; }
-  .none { color: var(--muted); font-style: italic; }
-  ul.originals { padding-left: 1.2rem; margin: .4rem 0; font-size: .95rem; }
-  ul.originals li { margin: .3rem 0; }
-  .meta { color: var(--muted); font: .85rem system-ui, sans-serif; }
-  .take textarea { width: 100%; min-height: 4.5rem; font: inherit; font-size: .95rem; padding: .5rem;
-                   border: 1px solid var(--line); border-radius: 4px; }
-  .take button { margin-top: .4rem; padding: .4rem 1rem; border: 0; border-radius: 4px;
-                 background: var(--cardinal); color: #fff; font: .9rem system-ui, sans-serif; cursor: pointer; }
-  .take .saved { margin-left: .5rem; color: var(--muted); font: .85rem system-ui, sans-serif; }
-  .end { text-align: center; color: var(--muted); padding: 2rem 0 3rem; font-size: 1.2rem; }
+  .intro { color: var(--muted); margin: 0 0 1.5rem; }
+
+  article.story { background: #fff; border: 1px solid var(--line); border-radius: 14px;
+                  overflow: hidden; margin: 0 0 2rem; box-shadow: 0 1px 3px rgba(0,0,0,.05); }
+  .bar { background: var(--cardinal); color: #fff; display: flex; flex-wrap: wrap; gap: .25rem 1rem;
+         justify-content: space-between; align-items: baseline; padding: .8rem 1.5rem; }
+  .bar .brand { font-weight: 700; font-size: 1.3rem; }
+  .bar .when { font-size: .95rem; opacity: .95; }
+  .body { padding: 1.25rem 1.5rem 1.5rem; }
+  .topic { margin: 0; color: var(--muted); font-size: .78rem; font-weight: 600;
+           text-transform: uppercase; letter-spacing: .08em; }
+  h2 { margin: .2rem 0 .6rem; font-size: 1.75rem; line-height: 1.25; }
+  .covered { margin: 0 0 1rem; color: var(--muted); font-size: .95rem; }
+  .chip { display: inline-block; color: #fff; font-weight: 500; border-radius: 5px;
+          padding: .05rem .5rem; margin-left: .3rem; font-size: .9rem; }
+  .chip.left { background: var(--left); } .chip.center { background: var(--center); }
+  .chip.right { background: var(--right); }
+
+  .happened { background: #f4f3f1; border-radius: 10px; padding: 1rem 1.25rem; margin: 0 0 1rem; }
+  .label { margin: 0 0 .3rem; color: var(--muted); font-size: .78rem; font-weight: 600;
+           text-transform: uppercase; letter-spacing: .08em; }
+  .happened p { margin: 0; font-size: 1.05rem; }
+  .happened .checked { margin-top: .5rem; color: var(--ok); font-size: .9rem; font-weight: 500; }
+  sup.cites { font-size: .68em; line-height: 0; margin-left: 1px; white-space: nowrap; }
+  sup.cites a { text-decoration: none; }
+  sup.cites a:hover, sup.cites a:focus { text-decoration: underline; }
+
+  .sides { display: grid; grid-template-columns: repeat(3, 1fr); gap: .9rem; margin: 0 0 1rem; }
+  .col { border: 1px solid var(--line); border-top: 5px solid; border-radius: 8px; padding: .8rem 1rem; }
+  .col.left { border-top-color: var(--left); } .col.center { border-top-color: var(--center); }
+  .col.right { border-top-color: var(--right); }
+  .col h3 { margin: 0; font-size: 1.05rem; }
+  .col .outlets { margin: .1rem 0 .5rem; color: var(--muted); font-size: .88rem; }
+  .col p { margin: 0; }
+  .col.muted { background: #faf9f7; color: var(--muted); }
+  .col.muted.uncovered { border-top-color: #cfc9c3; }
+  .col .note { font-style: italic; }
+  @media (max-width: 720px) { .sides { grid-template-columns: 1fr; } h2 { font-size: 1.4rem; } }
+
+  details { margin: 0 0 1rem; }
+  details > summary { cursor: pointer; color: var(--cardinal); font-weight: 600; }
+  details.more[open] > summary { margin-bottom: .8rem; }
+  details.more > summary .less { display: none; }
+  details.more[open] > summary .less { display: inline; }
+  details.more[open] > summary .moretxt { display: none; }
+  ol.originals { list-style: none; padding: 0; margin: .5rem 0 0; }
+  ol.originals li { margin: .35rem 0; }
+  ol.originals .num { display: inline-block; min-width: 1.6rem; color: var(--muted); }
+  .side-tag { font-size: .8rem; color: var(--muted); }
+
+  .take { border: 2px dashed #d4cdc7; border-radius: 10px; padding: .9rem 1.25rem; margin: 0; }
+  .take > summary { list-style: none; display: flex; flex-wrap: wrap; gap: .6rem; align-items: center;
+                    justify-content: space-between; color: var(--ink); font-weight: 400; }
+  .take > summary::-webkit-details-marker { display: none; }
+  .take .button, .take button { background: var(--cardinal); color: #fff; border: 0; border-radius: 6px;
+                                padding: .45rem 1rem; font: 600 .95rem system-ui, sans-serif; cursor: pointer; }
+  .take[open] .button { display: none; }
+  .take textarea { width: 100%; min-height: 4.5rem; margin-top: .7rem; font: inherit; padding: .5rem;
+                   border: 1px solid var(--line); border-radius: 6px; }
+  .take .saved { margin-left: .5rem; color: var(--muted); font-size: .85rem; }
+  .end { text-align: center; color: var(--muted); padding: 1rem 0 3rem; font-size: 1.25rem; }
 </style>
 </head>
 <body>
-<header><div class="inner">
-  <h1>Perspectives</h1>
-  <p>{{ today }}</p>
-</div></header>
 <main>
-  <p class="intro">Today's briefing: {{ stories|length }} {{ "story" if stories|length == 1 else "stories" }}
-    covered by more than one side. Each shows how left, center and right outlets covered it,
-    with links to every original article. You decide what to make of it.</p>
+  <p class="intro">{{ stories|length }} {{ "story" if stories|length == 1 else "stories" }} today, each
+    covered by more than one side. See how left, center and right outlets reported it, read the
+    originals, and decide for yourself.</p>
+
+  {% macro columns(s, length) %}
+  <div class="sides">
+    {% for c in s.sides %}
+    {% set f = c.framing[length] if c.covered else None %}
+    <section class="col {{ c.side }}{% if not c.covered %} muted uncovered{% elif f.status != 'ok' %} muted held{% endif %}">
+      <h3>{{ c.label }} coverage</h3>
+      {% if not c.covered %}
+      <p class="note">{{ c.note }}</p>
+      {% else %}
+      <p class="outlets">{% for a in c.articles %}<a href="{{ a.url }}" target="_blank" rel="noopener">{{ a.outlet }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</p>
+      {% if f.status == 'ok' %}
+      <p>{{ render_parts(f.parts, s.articles) }}</p>
+      {% else %}
+      <p class="note">{{ notes[f.status] }}</p>
+      {% endif %}
+      {% endif %}
+    </section>
+    {% endfor %}
+  </div>
+  {% endmacro %}
 
   {% for s in stories %}
-  <article class="story" id="story-{{ s.key }}">
-    <h2>{{ s.headline }}</h2>
-    <p class="covered">Covered by
-      {% for side in s.sides %}<b>{{ side.label }}</b> ({{ side.outlets|join(", ") }}){% if not loop.last %} · {% endif %}{% endfor %}
-    </p>
+  {% set is_open = (open_key == s.key) %}
+  <article class="story" id="story-{{ s.key }}" data-key="{{ s.key }}">
+    <div class="bar"><span class="brand">Perspectives</span>
+      <span class="when">Today's briefing · {{ today }} · Story {{ loop.index }} of {{ stories|length }}</span></div>
+    <div class="body">
+      {% if s.topic %}<p class="topic">{{ s.topic }}</p>{% endif %}
+      <h2>{{ s.headline }}</h2>
+      <p class="covered">Covered by {{ s.n_outlets }} outlet{{ "" if s.n_outlets == 1 else "s" }}:
+        {%- for side, n in s.outlets_by_side.items() if n %} <span class="chip {{ side }}">{{ n }} {{ side }}</span>{% endfor %}</p>
 
-    <h3>What happened</h3>
-    <p>{{ render_parts(s.summary, s.articles) }}</p>
-    <p class="meta">AI-written summary. Every sentence was checked against the articles it cites.</p>
+      <div class="happened">
+        <p class="label">What happened</p>
+        <p>{{ render_parts(s.summary.short.parts, s.articles) }}</p>
+        <p class="checked">✓ Fact-checked against sources</p>
+      </div>
 
-    <h3>How each side covered it</h3>
-    {% for f in s.framings %}
-    <div class="side">
-      <span class="label">{{ f.label }}:</span>
-      {% if f.parts %}{{ render_parts(f.parts, s.articles) }}{% else %}<span class="none">No framing available.</span>{% endif %}
+      {{ columns(s, "short") }}
+
+      <details class="more" id="more-{{ s.key }}"{% if is_open %} open{% endif %}>
+        <summary><span class="moretxt">Read more</span><span class="less">Show less</span></summary>
+        <div class="happened full">
+          <p class="label">What happened, in detail</p>
+          {% if s.summary.full.status == 'ok' %}
+          <p>{{ render_parts(s.summary.full.parts, s.articles) }}</p>
+          <p class="checked">✓ Fact-checked against sources</p>
+          {% else %}
+          <p class="note"><em>{{ full_notes[s.summary.full.status] }}</em></p>
+          {% endif %}
+        </div>
+        {{ columns(s, "full") }}
+      </details>
+
+      <details class="originals-box" id="originals-{{ s.key }}"{% if is_open %} open{% endif %}>
+        <summary>Read the originals ({{ s.articles|length }})</summary>
+        <ol class="originals">
+          {% for a in s.articles %}
+          <li><span class="num">{{ a.number }}.</span><b>{{ a.outlet }}</b>
+            <span class="side-tag">({{ a.side ~ " lean" if a.side else "unrated" }})</span>:
+            <a href="{{ a.url }}" target="_blank" rel="noopener">{{ a.title }}</a></li>
+          {% endfor %}
+        </ol>
+      </details>
+
+      <details class="take" id="take-{{ s.key }}" data-key="{{ s.key }}">
+        <summary><span><b>What's your take?</b> What matters most to you in this story?</span>
+          <span class="button">Write a note</span></summary>
+        <form onsubmit="return saveTake(this)">
+          <textarea aria-label="Your take on this story" placeholder="Optional. Saved only on this device."></textarea>
+          <button type="submit">Save</button><span class="saved" aria-live="polite"></span>
+        </form>
+      </details>
     </div>
-    {% endfor %}
-
-    <h3>Read the originals</h3>
-    <ul class="originals">
-      {% for a in s.articles %}
-      <li>[{{ a.number }}] <b>{{ a.outlet }}</b> ({{ a.side|capitalize if a.side else "unrated" }}):
-        <a href="{{ a.url }}" target="_blank" rel="noopener">{{ a.title }}</a></li>
-      {% endfor %}
-    </ul>
-
-    <h3>What's your take?</h3>
-    <form class="take" data-key="{{ s.key }}" onsubmit="return saveTake(this)">
-      <textarea aria-label="Your take on this story" placeholder="Optional. Saved only on this device."></textarea>
-      <button type="submit">Save</button><span class="saved" aria-live="polite"></span>
-    </form>
   </article>
   {% endfor %}
 
@@ -90,8 +163,9 @@
 <script>
 // Takes are stored only in this browser (localStorage), never sent to our server.
 function saveTake(form) {
+  var box = form.closest("details.take");
   try {
-    localStorage.setItem("take:" + form.dataset.key, form.querySelector("textarea").value);
+    localStorage.setItem("take:" + box.dataset.key, form.querySelector("textarea").value);
     form.querySelector(".saved").textContent = "Saved on this device.";
   } catch (e) {
     form.querySelector(".saved").textContent = "Could not save in this browser.";
@@ -99,9 +173,9 @@ function saveTake(form) {
   return false;
 }
 try {
-  document.querySelectorAll("form.take").forEach(function (form) {
-    var saved = localStorage.getItem("take:" + form.dataset.key);
-    if (saved) form.querySelector("textarea").value = saved;
+  document.querySelectorAll("details.take").forEach(function (box) {
+    var saved = localStorage.getItem("take:" + box.dataset.key);
+    if (saved) { box.querySelector("textarea").value = saved; box.open = true; }
   });
 } catch (e) {}
 </script>
