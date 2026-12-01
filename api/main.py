@@ -11,6 +11,7 @@ Layers: the card shows the SHORT texts; "Read more" opens the FULL texts in plac
 Flagged (valid = 0) rows are never shown. Every side that covered a story keeps its column even
 when its framing is flagged or missing. Article bodies are never shown.
 """
+import math
 from datetime import date
 from pathlib import Path
 
@@ -36,6 +37,8 @@ HELD_BACK = "Framing held back: it didn't pass our fact-check."
 NOT_READY = "Framing not ready yet."
 FULL_HELD_BACK = "The detailed version was held back: it didn't pass our fact-check."
 FULL_NOT_READY = "The detailed version isn't ready yet."
+
+READ_WPM = 200   # reading-time estimate for the hero strip: short texts only, 200 words a minute
 
 app = FastAPI(title="Perspectives")
 templates = Jinja2Templates(directory=Path(__file__).parent / "templates")
@@ -213,6 +216,23 @@ def render_sentences(sentences: list[dict], articles: list[dict]) -> Markup:
     return Markup(" ").join(render_parts(s["parts"], articles) + render_dots(s["sides"]) for s in sentences)
 
 
+def page_stats(stories: list[dict]) -> dict:
+    """Numbers for the hero strip and the end card, computed only from what the page shows:
+    distinct articles and outlets across the briefing, articles per side, and an estimated reading
+    time for the default (short) view."""
+    articles = {a["id"]: a for s in stories for a in s["articles"]}
+    by_side = {side: sum(1 for a in articles.values() if a["side"] == side) for side in BUCKETS}
+    words = 0
+    for s in stories:
+        texts = [s["summary"]["short"]] + [c["framing"]["short"] for c in s["sides"] if c["covered"]]
+        for t in texts:
+            if t["status"] == "ok":
+                words += sum(len(p["text"].split()) for p in t["parts"] if "text" in p)
+    return {"n_stories": len(stories), "n_articles": len(articles),
+            "n_outlets": len({a["outlet"] for a in articles.values()}), "by_side": by_side,
+            "minutes": max(1, math.ceil(words / READ_WPM)) if stories else 0}
+
+
 templates.env.globals["render_parts"] = render_parts
 templates.env.globals["render_sentences"] = render_sentences
 
@@ -223,7 +243,8 @@ def index(request: Request, expand: str | None = None):
     stories = briefing()
     open_key = stories[0]["key"] if expand == "first" and stories else expand
     return templates.TemplateResponse(request, "briefing.html", {
-        "stories": stories, "open_key": open_key,
+        "stories": stories, "open_key": open_key, "stats": page_stats(stories),
+        "side_words": DOT_WORDS,
         "today": date.today().strftime("%A, %B %-d, %Y"),
         "notes": {"held_back": HELD_BACK, "missing": NOT_READY},
         "full_notes": {"held_back": FULL_HELD_BACK, "missing": FULL_NOT_READY}})

@@ -195,10 +195,15 @@ def test_card_header_topic_chips_and_take(full_story):
     assert '<span class="topic">Crime &amp; Justice</span>' in html
     assert '<span class="count">Story 1 of 1</span>' in html
     assert html.count('class="bar"') == 1          # one page header, not one per card
-    assert "Covered by 4 outlets:" in html
-    assert '<span class="chip left">1 left</span>' in html
-    assert '<span class="chip center">1 center</span>' in html
-    assert '<span class="chip right">2 right</span>' in html
+    assert '<span class="num" aria-hidden="true">01</span>' in html
+    # coverage bar: segments sized by outlets per side, with text labels (not color alone)
+    cov = section(html, '<div class="coverage">', '<div class="happened">')
+    assert "Covered by 4 outlets" in cov
+    assert '<span class="seg left" style="flex: 1">' in cov and '<span class="seg right" style="flex: 2">' in cov
+    for label in ("1 left", "1 center", "2 right"):
+        assert label in visible_text(cov)
+    # outlet names as pill chips that still link to the originals
+    assert f'<a class="pill" href="{URL["rss:rrr1"]}"' in html
     assert "Today's briefing" in html and "Perspectives" in html
     assert "✓ Fact-checked against sources" in html
     assert "What's your take?" in html and "Write a note" in html and "localStorage" in html
@@ -261,7 +266,7 @@ def test_caught_up_message_always_present(client):
     build_db(path, {})
     r = c.get("/")
     assert r.status_code == 200
-    assert "You're caught up." in r.text   # exact text
+    assert "You're caught up ✓" in r.text   # exact text
 
 
 def make_story(n, n_outlets, published):
@@ -331,8 +336,11 @@ def test_dots_in_short_and_full_with_legend_and_labels(full_story):
     assert dot_groups(full) == [["left"], ["center", "right"]]
     for box in (short, full):
         assert "Fact-checked against sources" in box
-        assert '<p class="legend">' in box and "which sides' articles each sentence comes from" in box
-        assert "Left" in box and "Center" in box and "Right" in box
+    # the dot legend appears once, in the hero strip, in words as well as colors
+    assert html.count('<p class="legend">') == 1
+    legend = visible_text(section(html, '<p class="legend">', "</p>"))
+    assert "which sides' articles it comes from" in legend
+    assert "Left" in legend and "Center" in legend and "Right" in legend
     assert 'title="Cited from left-leaning, center outlets"' in short
     assert '<span class="visually-hidden"> (cited from left-leaning, center outlets)</span>' in short
     assert '<span class="visually-hidden"> (cited from right-leaning outlets)</span>' in short
@@ -349,3 +357,18 @@ def test_unrated_outlet_contributes_no_dot(client):
     assert [x["sides"] for x in s["summary"]["short"]["sentences"]] == [[], ["left"]]
     box = section(c.get("/").text, '<div class="happened">', "</div>")
     assert dot_groups(box) == [["left"]]
+
+
+def test_hero_and_end_card_stats_come_from_the_page(full_story):
+    _, c = full_story
+    html = c.get("/").text
+    s = main.page_stats(main.briefing(main.config.DB_PATH))
+    # MULTI: 4 articles from 4 outlets, 1 left / 1 center / 2 right
+    assert s["n_stories"] == 1 and s["n_articles"] == 4 and s["n_outlets"] == 4
+    assert s["by_side"] == {"left": 1, "center": 1, "right": 2} and s["minutes"] >= 1
+    hero = section(html, '<section class="hero"', "</section>")
+    assert f"1 story · about {s['minutes']} min" in hero
+    end = section(html, '<section class="end"', "</section>")
+    assert "1 story · 4 outlets · 4 articles" in end
+    assert '<span class="seg right" style="flex: 2">' in end
+    assert '<div class="progress" aria-hidden="true">' in html
