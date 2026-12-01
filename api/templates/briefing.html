@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Perspectives: today's briefing</title>
+<style>
+  :root { --cardinal: #8C1515; --ink: #2e2d29; --muted: #5f574f; --line: #e2ddd8; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #faf9f7; color: var(--ink);
+         font: 18px/1.6 Georgia, "Times New Roman", serif; }
+  header { background: var(--cardinal); color: #fff; padding: 1.25rem 1rem; }
+  header .inner, main { max-width: 42rem; margin: 0 auto; }
+  header h1 { margin: 0; font-size: 1.8rem; letter-spacing: .02em; }
+  header p { margin: .2rem 0 0; opacity: .9; font-family: system-ui, sans-serif; font-size: .95rem; }
+  main { padding: 1rem; }
+  .intro { color: var(--muted); font-family: system-ui, sans-serif; font-size: .95rem; }
+  article.story { background: #fff; border: 1px solid var(--line); border-radius: 6px;
+                  padding: 1.25rem; margin: 1.5rem 0; }
+  h2 { margin: 0 0 .4rem; font-size: 1.35rem; line-height: 1.3; }
+  h3 { margin: 1.25rem 0 .4rem; font: 600 .8rem/1.4 system-ui, sans-serif;
+       text-transform: uppercase; letter-spacing: .06em; color: var(--cardinal); }
+  .covered { margin: 0; color: var(--muted); font: .9rem/1.5 system-ui, sans-serif; }
+  .covered b { color: var(--ink); }
+  p { margin: .4rem 0; }
+  a { color: var(--cardinal); }
+  a.cite { font: .7rem system-ui, sans-serif; vertical-align: super; text-decoration: none;
+           margin-left: 1px; }
+  .side { margin: .5rem 0; }
+  .side .label { font: 600 .9rem system-ui, sans-serif; }
+  .none { color: var(--muted); font-style: italic; }
+  ul.originals { padding-left: 1.2rem; margin: .4rem 0; font-size: .95rem; }
+  ul.originals li { margin: .3rem 0; }
+  .meta { color: var(--muted); font: .85rem system-ui, sans-serif; }
+  .take textarea { width: 100%; min-height: 4.5rem; font: inherit; font-size: .95rem; padding: .5rem;
+                   border: 1px solid var(--line); border-radius: 4px; }
+  .take button { margin-top: .4rem; padding: .4rem 1rem; border: 0; border-radius: 4px;
+                 background: var(--cardinal); color: #fff; font: .9rem system-ui, sans-serif; cursor: pointer; }
+  .take .saved { margin-left: .5rem; color: var(--muted); font: .85rem system-ui, sans-serif; }
+  .end { text-align: center; color: var(--muted); padding: 2rem 0 3rem; font-size: 1.2rem; }
+</style>
+</head>
+<body>
+<header><div class="inner">
+  <h1>Perspectives</h1>
+  <p>{{ today }}</p>
+</div></header>
+<main>
+  <p class="intro">Today's briefing: {{ stories|length }} {{ "story" if stories|length == 1 else "stories" }}
+    covered by more than one side. Each shows how left, center and right outlets covered it,
+    with links to every original article. You decide what to make of it.</p>
+
+  {% for s in stories %}
+  <article class="story" id="story-{{ s.key }}">
+    <h2>{{ s.headline }}</h2>
+    <p class="covered">Covered by
+      {% for side in s.sides %}<b>{{ side.label }}</b> ({{ side.outlets|join(", ") }}){% if not loop.last %} · {% endif %}{% endfor %}
+    </p>
+
+    <h3>What happened</h3>
+    <p>{{ render_parts(s.summary, s.articles) }}</p>
+    <p class="meta">AI-written summary. Every sentence was checked against the articles it cites.</p>
+
+    <h3>How each side covered it</h3>
+    {% for f in s.framings %}
+    <div class="side">
+      <span class="label">{{ f.label }}:</span>
+      {% if f.parts %}{{ render_parts(f.parts, s.articles) }}{% else %}<span class="none">No framing available.</span>{% endif %}
+    </div>
+    {% endfor %}
+
+    <h3>Read the originals</h3>
+    <ul class="originals">
+      {% for a in s.articles %}
+      <li>[{{ a.number }}] <b>{{ a.outlet }}</b> ({{ a.side|capitalize if a.side else "unrated" }}):
+        <a href="{{ a.url }}" target="_blank" rel="noopener">{{ a.title }}</a></li>
+      {% endfor %}
+    </ul>
+
+    <h3>What's your take?</h3>
+    <form class="take" data-key="{{ s.key }}" onsubmit="return saveTake(this)">
+      <textarea aria-label="Your take on this story" placeholder="Optional. Saved only on this device."></textarea>
+      <button type="submit">Save</button><span class="saved" aria-live="polite"></span>
+    </form>
+  </article>
+  {% endfor %}
+
+  <p class="end">You're caught up.</p>
+</main>
+<script>
+// Takes are stored only in this browser (localStorage), never sent to our server.
+function saveTake(form) {
+  try {
+    localStorage.setItem("take:" + form.dataset.key, form.querySelector("textarea").value);
+    form.querySelector(".saved").textContent = "Saved on this device.";
+  } catch (e) {
+    form.querySelector(".saved").textContent = "Could not save in this browser.";
+  }
+  return false;
+}
+try {
+  document.querySelectorAll("form.take").forEach(function (form) {
+    var saved = localStorage.getItem("take:" + form.dataset.key);
+    if (saved) form.querySelector("textarea").value = saved;
+  });
+} catch (e) {}
+</script>
+</body>
+</html>
