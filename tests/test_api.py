@@ -68,6 +68,11 @@ def section(html: str, start: str, end: str) -> str:
     return html[i:html.index(end, i)]
 
 
+def layer(html: str, length: str) -> str:
+    """All of one layer ('short' or 'full'): each card holds both, and CSS shows one at a time."""
+    return "\n".join(re.findall(rf'<div class="v {length}">(.*?)</div>', html, re.S))
+
+
 @pytest.fixture
 def client(tmp_path, monkeypatch):
     path = tmp_path / "app.db"
@@ -96,34 +101,33 @@ def full_story(client):
 def test_short_texts_on_card_full_texts_in_expand(full_story):
     _, c = full_story
     html = c.get("/").text
-    card = section(html, 'class="story"', '<details class="more"')
-    more = section(html, '<details class="more"', '<details class="originals-box"')
+    card, more = layer(html, "short"), layer(html, "full")
     assert "SHORT: A federal judge" in card and "FULL:" not in card
     assert "LEFT-SHORT" in card and "RIGHT-SHORT" in card and "LEFT-FULL" not in card
     assert "FULL: A federal judge" in more and "LEFT-FULL" in more
     assert "SHORT:" not in more and "LEFT-SHORT" not in more
-    assert "Read more" in more
+    # one box and one set of three columns per card: "Read more" swaps layers, it adds nothing
+    assert html.count('<div class="happened">') == 1 and html.count('<section class="col') == 3
+    assert "Read more" in html and "Show less" in html
     assert "FLAGGED" not in html                     # flagged rows are never shown
 
 
 def test_flagged_or_missing_framing_keeps_the_side_with_its_outlet_links(full_story):
     _, c = full_story
     html = c.get("/").text
-    card = section(html, 'class="story"', '<details class="more"')
-    more = section(html, '<details class="more"', '<details class="originals-box"')
     held = str(escape(main.HELD_BACK))
-    # short: center flagged -> held back, with the center outlet link still there
-    center = section(card, 'class="col center', "</section>")
-    assert held in center and f'href="{URL["rss:ccc1"]}"' in center
+    center = section(html, 'class="col center', "</section>")
+    right = section(html, 'class="col right', "</section>")
+    # short: center flagged -> held back (muted in the short layer), outlet link still there
+    assert held in layer(center, "short") and f'href="{URL["rss:ccc1"]}"' in center
+    assert "held-short" in center.split(">")[0]
     # full: right flagged -> held back with both right outlet links; center missing -> not ready
-    right = section(more, 'class="col right', "</section>")
-    assert held in right
+    assert held in layer(right, "full") and "held-full" in right.split(">")[0]
+    assert "RIGHT-SHORT" in layer(right, "short")
     assert f'href="{URL["rss:rrr1"]}"' in right and f'href="{URL["rss:rrr2"]}"' in right
-    assert str(escape(main.NOT_READY)) in section(more, 'class="col center', "</section>")
-    # every covered side keeps its column in both layers
-    for part in (card, more):
-        assert part.count('<section class="col') == 3
-        assert "Not covered" not in part
+    assert str(escape(main.NOT_READY)) in layer(center, "full")
+    # every covered side keeps its column
+    assert html.count('<section class="col') == 3 and "Not covered" not in html
 
 
 def test_side_that_did_not_cover_gets_a_muted_note(client):
@@ -157,7 +161,7 @@ def test_citations_are_superscripts_linking_to_the_right_originals(full_story):
     assert links[0] == [(URL["guardian:aaa1"], "1"), (URL["rss:ccc1"], "2")]
     assert links[1] == [(URL["rss:rrr1"], "3"), (URL["rss:rrr2"], "4")]
     # the full summary's "[rss:rrr1][rss:rrr2] [rss:ccc1]" also becomes one sorted superscript
-    full = section(html, '<details class="more"', "</details>")
+    full = layer(html, "full")
     assert re.search(r'<sup class="cites"><a [^>]*>2</a>, <a [^>]*>3</a>, <a [^>]*>4</a></sup>', full)
     # numbers match the originals list
     for a_id, n in (("guardian:aaa1", 1), ("rss:ccc1", 2), ("rss:rrr1", 3), ("rss:rrr2", 4)):
@@ -188,7 +192,9 @@ def test_originals_listed_collapsed_and_linked(full_story):
 def test_card_header_topic_chips_and_take(full_story):
     _, c = full_story
     html = c.get("/").text
-    assert '<p class="topic">Crime &amp; Justice</p>' in html
+    assert '<span class="topic">Crime &amp; Justice</span>' in html
+    assert '<span class="count">Story 1 of 1</span>' in html
+    assert html.count('class="bar"') == 1          # one page header, not one per card
     assert "Covered by 4 outlets:" in html
     assert '<span class="chip left">1 left</span>' in html
     assert '<span class="chip center">1 center</span>' in html
@@ -208,10 +214,12 @@ def test_reader_copy_never_mentions_our_inputs(full_story):
 def test_expand_param_opens_one_card(full_story):
     _, c = full_story
     closed = c.get("/").text
-    assert re.search(r'<details class="more" id="more-[^"]+">', closed)
+    assert f'<article class="story" id="story-{KEY_MULTI}"' in closed
+    assert 'aria-expanded="false"' in closed
     for q in ("first", KEY_MULTI):
         html = c.get(f"/?expand={q}").text
-        assert f'<details class="more" id="more-{KEY_MULTI}" open>' in html
+        assert f'<article class="story expanded" id="story-{KEY_MULTI}"' in html
+        assert 'aria-expanded="true"' in html
         assert f'<details class="originals-box" id="originals-{KEY_MULTI}" open>' in html
 
 
@@ -314,8 +322,9 @@ def test_sentence_citing_left_and_right_shows_exactly_those_dots_in_order(client
 def test_dots_in_short_and_full_with_legend_and_labels(full_story):
     _, c = full_story
     html = c.get("/").text
-    short = section(html, '<div class="happened">', "</div>")
-    full = section(html, '<div class="happened full">', "</div>")
+    box = section(html, '<div class="happened">', '<div class="sides">')
+    short = section(box, '<div class="v short">', "</div>")
+    full = section(box, '<div class="v full">', "</div>")
     # SHORT: [aaa1][ccc1] -> left, center; [rrr1, rrr2] -> right
     assert dot_groups(short) == [["left", "center"], ["right"]]
     # FULL: [aaa1] -> left; [rrr1][rrr2] [ccc1] -> center, right (always left, center, right order)

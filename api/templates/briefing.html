@@ -14,13 +14,16 @@
   a { color: var(--cardinal); }
   .intro { color: var(--muted); margin: 0 0 1.5rem; }
 
+  header.bar { background: var(--cardinal); color: #fff; }
+  header.bar .inner { max-width: 64rem; margin: 0 auto; padding: .9rem 1rem; display: flex; flex-wrap: wrap;
+                      gap: .25rem 1rem; justify-content: space-between; align-items: baseline; }
   article.story { background: #fff; border: 1px solid var(--line); border-radius: 14px;
                   overflow: hidden; margin: 0 0 2rem; box-shadow: 0 1px 3px rgba(0,0,0,.05); }
-  .bar { background: var(--cardinal); color: #fff; display: flex; flex-wrap: wrap; gap: .25rem 1rem;
-         justify-content: space-between; align-items: baseline; padding: .8rem 1.5rem; }
   .bar .brand { font-weight: 700; font-size: 1.3rem; }
   .bar .when { font-size: .95rem; opacity: .95; }
   .body { padding: 1.25rem 1.5rem 1.5rem; }
+  .meta { margin: 0; display: flex; flex-wrap: wrap; gap: .2rem .8rem; align-items: baseline; }
+  .meta .count { color: var(--muted); font-size: .78rem; }
   .topic { margin: 0; color: var(--muted); font-size: .78rem; font-weight: 600;
            text-transform: uppercase; letter-spacing: .08em; }
   h2 { margin: .2rem 0 .6rem; font-size: 1.75rem; line-height: 1.25; }
@@ -61,12 +64,18 @@
   .col .note { font-style: italic; }
   @media (max-width: 720px) { .sides { grid-template-columns: 1fr; } h2 { font-size: 1.4rem; } }
 
+  /* Layers: short by default; "Read more" swaps in the full versions in the same places. */
+  .story .v.full { display: none; }
+  .story.expanded .v.full { display: block; }
+  .story.expanded .v.short { display: none; }
+  .story:not(.expanded) .col.held-short, .story.expanded .col.held-full { background: #faf9f7; color: var(--muted); }
+  button.toggle { background: none; border: 0; padding: 0; margin: 0 0 1rem; cursor: pointer;
+                  color: var(--cardinal); font: 600 1rem system-ui, sans-serif; }
+  button.toggle .less { display: none; }
+  .story.expanded button.toggle .less { display: inline; }
+  .story.expanded button.toggle .more { display: none; }
   details { margin: 0 0 1rem; }
   details > summary { cursor: pointer; color: var(--cardinal); font-weight: 600; }
-  details.more[open] > summary { margin-bottom: .8rem; }
-  details.more > summary .less { display: none; }
-  details.more[open] > summary .less { display: inline; }
-  details.more[open] > summary .moretxt { display: none; }
   ol.originals { list-style: none; padding: 0; margin: .5rem 0 0; }
   ol.originals li { margin: .35rem 0; }
   ol.originals .num { display: inline-block; min-width: 1.6rem; color: var(--muted); }
@@ -86,6 +95,8 @@
 </style>
 </head>
 <body>
+<header class="bar"><div class="inner"><span class="brand">Perspectives</span>
+  <span class="when">Today's briefing · {{ today }}</span></div></header>
 <main>
   <p class="intro">{{ stories|length }} {{ "story" if stories|length == 1 else "stories" }} today, each
     covered by more than one side. See how left, center and right outlets reported it, read the
@@ -93,21 +104,18 @@
 
   {% macro legend() %}<p class="legend"><span class="dot left" aria-hidden="true"></span>Left <span class="dot center" aria-hidden="true"></span>Center <span class="dot right" aria-hidden="true"></span>Right — which sides' articles each sentence comes from</p>{% endmacro %}
 
-  {% macro columns(s, length) %}
+  {% macro columns(s) %}
   <div class="sides">
     {% for c in s.sides %}
-    {% set f = c.framing[length] if c.covered else None %}
-    <section class="col {{ c.side }}{% if not c.covered %} muted uncovered{% elif f.status != 'ok' %} muted held{% endif %}">
+    <section class="col {{ c.side }}{% if not c.covered %} muted uncovered{% else %}{% for length in ('short', 'full') if c.framing[length].status != 'ok' %} held-{{ length }}{% endfor %}{% endif %}">
       <h3>{{ c.label }} coverage</h3>
       {% if not c.covered %}
       <p class="note">{{ c.note }}</p>
       {% else %}
       <p class="outlets">{% for a in c.articles %}<a href="{{ a.url }}" target="_blank" rel="noopener">{{ a.outlet }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</p>
-      {% if f.status == 'ok' %}
-      <p>{{ render_parts(f.parts, s.articles) }}</p>
-      {% else %}
-      <p class="note">{{ notes[f.status] }}</p>
-      {% endif %}
+      {% for length in ('short', 'full') %}{% set f = c.framing[length] %}
+      <div class="v {{ length }}">{% if f.status == 'ok' %}<p>{{ render_parts(f.parts, s.articles) }}</p>{% else %}<p class="note">{{ notes[f.status] }}</p>{% endif %}</div>
+      {% endfor %}
       {% endif %}
     </section>
     {% endfor %}
@@ -116,27 +124,21 @@
 
   {% for s in stories %}
   {% set is_open = (open_key == s.key) %}
-  <article class="story" id="story-{{ s.key }}" data-key="{{ s.key }}">
-    <div class="bar"><span class="brand">Perspectives</span>
-      <span class="when">Today's briefing · {{ today }} · Story {{ loop.index }} of {{ stories|length }}</span></div>
+  <article class="story{% if is_open %} expanded{% endif %}" id="story-{{ s.key }}" data-key="{{ s.key }}">
     <div class="body">
-      {% if s.topic %}<p class="topic">{{ s.topic }}</p>{% endif %}
+      <p class="meta">{% if s.topic %}<span class="topic">{{ s.topic }}</span>{% endif %}<span class="count">Story {{ loop.index }} of {{ stories|length }}</span></p>
       <h2>{{ s.headline }}</h2>
       <p class="covered">Covered by {{ s.n_outlets }} outlet{{ "" if s.n_outlets == 1 else "s" }}:
         {%- for side, n in s.outlets_by_side.items() if n %} <span class="chip {{ side }}">{{ n }} {{ side }}</span>{% endfor %}</p>
 
       <div class="happened">
-        <p class="label">What happened</p>
-        <p>{{ render_sentences(s.summary.short.sentences, s.articles) }}</p>
-        <p class="checked">✓ Fact-checked against sources</p>
-        {{ legend() }}
-      </div>
-
-      {{ columns(s, "short") }}
-
-      <details class="more" id="more-{{ s.key }}"{% if is_open %} open{% endif %}>
-        <summary><span class="moretxt">Read more</span><span class="less">Show less</span></summary>
-        <div class="happened full">
+        <div class="v short">
+          <p class="label">What happened</p>
+          <p>{{ render_sentences(s.summary.short.sentences, s.articles) }}</p>
+          <p class="checked">✓ Fact-checked against sources</p>
+          {{ legend() }}
+        </div>
+        <div class="v full">
           <p class="label">What happened, in detail</p>
           {% if s.summary.full.status == 'ok' %}
           <p>{{ render_sentences(s.summary.full.sentences, s.articles) }}</p>
@@ -146,8 +148,12 @@
           <p class="note"><em>{{ full_notes[s.summary.full.status] }}</em></p>
           {% endif %}
         </div>
-        {{ columns(s, "full") }}
-      </details>
+      </div>
+
+      {{ columns(s) }}
+
+      <button type="button" class="toggle" id="more-{{ s.key }}" aria-controls="story-{{ s.key }}"
+              aria-expanded="{{ 'true' if is_open else 'false' }}" onclick="toggleMore(this)"><span class="more">Read more</span><span class="less">Show less</span></button>
 
       <details class="originals-box" id="originals-{{ s.key }}"{% if is_open %} open{% endif %}>
         <summary>Read the originals ({{ s.articles|length }})</summary>
@@ -175,6 +181,12 @@
   <p class="end">You're caught up.</p>
 </main>
 <script>
+// "Read more" / "Show less": swap the short and full versions in place.
+function toggleMore(btn) {
+  var card = btn.closest("article.story");
+  var open = card.classList.toggle("expanded");
+  btn.setAttribute("aria-expanded", open ? "true" : "false");
+}
 // Takes are stored only in this browser (localStorage), never sent to our server.
 function saveTake(form) {
   var box = form.closest("details.take");
