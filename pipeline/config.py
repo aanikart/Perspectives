@@ -71,3 +71,28 @@ SYNTH_EFFORT = "medium"       # writing, not a yes/no check
 SYNTH_MAX_TOKENS = 4096       # room for thinking + a 3-5 sentence JSON answer
 SYNTH_BODY_CHARS = 1500       # Guardian full text cut for the writer (the judge sees more, 3000)
 SYNTH_MAX_SENTENCES = 5
+
+# --- Layered briefing: short + full versions (pipeline/tag.py, pipeline/synthesize.py) ---
+LENGTHS = ("short", "full")
+SHORT_SUMMARY_MAX_SENTENCES = 2
+SHORT_SUMMARY_MAX_WORDS = 40      # words counted without the [article_id] citations
+SHORT_FRAMING_SENTENCES = 1       # exactly one
+SHORT_FRAMING_MAX_WORDS = 25
+
+# Reader-facing text must describe the coverage, not our data. Any of these (case-insensitive,
+# whole words) fails the check and triggers the one regeneration. Known cost: legitimate uses
+# ("summary judgment", "abstract art", "made headlines") are rejected too and must be reworded.
+BANNED_PHRASES = (
+    "excerpt", "excerpts", "excerpted",
+    "summary", "summaries",
+    "text provided", "provided text", "articles provided", "provided articles",
+    "abstract", "abstracts",
+    "headline", "headlines",
+    "snippet", "snippets",
+    "short description", "short descriptions", "brief description", "brief descriptions",
+    "this group",
+)
+
+# One topic label per multi-side story, chosen by the short-summary call (no extra cost).
+TOPICS = ("World", "U.S. Politics", "Business & Economy", "Crime & Justice", "Science & Health",
+          "Technology", "Sports", "Culture")

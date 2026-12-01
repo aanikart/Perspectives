@@ -1,4 +1,4 @@
-"""SQLite storage for articles (stdlib sqlite3)."""
+"""SQLite storage: articles, stories, and the AI outputs (framings, summaries, judgments, topics)."""
 import sqlite3
 from dataclasses import asdict
 from datetime import datetime, timezone
@@ -69,54 +69,72 @@ CREATE TABLE IF NOT EXISTS llm_usage (
     output_tokens INTEGER NOT NULL,
     est_cost_usd  REAL NOT NULL
 );
--- Stage 3: what one side's coverage of a story emphasizes or omits (pipeline/tag.py).
+-- Stage 3: what one side's coverage of a story emphasizes (pipeline/tag.py), in two lengths:
+-- 'short' = exactly one sentence about this side alone; 'full' = 1-2 sentences, may compare.
 -- Keyed by a STABLE story key (hash of the story's sorted article ids), because story ids
--- change on every clustering run. valid = 0 means it failed the citation check twice: kept
--- for the record, never shown.
+-- change on every clustering run. valid = 0 means it failed the citation check, the
+-- banned-phrase check, a length limit or the judge twice: kept for the record, never shown.
 CREATE TABLE IF NOT EXISTS framings (
     story_key   TEXT NOT NULL,
     side        TEXT NOT NULL,     -- left / center / right
+    length      TEXT NOT NULL,     -- short / full
     story_id    TEXT NOT NULL,     -- story id in the latest clustering run that used this key
     article_ids TEXT NOT NULL,     -- JSON list: this side's articles given to the model
-    text        TEXT NOT NULL,     -- 1-2 sentences, each with [article_id] citations
-    valid       INTEGER NOT NULL,  -- 1 = passed the citation check, 0 = flagged (hidden)
-    attempts    INTEGER NOT NULL,  -- 1 = first try, 2 = after one regeneration
-    problems    TEXT,              -- JSON list of citation problems (flagged rows only)
-    model       TEXT NOT NULL,
-    created_at  TEXT NOT NULL,
-    PRIMARY KEY (story_key, side)
-);
--- Stage 4: the faithfulness judge's verdict on every claim (sentence) of a summary
--- (pipeline/judge.py), with its reason, so each summary's score can be explained to a reader.
--- attempt: 1 = first summary, 2 = the one regeneration. Re-judging the same attempt replaces it.
-CREATE TABLE IF NOT EXISTS judgments (
-    story_key   TEXT NOT NULL,     -- stable story key (same as framings)
-    attempt     INTEGER NOT NULL,
-    claim_index INTEGER NOT NULL,  -- 1-based sentence number in the summary
-    sentence    TEXT NOT NULL,     -- the summary sentence, citations included
-    cited_ids   TEXT NOT NULL,     -- JSON list of ids the sentence cites
-    verdict     TEXT NOT NULL,     -- supported / partially_supported / not_supported
-    reason      TEXT NOT NULL,
-    model       TEXT NOT NULL,
-    created_at  TEXT NOT NULL,
-    PRIMARY KEY (story_key, attempt, claim_index)
-);
--- Stage 4: one neutral "what happened" summary per multi-side story (pipeline/synthesize.py).
--- Keyed by the stable story key (like framings). valid = 0 means it failed the citation check or
--- the judge (or was not judged) twice: kept for the record, never shown.
-CREATE TABLE IF NOT EXISTS summaries (
-    story_key   TEXT PRIMARY KEY,
-    story_id    TEXT NOT NULL,     -- story id in the latest clustering run that used this key
-    article_ids TEXT NOT NULL,     -- JSON list: the articles given to the model, in prompt order
-    text        TEXT NOT NULL,     -- 3-5 sentences, each with [article_id] citations
-    valid       INTEGER NOT NULL,  -- 1 = passed citation check AND judge, 0 = flagged (hidden)
+    text        TEXT NOT NULL,     -- each sentence with [article_id] citations
+    valid       INTEGER NOT NULL,  -- 1 = passed every check AND the judge, 0 = flagged (hidden)
     attempts    INTEGER NOT NULL,  -- 1 = first try, 2 = after one regeneration
     judge_score REAL,              -- supported claims / all claims; NULL = not judged
     n_claims    INTEGER,
     n_supported INTEGER,
     problems    TEXT,              -- JSON list of why the stored attempt failed (flagged rows only)
     model       TEXT NOT NULL,
-    created_at  TEXT NOT NULL
+    created_at  TEXT NOT NULL,
+    PRIMARY KEY (story_key, side, length)
+);
+-- Stage 4: the faithfulness judge's verdict on every claim (sentence) of every judged text
+-- (summaries AND framings, both lengths; pipeline/judge.py), with its reason.
+-- attempt: 1 = first text, 2 = the one regeneration. Re-judging the same attempt replaces it.
+-- side is NULL for summaries (SQLite allows NULL here; db.save_judgments deletes before insert).
+CREATE TABLE IF NOT EXISTS judgments (
+    story_key   TEXT NOT NULL,     -- stable story key (same as framings)
+    kind        TEXT NOT NULL,     -- summary / framing
+    side        TEXT,              -- left / center / right; NULL for a summary
+    length      TEXT NOT NULL,     -- short / full
+    attempt     INTEGER NOT NULL,
+    claim_index INTEGER NOT NULL,  -- 1-based sentence number in the text
+    sentence    TEXT NOT NULL,     -- the sentence, citations included
+    cited_ids   TEXT NOT NULL,     -- JSON list of ids the sentence cites
+    verdict     TEXT NOT NULL,     -- supported / partially_supported / not_supported
+    reason      TEXT NOT NULL,
+    model       TEXT NOT NULL,
+    created_at  TEXT NOT NULL,
+    PRIMARY KEY (story_key, kind, side, length, attempt, claim_index)
+);
+-- Stage 4: neutral "what happened" per multi-side story (pipeline/synthesize.py), in two
+-- lengths: 'short' = at most 2 sentences / 40 words, 'full' = 3-5 sentences.
+-- valid = 0 means it failed a check or the judge (or was not judged) twice: never shown.
+CREATE TABLE IF NOT EXISTS summaries (
+    story_key   TEXT NOT NULL,
+    length      TEXT NOT NULL,     -- short / full
+    story_id    TEXT NOT NULL,     -- story id in the latest clustering run that used this key
+    article_ids TEXT NOT NULL,     -- JSON list: the articles given to the model, in prompt order
+    text        TEXT NOT NULL,     -- each sentence with [article_id] citations
+    valid       INTEGER NOT NULL,  -- 1 = passed every check AND the judge, 0 = flagged (hidden)
+    attempts    INTEGER NOT NULL,  -- 1 = first try, 2 = after one regeneration
+    judge_score REAL,              -- supported claims / all claims; NULL = not judged
+    n_claims    INTEGER,
+    n_supported INTEGER,
+    problems    TEXT,              -- JSON list of why the stored attempt failed (flagged rows only)
+    model       TEXT NOT NULL,
+    created_at  TEXT NOT NULL,
+    PRIMARY KEY (story_key, length)
+);
+-- One topic label per multi-side story (from the short-summary call). A label, not a claim:
+-- it is not cited or judged, and it is never used to pick which sides are shown.
+CREATE TABLE IF NOT EXISTS story_topics (
+    story_key   TEXT PRIMARY KEY,
+    story_id    TEXT NOT NULL,
+    topic       TEXT NOT NULL      -- one of config.TOPICS
 );
 """
 
@@ -140,9 +158,45 @@ def stored_urls_and_times(outlet: str, db_path: Path | str | None = None):
     return {r["url"] for r in rows}, [datetime.fromisoformat(r["published_at"]) for r in rows]
 
 
+# Schema version 2 (layered briefing): summaries/framings have a `length` column (short/full),
+# framings are judged, judgments say what they judged (kind/side/length), story_topics exists.
+# v1 tables cannot be mixed with v2 rows, so init_db refuses an old database instead of
+# silently adding to it. Migrate once (after backing up): `python -m pipeline.db --migrate-v2`.
+SCHEMA_VERSION = 2
+# Columns that only exist in v2; a table without them is an old (v1) one.
+V2_COLUMNS = {"summaries": {"length", "story_key"}, "framings": {"length", "judge_score"},
+              "judgments": {"kind", "side", "length"}}
+REGENERATED_TABLES = ("summaries", "framings", "judgments", "story_topics")
+
+
+class SchemaError(RuntimeError):
+    pass
+
+
+def columns(conn: sqlite3.Connection, table: str) -> set[str]:
+    return {r["name"] for r in conn.execute(f"PRAGMA table_info({table})")}
+
+
 def init_db(db_path: Path | str | None = None) -> None:
+    """Create missing tables; refuse a database whose AI-output tables are still v1."""
     with connect(db_path) as conn:
         conn.executescript(SCHEMA)
+        old = [t for t, needed in V2_COLUMNS.items() if not needed <= columns(conn, t)]
+        if old:
+            raise SchemaError(
+                f"{', '.join(old)} use the old (v1) schema. Back up the database, then run "
+                "`python -m pipeline.db --migrate-v2` (drops and recreates the AI-output tables "
+                "only; articles, stories and llm_usage are kept).")
+        conn.execute(f"PRAGMA user_version = {SCHEMA_VERSION}")
+
+
+def migrate_v2(db_path: Path | str | None = None) -> None:
+    """Drop and recreate ONLY summaries, framings, judgments (and story_topics). Every AI text
+    is regenerated under the v2 rules, so no old row is kept. Articles/stories/llm_usage stay."""
+    with connect(db_path) as conn:
+        for t in REGENERATED_TABLES:
+            conn.execute(f"DROP TABLE IF EXISTS {t}")
+    init_db(db_path)
 
 
 def save_articles(articles: list[Article], db_path: Path | str | None = None) -> int:
@@ -243,53 +297,61 @@ def story_members(db_path: Path | str | None = None) -> dict[str, list[dict]]:
     return stories
 
 
-def get_framing(story_key: str, side: str, db_path: Path | str | None = None) -> dict | None:
+def get_framing(story_key: str, side: str, length: str = "full",
+                db_path: Path | str | None = None) -> dict | None:
     conn = connect(db_path)
     try:
-        row = conn.execute("SELECT * FROM framings WHERE story_key = ? AND side = ?",
-                           (story_key, side)).fetchone()
+        row = conn.execute("SELECT * FROM framings WHERE story_key = ? AND side = ? AND length = ?",
+                           (story_key, side, length)).fetchone()
     finally:
         conn.close()
     return dict(row) if row else None
 
 
 def save_framing(row: dict, db_path: Path | str | None = None) -> None:
-    """Insert or replace one (story_key, side) framing."""
+    """Insert or replace one (story_key, side, length) framing. length defaults to 'full' and
+    the judge columns to NULL (not judged), so older callers keep working."""
+    row = {"length": "full", "judge_score": None, "n_claims": None, "n_supported": None, **row}
     conn = connect(db_path)
     try:
         with conn:
             conn.execute(
-                """INSERT OR REPLACE INTO framings (story_key, side, story_id, article_ids, text,
-                   valid, attempts, problems, model, created_at) VALUES (:story_key, :side,
-                   :story_id, :article_ids, :text, :valid, :attempts, :problems, :model, :created_at)""",
-                row)
+                """INSERT OR REPLACE INTO framings (story_key, side, length, story_id, article_ids,
+                   text, valid, attempts, judge_score, n_claims, n_supported, problems, model,
+                   created_at) VALUES (:story_key, :side, :length, :story_id, :article_ids, :text,
+                   :valid, :attempts, :judge_score, :n_claims, :n_supported, :problems, :model,
+                   :created_at)""", row)
     finally:
         conn.close()
 
 
-def set_framing_story_id(story_key: str, side: str, story_id: str,
+def set_framing_story_id(story_key: str, side: str, length: str, story_id: str,
                          db_path: Path | str | None = None) -> None:
     """A cached framing keeps its text; only the (per-run) story id is updated."""
     conn = connect(db_path)
     try:
         with conn:
-            conn.execute("UPDATE framings SET story_id = ? WHERE story_key = ? AND side = ?",
-                         (story_id, story_key, side))
+            conn.execute("UPDATE framings SET story_id = ? WHERE story_key = ? AND side = ? "
+                         "AND length = ?", (story_id, story_key, side, length))
     finally:
         conn.close()
 
 
 def save_judgments(rows: list[dict], db_path: Path | str | None = None) -> None:
-    """Store per-claim judge verdicts. Re-judging a (story_key, attempt) replaces its old rows."""
+    """Store per-claim judge verdicts. Re-judging the same (story_key, kind, side, length,
+    attempt) replaces its old rows. ("side IS ?" so a NULL side matches NULL.)"""
+    rows = [{"kind": "summary", "side": None, "length": "full", **r} for r in rows]
     conn = connect(db_path)
     try:
         with conn:
-            for key in {(r["story_key"], r["attempt"]) for r in rows}:
-                conn.execute("DELETE FROM judgments WHERE story_key = ? AND attempt = ?", key)
+            for key in {(r["story_key"], r["kind"], r["side"], r["length"], r["attempt"]) for r in rows}:
+                conn.execute("DELETE FROM judgments WHERE story_key = ? AND kind = ? AND side IS ? "
+                             "AND length = ? AND attempt = ?", key)
             conn.executemany(
-                """INSERT INTO judgments (story_key, attempt, claim_index, sentence, cited_ids,
-                   verdict, reason, model, created_at) VALUES (:story_key, :attempt, :claim_index,
-                   :sentence, :cited_ids, :verdict, :reason, :model, :created_at)""", rows)
+                """INSERT INTO judgments (story_key, kind, side, length, attempt, claim_index,
+                   sentence, cited_ids, verdict, reason, model, created_at) VALUES (:story_key,
+                   :kind, :side, :length, :attempt, :claim_index, :sentence, :cited_ids, :verdict,
+                   :reason, :model, :created_at)""", rows)
     finally:
         conn.close()
 
@@ -297,7 +359,8 @@ def save_judgments(rows: list[dict], db_path: Path | str | None = None) -> None:
 def all_judgments(db_path: Path | str | None = None) -> list[dict]:
     conn = connect(db_path)
     try:
-        rows = conn.execute("SELECT * FROM judgments ORDER BY story_key, attempt, claim_index").fetchall()
+        rows = conn.execute("SELECT * FROM judgments ORDER BY story_key, kind, side, length, "
+                            "attempt, claim_index").fetchall()
     finally:
         conn.close()
     return [dict(r) for r in rows]
@@ -318,44 +381,97 @@ def articles_by_id(ids, db_path: Path | str | None = None) -> dict[str, dict]:
     return {r["id"]: dict(r) for r in rows}
 
 
-def get_summary(story_key: str, db_path: Path | str | None = None) -> dict | None:
+def get_summary(story_key: str, length: str = "full", db_path: Path | str | None = None) -> dict | None:
     conn = connect(db_path)
     try:
-        row = conn.execute("SELECT * FROM summaries WHERE story_key = ?", (story_key,)).fetchone()
+        row = conn.execute("SELECT * FROM summaries WHERE story_key = ? AND length = ?",
+                           (story_key, length)).fetchone()
     finally:
         conn.close()
     return dict(row) if row else None
 
 
 def save_summary(row: dict, db_path: Path | str | None = None) -> None:
-    """Insert or replace the summary for one story key."""
+    """Insert or replace the summary for one (story_key, length); length defaults to 'full'."""
+    row = {"length": "full", **row}
     conn = connect(db_path)
     try:
         with conn:
             conn.execute(
-                """INSERT OR REPLACE INTO summaries (story_key, story_id, article_ids, text, valid,
-                   attempts, judge_score, n_claims, n_supported, problems, model, created_at)
-                   VALUES (:story_key, :story_id, :article_ids, :text, :valid, :attempts,
+                """INSERT OR REPLACE INTO summaries (story_key, length, story_id, article_ids, text,
+                   valid, attempts, judge_score, n_claims, n_supported, problems, model, created_at)
+                   VALUES (:story_key, :length, :story_id, :article_ids, :text, :valid, :attempts,
                    :judge_score, :n_claims, :n_supported, :problems, :model, :created_at)""", row)
     finally:
         conn.close()
 
 
-def set_summary_story_id(story_key: str, story_id: str, db_path: Path | str | None = None) -> None:
+def set_summary_story_id(story_key: str, length: str, story_id: str,
+                         db_path: Path | str | None = None) -> None:
     """A cached summary keeps its text; only the (per-run) story id is updated."""
     conn = connect(db_path)
     try:
         with conn:
-            conn.execute("UPDATE summaries SET story_id = ? WHERE story_key = ?", (story_id, story_key))
+            conn.execute("UPDATE summaries SET story_id = ? WHERE story_key = ? AND length = ?",
+                         (story_id, story_key, length))
     finally:
         conn.close()
 
 
-def delete_judgments(story_key: str, db_path: Path | str | None = None) -> None:
-    """Drop a story's old verdicts before it is summarized again, so stale attempts don't linger."""
+def delete_judgments(story_key: str, kind: str = "summary", side: str | None = None,
+                     length: str = "full", db_path: Path | str | None = None) -> None:
+    """Drop one text's old verdicts before it is written again, so stale attempts don't linger."""
     conn = connect(db_path)
     try:
         with conn:
-            conn.execute("DELETE FROM judgments WHERE story_key = ?", (story_key,))
+            conn.execute("DELETE FROM judgments WHERE story_key = ? AND kind = ? AND side IS ? "
+                         "AND length = ?", (story_key, kind, side, length))
     finally:
         conn.close()
+
+
+def save_topic(story_key: str, story_id: str, topic: str, db_path: Path | str | None = None) -> None:
+    conn = connect(db_path)
+    try:
+        with conn:
+            conn.execute("INSERT OR REPLACE INTO story_topics (story_key, story_id, topic) "
+                         "VALUES (?, ?, ?)", (story_key, story_id, topic))
+    finally:
+        conn.close()
+
+
+def get_topic(story_key: str, db_path: Path | str | None = None) -> dict | None:
+    conn = connect(db_path)
+    try:
+        row = conn.execute("SELECT * FROM story_topics WHERE story_key = ?", (story_key,)).fetchone()
+    finally:
+        conn.close()
+    return dict(row) if row else None
+
+
+def set_topic_story_id(story_key: str, story_id: str, db_path: Path | str | None = None) -> None:
+    conn = connect(db_path)
+    try:
+        with conn:
+            conn.execute("UPDATE story_topics SET story_id = ? WHERE story_key = ?", (story_id, story_key))
+    finally:
+        conn.close()
+
+
+def main(argv: list[str] | None = None) -> None:
+    import argparse
+    parser = argparse.ArgumentParser(description="Database schema tools.")
+    parser.add_argument("--migrate-v2", action="store_true",
+                        help="DROP and recreate summaries, framings, judgments, story_topics "
+                             "(back up the database first)")
+    args = parser.parse_args(argv)
+    if args.migrate_v2:
+        migrate_v2()
+        print(f"migrated {config.DB_PATH} to schema v{SCHEMA_VERSION}: recreated "
+              + ", ".join(REGENERATED_TABLES))
+    else:
+        parser.print_help()
+
+
+if __name__ == "__main__":
+    main()

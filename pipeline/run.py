@@ -7,7 +7,7 @@ import logging
 from collections import Counter
 from datetime import datetime, timezone
 
-from pipeline import cluster, config, db, llm, synthesize, tag
+from pipeline import checks, cluster, config, db, llm, synthesize, tag
 from pipeline.ingest import guardian, nyt, rss
 from pipeline.ingest.commerce import drop_commerce
 from pipeline.ingest.util import cap_per_window
@@ -83,6 +83,8 @@ def main(argv: list[str] | None = None) -> None:
         print(synthesize.summary(synthesize.run(usage=usage)))
     usage.save(run_id)
     print(usage.summary())
+    if usage.counts:
+        print(checks.usage_by_step(usage))
 
 
 if __name__ == "__main__":

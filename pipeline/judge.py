@@ -156,10 +156,13 @@ def judge_summary(summary_text: str, articles: dict[str, dict], usage: llm.Usage
     return make_result(claims)
 
 
-def save(result: JudgeResult, story_key: str, attempt: int, db_path=None) -> None:
-    """Store every claim's verdict and reason (table `judgments`), for transparency."""
+def save(result: JudgeResult, story_key: str, attempt: int, db_path=None, *,
+         kind: str = "summary", side: str | None = None, length: str = "full") -> None:
+    """Store every claim's verdict and reason (table `judgments`), for transparency.
+    kind/side/length say which text was judged (a summary or one side's framing, short or full)."""
     now = datetime.now(timezone.utc).replace(microsecond=0).isoformat()
-    db.save_judgments([{"story_key": story_key, "attempt": attempt, "claim_index": n,
+    db.save_judgments([{"story_key": story_key, "kind": kind, "side": side, "length": length,
+                        "attempt": attempt, "claim_index": n,
                         "sentence": c.sentence, "cited_ids": json.dumps(c.cited_ids),
                         "verdict": c.verdict, "reason": c.reason, "model": config.MODEL_MAIN,
                         "created_at": now}
