@@ -94,3 +94,14 @@ def test_trailing_uncited_fragment_fails():
 
 def test_question_and_exclamation_split():
     assert len(split_sentences("Is it new? [rss:a1] Yes! [rss:b2]")) == 2
+
+
+def test_party_state_parenthetical_does_not_split():
+    text = "Sen. Chris Van Hollen (D-Md.) is challenging Sen. Chuck Schumer (D-N.Y.) for leader [a]."
+    assert split_sentences(text) == [text]
+    assert check_citations(text, {"a"}).ok
+
+
+def test_parenthetical_period_with_citation_still_ends_sentence():
+    text = "He spoke (in Annapolis, Md.) [a] Then he left [b]."
+    assert len(split_sentences(text)) == 2

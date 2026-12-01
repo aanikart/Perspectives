@@ -9,6 +9,7 @@ Sentence splitting is deliberately simple and explainable:
 - A period after a title (Mr., Sen., Dr., ...), an initial (J.), or an acronym (U.S.) is NOT an
   end, unless a citation follows it: citations close sentences in our format, so
   "... imposed by the U.S. [id]" ends there.
+- A period closed by ")" (as in "(D-Md.)") is not an end unless a citation follows.
 - Decimals (3.5) never split, because a boundary needs whitespace after the period.
 Known limit: an UNcited sentence that ends in an abbreviation is joined to the next sentence.
 """
@@ -28,6 +29,9 @@ def split_sentences(text: str) -> list[str]:
     sentences, start = [], 0
     for m in BOUNDARY.finditer(text):
         has_citation = bool(m.group(1).strip())
+        # "(D-Md.)": a period closed by ")" ends a parenthetical, not the sentence
+        if not has_citation and text[m.start()] == "." and text[m.start() + 1:m.end()].startswith(")"):
+            continue
         if not has_citation and text[m.start()] == ".":
             word = text[start:m.start() + 1].split()[-1].lstrip("\"'“‘(")
             if word.lower() in ABBREVIATIONS or ACRONYM.match(word):
