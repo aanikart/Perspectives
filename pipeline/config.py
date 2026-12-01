@@ -65,3 +65,9 @@ JUDGE_BODY_CHARS = 3000       # Guardian full text is cut to this many character
 # 1.0 means EVERY claim must be "supported"; one partially_supported or not_supported claim fails
 # the summary (it is then regenerated once, then flagged). Partial never counts as supported.
 JUDGE_PASS_MIN_SCORE = 1.0
+
+# --- Neutral synthesis (pipeline/synthesize.py) ---
+SYNTH_EFFORT = "medium"       # writing, not a yes/no check
+SYNTH_MAX_TOKENS = 4096       # room for thinking + a 3-5 sentence JSON answer
+SYNTH_BODY_CHARS = 1500       # Guardian full text cut for the writer (the judge sees more, 3000)
+SYNTH_MAX_SENTENCES = 5

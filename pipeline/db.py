@@ -101,6 +101,23 @@ CREATE TABLE IF NOT EXISTS judgments (
     created_at  TEXT NOT NULL,
     PRIMARY KEY (story_key, attempt, claim_index)
 );
+-- Stage 4: one neutral "what happened" summary per multi-side story (pipeline/synthesize.py).
+-- Keyed by the stable story key (like framings). valid = 0 means it failed the citation check or
+-- the judge (or was not judged) twice: kept for the record, never shown.
+CREATE TABLE IF NOT EXISTS summaries (
+    story_key   TEXT PRIMARY KEY,
+    story_id    TEXT NOT NULL,     -- story id in the latest clustering run that used this key
+    article_ids TEXT NOT NULL,     -- JSON list: the articles given to the model, in prompt order
+    text        TEXT NOT NULL,     -- 3-5 sentences, each with [article_id] citations
+    valid       INTEGER NOT NULL,  -- 1 = passed citation check AND judge, 0 = flagged (hidden)
+    attempts    INTEGER NOT NULL,  -- 1 = first try, 2 = after one regeneration
+    judge_score REAL,              -- supported claims / all claims; NULL = not judged
+    n_claims    INTEGER,
+    n_supported INTEGER,
+    problems    TEXT,              -- JSON list of why the stored attempt failed (flagged rows only)
+    model       TEXT NOT NULL,
+    created_at  TEXT NOT NULL
+);
 """
 
 
@@ -299,3 +316,46 @@ def articles_by_id(ids, db_path: Path | str | None = None) -> dict[str, dict]:
     finally:
         conn.close()
     return {r["id"]: dict(r) for r in rows}
+
+
+def get_summary(story_key: str, db_path: Path | str | None = None) -> dict | None:
+    conn = connect(db_path)
+    try:
+        row = conn.execute("SELECT * FROM summaries WHERE story_key = ?", (story_key,)).fetchone()
+    finally:
+        conn.close()
+    return dict(row) if row else None
+
+
+def save_summary(row: dict, db_path: Path | str | None = None) -> None:
+    """Insert or replace the summary for one story key."""
+    conn = connect(db_path)
+    try:
+        with conn:
+            conn.execute(
+                """INSERT OR REPLACE INTO summaries (story_key, story_id, article_ids, text, valid,
+                   attempts, judge_score, n_claims, n_supported, problems, model, created_at)
+                   VALUES (:story_key, :story_id, :article_ids, :text, :valid, :attempts,
+                   :judge_score, :n_claims, :n_supported, :problems, :model, :created_at)""", row)
+    finally:
+        conn.close()
+
+
+def set_summary_story_id(story_key: str, story_id: str, db_path: Path | str | None = None) -> None:
+    """A cached summary keeps its text; only the (per-run) story id is updated."""
+    conn = connect(db_path)
+    try:
+        with conn:
+            conn.execute("UPDATE summaries SET story_id = ? WHERE story_key = ?", (story_id, story_key))
+    finally:
+        conn.close()
+
+
+def delete_judgments(story_key: str, db_path: Path | str | None = None) -> None:
+    """Drop a story's old verdicts before it is summarized again, so stale attempts don't linger."""
+    conn = connect(db_path)
+    try:
+        with conn:
+            conn.execute("DELETE FROM judgments WHERE story_key = ?", (story_key,))
+    finally:
+        conn.close()

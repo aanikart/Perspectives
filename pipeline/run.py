@@ -1,12 +1,13 @@
-"""Run the pipeline once: `python -m pipeline.run [--llm-check] [--skip-ingest] [--skip-framing]`.
-(Currently: ingest -> cluster -> framing.) To run framing alone on the stored stories:
-`python -m pipeline.tag`."""
+"""Run the pipeline once:
+`python -m pipeline.run [--llm-check] [--skip-ingest] [--skip-framing] [--skip-synthesis]`.
+(Currently: ingest -> cluster -> framing -> synthesis + judge.) To run one stage alone on the
+stored stories: `python -m pipeline.tag` or `python -m pipeline.synthesize`."""
 import argparse
 import logging
 from collections import Counter
 from datetime import datetime, timezone
 
-from pipeline import cluster, config, db, llm, tag
+from pipeline import cluster, config, db, llm, synthesize, tag
 from pipeline.ingest import guardian, nyt, rss
 from pipeline.ingest.commerce import drop_commerce
 from pipeline.ingest.util import cap_per_window
@@ -50,7 +51,9 @@ def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description="Run the pipeline once.")
     cluster.add_llm_check_flag(parser)
     parser.add_argument("--skip-ingest", action="store_true", help="cluster the stored articles only")
-    parser.add_argument("--skip-framing", action="store_true", help="stop after clustering")
+    parser.add_argument("--skip-framing", action="store_true", help="don't run framing")
+    parser.add_argument("--skip-synthesis", action="store_true",
+                        help="don't run synthesis + judge (stage 4)")
     args = parser.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
     logging.getLogger("httpx").setLevel(logging.WARNING)  # its request log would print the api-key
@@ -74,6 +77,10 @@ def main(argv: list[str] | None = None) -> None:
     # Stage 3: framing per side for multi-side stories (cached by stable story key).
     if not args.skip_framing:
         print(tag.summary(tag.run(usage=usage)))
+
+    # Stage 4: neutral summary + independent judge for multi-side stories (cached by story key).
+    if not args.skip_synthesis:
+        print(synthesize.summary(synthesize.run(usage=usage)))
     usage.save(run_id)
     print(usage.summary())
 
