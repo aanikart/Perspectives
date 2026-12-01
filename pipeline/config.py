@@ -45,7 +45,14 @@ PRICES_PER_MTOK = {
     "claude-sonnet-5-5": (2.00, 10.00),
 }
 LLM_MAX_TOKENS = 512
+LLM_EFFORT = "low"      # default effort for call_json (cheap yes/no checks)
 # Per-request timeout for LLM calls, in seconds. The SDK default (10 minutes, retried twice)
 # let one hung request stall a whole run for ~30 minutes; a short yes/no check never needs that.
 LLM_TIMEOUT_SECONDS = 60
 LLM_MAX_RETRIES = 2
+
+# --- Framing (pipeline/tag.py) ---
+FRAMING_EFFORT = "medium"     # writing, not a yes/no check
+FRAMING_MAX_TOKENS = 4096     # room for thinking + a 1-2 sentence JSON answer
+FRAMING_BODY_CHARS = 1500     # Guardian full text is cut to this many characters in the prompt
+FRAMING_MAX_SENTENCES = 2

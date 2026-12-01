@@ -93,8 +93,10 @@ def default_client():
 
 
 def call_json(prompt_name: str, variables: dict, schema: type[BaseModel], model: str,
-              run_usage: Usage, client=None, max_tokens: int = config.LLM_MAX_TOKENS) -> BaseModel | None:
-    """Ask `model` with prompts/<prompt_name>.md and return the validated answer, or None."""
+              run_usage: Usage, client=None, max_tokens: int = config.LLM_MAX_TOKENS,
+              effort: str = config.LLM_EFFORT) -> BaseModel | None:
+    """Ask `model` with prompts/<prompt_name>.md and return the validated answer, or None.
+    `effort` is "low" for cheap checks; writing steps (framing) pass a higher one."""
     if client is None:
         if not config.ANTHROPIC_API_KEY:
             log.error("%s: ANTHROPIC_API_KEY is not set; skipping", prompt_name)
@@ -107,7 +109,7 @@ def call_json(prompt_name: str, variables: dict, schema: type[BaseModel], model:
             response = client.messages.create(
                 model=model,
                 max_tokens=max_tokens,
-                output_config={"effort": "low"},  # cheap yes/no style checks
+                output_config={"effort": effort},
                 messages=[{"role": "user", "content": prompt}],
             )
         # Most specific first. Log only the error type and status, never the request or key.

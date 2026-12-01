@@ -69,6 +69,23 @@ CREATE TABLE IF NOT EXISTS llm_usage (
     output_tokens INTEGER NOT NULL,
     est_cost_usd  REAL NOT NULL
 );
+-- Stage 3: what one side's coverage of a story emphasizes or omits (pipeline/tag.py).
+-- Keyed by a STABLE story key (hash of the story's sorted article ids), because story ids
+-- change on every clustering run. valid = 0 means it failed the citation check twice: kept
+-- for the record, never shown.
+CREATE TABLE IF NOT EXISTS framings (
+    story_key   TEXT NOT NULL,
+    side        TEXT NOT NULL,     -- left / center / right
+    story_id    TEXT NOT NULL,     -- story id in the latest clustering run that used this key
+    article_ids TEXT NOT NULL,     -- JSON list: this side's articles given to the model
+    text        TEXT NOT NULL,     -- 1-2 sentences, each with [article_id] citations
+    valid       INTEGER NOT NULL,  -- 1 = passed the citation check, 0 = flagged (hidden)
+    attempts    INTEGER NOT NULL,  -- 1 = first try, 2 = after one regeneration
+    problems    TEXT,              -- JSON list of citation problems (flagged rows only)
+    model       TEXT NOT NULL,
+    created_at  TEXT NOT NULL,
+    PRIMARY KEY (story_key, side)
+);
 """
 
 
@@ -174,5 +191,57 @@ def save_llm_usage(rows: list[dict], db_path: Path | str | None = None) -> None:
                 """INSERT INTO llm_usage (run_id, timestamp, step, model, calls, input_tokens,
                    output_tokens, est_cost_usd) VALUES (:run_id, :timestamp, :step, :model, :calls,
                    :input_tokens, :output_tokens, :est_cost_usd)""", rows)
+    finally:
+        conn.close()
+
+
+def story_members(db_path: Path | str | None = None) -> dict[str, list[dict]]:
+    """{story_id: [article dicts with id, outlet, url, title, abstract, body]} for current stories."""
+    conn = connect(db_path)
+    try:
+        rows = conn.execute(
+            "SELECT sa.story_id, a.id, a.outlet, a.url, a.title, a.abstract, a.body "
+            "FROM story_articles sa JOIN articles a ON a.id = sa.article_id "
+            "ORDER BY sa.story_id, a.id").fetchall()
+    finally:
+        conn.close()
+    stories: dict[str, list[dict]] = {}
+    for r in rows:
+        stories.setdefault(r["story_id"], []).append({k: r[k] for k in r.keys() if k != "story_id"})
+    return stories
+
+
+def get_framing(story_key: str, side: str, db_path: Path | str | None = None) -> dict | None:
+    conn = connect(db_path)
+    try:
+        row = conn.execute("SELECT * FROM framings WHERE story_key = ? AND side = ?",
+                           (story_key, side)).fetchone()
+    finally:
+        conn.close()
+    return dict(row) if row else None
+
+
+def save_framing(row: dict, db_path: Path | str | None = None) -> None:
+    """Insert or replace one (story_key, side) framing."""
+    conn = connect(db_path)
+    try:
+        with conn:
+            conn.execute(
+                """INSERT OR REPLACE INTO framings (story_key, side, story_id, article_ids, text,
+                   valid, attempts, problems, model, created_at) VALUES (:story_key, :side,
+                   :story_id, :article_ids, :text, :valid, :attempts, :problems, :model, :created_at)""",
+                row)
+    finally:
+        conn.close()
+
+
+def set_framing_story_id(story_key: str, side: str, story_id: str,
+                         db_path: Path | str | None = None) -> None:
+    """A cached framing keeps its text; only the (per-run) story id is updated."""
+    conn = connect(db_path)
+    try:
+        with conn:
+            conn.execute("UPDATE framings SET story_id = ? WHERE story_key = ? AND side = ?",
+                         (story_id, story_key, side))
     finally:
         conn.close()

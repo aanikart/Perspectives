@@ -1,0 +1,28 @@
+{
+  "_note": "Made-up articles for framing tests (no publisher text). Ratings are test-only.",
+  "ratings": {"Left Daily": "left", "Middle Times": "center", "Right Post": "right", "Right Wire": "right"},
+  "stories": {
+    "run1-0001": [
+      {"id": "guardian:aaa1", "outlet": "Left Daily", "url": "https://l.example/1", "title": "Judge pauses execution",
+       "abstract": "A federal judge paused the planned execution.", "body": "BODYSTART The judge said the method raised questions. %s BODYEND"},
+      {"id": "rss:ccc1", "outlet": "Middle Times", "url": "https://c.example/1", "title": "Execution delayed six months",
+       "abstract": "The delay lasts six months.", "body": null},
+      {"id": "rss:rrr1", "outlet": "Right Post", "url": "https://r.example/1", "title": "Administration appeals execution delay",
+       "abstract": "The administration filed an appeal.", "body": null},
+      {"id": "rss:rrr2", "outlet": "Right Wire", "url": "https://r2.example/1", "title": "Victims' families react to delay",
+       "abstract": "Families of victims spoke out.", "body": null}
+    ],
+    "run1-0002": [
+      {"id": "rss:ccc2", "outlet": "Middle Times", "url": "https://c.example/2", "title": "Storm hits coast",
+       "abstract": "A storm made landfall.", "body": null},
+      {"id": "rss:ccc3", "outlet": "Middle Times", "url": "https://c.example/3", "title": "Coastal storm leaves thousands without power",
+       "abstract": "Power outages spread.", "body": null}
+    ],
+    "run1-0003": [
+      {"id": "rss:lll4", "outlet": "Left Daily", "url": "https://l.example/4", "title": "Unrated outlet joins story",
+       "abstract": "Only one rated side here.", "body": null},
+      {"id": "rss:xxx4", "outlet": "Unrated Outlet", "url": "https://x.example/4", "title": "Same story, unrated outlet",
+       "abstract": "No rating for this outlet.", "body": null}
+    ]
+  }
+}
