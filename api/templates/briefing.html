@@ -37,6 +37,16 @@
   .happened .checked { margin-top: .5rem; color: var(--ok); font-size: .9rem; font-weight: 500; }
   sup.cites { font-size: .68em; line-height: 0; margin-left: 1px; white-space: nowrap; }
   sup.cites a { text-decoration: none; }
+  /* "who reported what": which sides' articles a sentence cites (sourcing only) */
+  .dots { white-space: nowrap; margin-left: 2px; }
+  .dot { display: inline-block; width: .5em; height: .5em; border-radius: 50%; margin-left: 2px;
+         vertical-align: .25em; }
+  .dot.left { background: var(--left); } .dot.center { background: var(--center); }
+  .dot.right { background: var(--right); }
+  .happened .legend { margin-top: .2rem; color: var(--muted); font-size: .8rem; }
+  .legend .dot { vertical-align: .1em; margin: 0 .15em 0 .3em; }
+  .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+                     overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
   sup.cites a:hover, sup.cites a:focus { text-decoration: underline; }
 
   .sides { display: grid; grid-template-columns: repeat(3, 1fr); gap: .9rem; margin: 0 0 1rem; }
@@ -81,6 +91,8 @@
     covered by more than one side. See how left, center and right outlets reported it, read the
     originals, and decide for yourself.</p>
 
+  {% macro legend() %}<p class="legend"><span class="dot left" aria-hidden="true"></span>Left <span class="dot center" aria-hidden="true"></span>Center <span class="dot right" aria-hidden="true"></span>Right — which sides' articles each sentence comes from</p>{% endmacro %}
+
   {% macro columns(s, length) %}
   <div class="sides">
     {% for c in s.sides %}
@@ -115,8 +127,9 @@
 
       <div class="happened">
         <p class="label">What happened</p>
-        <p>{{ render_parts(s.summary.short.parts, s.articles) }}</p>
+        <p>{{ render_sentences(s.summary.short.sentences, s.articles) }}</p>
         <p class="checked">✓ Fact-checked against sources</p>
+        {{ legend() }}
       </div>
 
       {{ columns(s, "short") }}
@@ -126,8 +139,9 @@
         <div class="happened full">
           <p class="label">What happened, in detail</p>
           {% if s.summary.full.status == 'ok' %}
-          <p>{{ render_parts(s.summary.full.parts, s.articles) }}</p>
+          <p>{{ render_sentences(s.summary.full.sentences, s.articles) }}</p>
           <p class="checked">✓ Fact-checked against sources</p>
+          {{ legend() }}
           {% else %}
           <p class="note"><em>{{ full_notes[s.summary.full.status] }}</em></p>
           {% endif %}

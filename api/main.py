@@ -20,13 +20,16 @@ from fastapi.templating import Jinja2Templates
 from markupsafe import Markup, escape
 
 from pipeline import config, db
-from pipeline.citations import CITATION
+from pipeline.citations import CITATION, cited_ids, split_sentences
 from pipeline.ratings import BUCKETS, load_ratings
 from pipeline.tag import story_key
 
 MAX_STORIES = 10   # a finite briefing with a clear end
 LENGTHS = ("short", "full")
 SIDE_LABELS = {"left": "Left-leaning", "center": "Center", "right": "Right-leaning"}
+# "Who reported what" dots: show only which sides' articles a sentence cites (sourcing),
+# never agreement or truth. Same side mapping as the lean chips (outlet_ratings.csv).
+DOT_WORDS = {"left": "left-leaning", "center": "center", "right": "right-leaning"}
 # Muted-column copy (reader-facing; see docs/design_decisions.md)
 NOT_COVERED = "Not covered by {} outlets in our sources."
 HELD_BACK = "Framing held back: it didn't pass our fact-check."
@@ -109,6 +112,25 @@ def layer(row: dict | None, numbers: dict[str, int]) -> dict:
     return {"status": "ok", "parts": split_citations(row["text"], numbers)}
 
 
+def sentence_sides(sentence: str, side_of: dict[str, str | None]) -> list[str]:
+    """Sides whose articles this sentence cites: one entry per side, in left, center, right
+    order. Unknown ids and unrated outlets contribute nothing."""
+    cited = {side_of.get(i) for i in cited_ids(sentence)}
+    return [side for side in BUCKETS if side in cited]
+
+
+def summary_layer(row: dict | None, numbers: dict[str, int], side_of: dict[str, str | None]) -> dict:
+    """Like layer(), plus "sentences": [{"parts", "sides"}] so each sentence can carry its dots.
+    Sentences come from pipeline.citations.split_sentences (the same splitter the checks use)."""
+    out = layer(row, numbers)
+    if out["status"] == "ok":
+        out["sentences"] = [{"parts": split_citations(sent, numbers), "sides": sentence_sides(sent, side_of)}
+                            for sent in split_sentences(row["text"])]
+    else:
+        out["sentences"] = None
+    return out
+
+
 def briefing(db_path=None, ratings: dict[str, str] | None = None) -> list[dict]:
     """Today's stories, ready to render (also served as JSON)."""
     db_path = db_path or config.DB_PATH
@@ -130,6 +152,7 @@ def briefing(db_path=None, ratings: dict[str, str] | None = None) -> list[dict]:
         numbers = {a["id"]: n for n, a in enumerate(arts, 1)}
         articles = [{"number": numbers[a["id"]], "id": a["id"], "outlet": a["outlet"], "side": a["side"],
                      "title": a["title"], "url": a["url"]} for a in arts]
+        side_of = {a["id"]: a["side"] for a in arts}
         sides = []
         for side in BUCKETS:   # all three columns, always in the same order
             side_arts = [a for a in articles if a["side"] == side]
@@ -148,7 +171,7 @@ def briefing(db_path=None, ratings: dict[str, str] | None = None) -> list[dict]:
             "n_outlets": len({a["outlet"] for a in arts}),
             "outlets_by_side": {c["side"]: len(c["outlets"]) for c in sides},
             "last_published": max(a["published_at"] for a in arts),
-            "summary": {n: layer(summaries.get((key, n)), numbers) for n in LENGTHS},
+            "summary": {n: summary_layer(summaries.get((key, n)), numbers, side_of) for n in LENGTHS},
             "sides": sides,
             "articles": articles,
         })
@@ -174,7 +197,24 @@ def render_parts(parts: list[dict], articles: list[dict]) -> Markup:
     return Markup("").join(html)
 
 
+def render_dots(sides: list[str]) -> Markup:
+    """Small colored dots for the sides a sentence cites, with a tooltip and visually hidden
+    text, so the meaning never depends on color alone."""
+    if not sides:
+        return Markup("")
+    label = "Cited from " + ", ".join(DOT_WORDS[s] for s in sides) + " outlets"
+    dots = Markup("").join(Markup('<span class="dot {}" aria-hidden="true"></span>').format(s) for s in sides)
+    return Markup('<span class="dots" title="{}">{}<span class="visually-hidden">{}</span></span>').format(
+        label, dots, f" ({label.lower()})")
+
+
+def render_sentences(sentences: list[dict], articles: list[dict]) -> Markup:
+    """Each sentence with its superscript citations, then its side dots."""
+    return Markup(" ").join(render_parts(s["parts"], articles) + render_dots(s["sides"]) for s in sentences)
+
+
 templates.env.globals["render_parts"] = render_parts
+templates.env.globals["render_sentences"] = render_sentences
 
 
 @app.get("/", response_class=HTMLResponse)

@@ -285,3 +285,58 @@ def test_json_has_no_article_bodies(full_story):
         if a.get("body"):
             assert a["body"][:40] not in text
     assert '"body"' not in text and '"abstract"' not in text
+
+
+# "Who reported what" dots: which sides' articles each sentence of "What happened" cites.
+DOT = re.compile(r'<span class="dot (left|center|right)" aria-hidden="true"></span>')
+
+
+def dot_groups(html: str) -> list[list[str]]:
+    """The dots of each sentence, in page order (legend dots are not inside a .dots span)."""
+    return [DOT.findall(g) for g in re.findall(r'<span class="dots"[^>]*>(.*?)</span></span>', html)]
+
+
+def test_sentence_citing_left_and_right_shows_exactly_those_dots_in_order(client):
+    path, c = client
+    build_db(path, {"s1": MULTI})
+    # right id written first, plus an unknown id: still one left dot, one right dot, in that order
+    add_summary(path, KEY_MULTI, "Both sides reported it. [rss:rrr1][guardian:aaa1, zzz:unknown] "
+                                 "Right outlets added more. [rss:rrr1][rss:rrr2]")
+    html = c.get("/").text
+    box = section(html, '<div class="happened">', "</div>")
+    assert dot_groups(box) == [["left", "right"], ["right"]]       # one dot per side, not per article
+    # the dots come right after the sentence's superscript
+    assert re.search(r'</sup><span class="dots"', box)
+    s = c.get("/api/briefing").json()["stories"][0]
+    assert [x["sides"] for x in s["summary"]["short"]["sentences"]] == [["left", "right"], ["right"]]
+
+
+def test_dots_in_short_and_full_with_legend_and_labels(full_story):
+    _, c = full_story
+    html = c.get("/").text
+    short = section(html, '<div class="happened">', "</div>")
+    full = section(html, '<div class="happened full">', "</div>")
+    # SHORT: [aaa1][ccc1] -> left, center; [rrr1, rrr2] -> right
+    assert dot_groups(short) == [["left", "center"], ["right"]]
+    # FULL: [aaa1] -> left; [rrr1][rrr2] [ccc1] -> center, right (always left, center, right order)
+    assert dot_groups(full) == [["left"], ["center", "right"]]
+    for box in (short, full):
+        assert "Fact-checked against sources" in box
+        assert '<p class="legend">' in box and "which sides' articles each sentence comes from" in box
+        assert "Left" in box and "Center" in box and "Right" in box
+    assert 'title="Cited from left-leaning, center outlets"' in short
+    assert '<span class="visually-hidden"> (cited from left-leaning, center outlets)</span>' in short
+    assert '<span class="visually-hidden"> (cited from right-leaning outlets)</span>' in short
+
+
+def test_unrated_outlet_contributes_no_dot(client):
+    path, c = client
+    story = make_story(1, 2, "2026-11-30T10:00:00+00:00") + [
+        {"id": "rss:unrated", "outlet": "Unknown Gazette", "url": "https://example.com/u", "title": "U"}]
+    build_db(path, {"s1": story})
+    add_summary(path, story_key(a["id"] for a in story),
+                "Only unrated. [rss:unrated] Left one. [rss:unrated][rss:s1o0]")
+    s = c.get("/api/briefing").json()["stories"][0]
+    assert [x["sides"] for x in s["summary"]["short"]["sentences"]] == [[], ["left"]]
+    box = section(c.get("/").text, '<div class="happened">', "</div>")
+    assert dot_groups(box) == [["left"]]
