@@ -4,15 +4,18 @@
 
 For every story covered by at least 2 sides (left / center / right, from data/outlet_ratings.csv),
 the model describes each side's coverage twice:
-- short (prompts/framing_short.md): EXACTLY one sentence, at most 25 words, about that side
-  alone. The model sees only that side's articles and may cite only them: no comparisons.
-- full (prompts/framing.md): 1-2 sentences; may contrast with the other sides, citing them.
-Single-side stories are skipped: there is nothing to compare.
+- short (prompts/framing_short.md): EXACTLY one sentence; the prompt asks for about 25 words,
+  the code rejects more than 35 (citations not counted).
+- full (prompts/framing.md): 1-2 sentences, with more detail.
+Both describe that side alone: the model sees only that side's articles, may cite only them,
+and makes only positive claims about what the coverage emphasizes. No "doesn't mention",
+"leaves out" or "unlike other outlets": absence claims can't be verified from our data, and
+readers compare the three columns themselves. Single-side stories are skipped.
 
 Every framing goes through the same policy as summaries (pipeline/checks.py): citation check,
-banned-phrase check (no meta-talk like "excerpt" or "this group"), length limits, then the
-independent judge (pipeline/judge.py). On failure: ONE regeneration with feedback, then stored
-with valid = 0 (flagged, never shown).
+banned-phrase check (no meta-talk like "excerpt" or "this group"), absence/comparison-phrase
+check, length limits, then the independent judge (pipeline/judge.py). On failure: ONE
+regeneration with feedback, then stored with valid = 0 (flagged, never shown).
 
 The model is not told which side (left/center/right) it is describing: it is asked to name the
 outlets, so it describes the text in front of it, not what it expects from a label.
@@ -72,35 +75,27 @@ def format_article(a: dict, with_body: bool) -> str:
     return "\n".join(lines)
 
 
-def prompt_variables(side: str, by_side: dict[str, list[dict]], length: str) -> dict:
-    """The side's articles (with Guardian text if any); for the full version also the other
-    sides' articles (headline + abstract). Lean labels are never included (see docstring)."""
-    variables = {"side_articles": "\n\n".join(format_article(a, True) for a in by_side[side])}
-    if length == "full":
-        others = [a for s, arts in by_side.items() if s != side for a in arts]
-        variables["other_articles"] = "\n\n".join(
-            format_article(a, False) for a in sorted(others, key=lambda a: a["id"]))
-    return variables
+def prompt_variables(side: str, by_side: dict[str, list[dict]]) -> dict:
+    """Only this side's articles (with Guardian text if any), for both lengths: no other
+    coverage to compare with. Lean labels are never included (see docstring)."""
+    return {"side_articles": "\n\n".join(format_article(a, True) for a in by_side[side])}
 
 
 def framing_task(side: str, by_side: dict[str, list[dict]], length: str) -> checks.Task:
-    """Short: one sentence about this side only, citing only its ids. Full: 1-2 sentences,
-    every sentence cites this side, may also cite other sides for a contrast."""
+    """Both lengths: every sentence cites only this side's ids, no absence/comparison phrases.
+    Short: exactly one sentence, word cap. Full: 1-2 sentences."""
     own = {a["id"]: a for a in by_side[side]}
-    every = {a["id"]: a for arts in by_side.values() for a in arts}
     if length == "short":
-        rules = checks.Rules(allowed_ids=set(own), required_ids=set(own),
+        rules = checks.Rules(allowed_ids=set(own), required_ids=set(own), positive_only=True,
                              min_sentences=config.SHORT_FRAMING_SENTENCES,
                              max_sentences=config.SHORT_FRAMING_SENTENCES,
                              max_words=config.SHORT_FRAMING_MAX_WORDS)
-        sources = own
     else:
-        rules = checks.Rules(allowed_ids=set(every), required_ids=set(own),
+        rules = checks.Rules(allowed_ids=set(own), required_ids=set(own), positive_only=True,
                              max_sentences=config.FRAMING_MAX_SENTENCES)
-        sources = every
     return checks.Task(prompt=PROMPTS[length], schema=Framing, text_field="framing",
-                       variables=prompt_variables(side, by_side, length), rules=rules,
-                       sources=sources, judge_step=f"judge:framing_{length}",
+                       variables=prompt_variables(side, by_side), rules=rules,
+                       sources=own, judge_step=f"judge:framing_{length}",
                        max_tokens=config.FRAMING_MAX_TOKENS, effort=config.FRAMING_EFFORT)
 
 
@@ -138,16 +133,19 @@ def run(*, db_path=None, usage: llm.Usage | None = None, client=None, judge_clie
                     if cached["story_id"] != story_id:
                         db.set_framing_story_id(key, side, length, story_id, db_path)
                     continue
-                db.delete_judgments(key, "framing", side, length, db_path)   # redo from scratch
                 result = frame_side(side, by_side, length, usage, client, judge_client)
+                checks.record(stats[length], result)
+                if result.text is None:   # API error / no valid JSON: old row (if any) and its
+                    log.error("framing: no answer for story %s side %s (%s)",   # judgments stay
+                              story_id, side, length)
+                    continue
+                # The new row replaces the old one, so its judgments replace the old ones too:
+                # never a mix of attempts from different runs.
+                db.delete_judgments(key, "framing", side, length, db_path)
                 for attempt, verdict in result.judged:
                     if verdict is not None:
                         judge.save(verdict, key, attempt, db_path,
                                    kind="framing", side=side, length=length)
-                checks.record(stats[length], result)
-                if result.text is None:   # API error / no valid JSON: nothing stored, retried next run
-                    log.error("framing: no answer for story %s side %s (%s)", story_id, side, length)
-                    continue
                 v = result.verdict
                 db.save_framing({
                     "story_key": key, "side": side, "length": length, "story_id": story_id,

@@ -24,10 +24,7 @@ def is_short(prompt):
 
 def own_ids(prompt):
     """Ids of the outlets being described in a framing prompt (short or full)."""
-    if is_short(prompt):
-        section = prompt.split("The outlets' articles:")[1].split("Answer with JSON")[0]
-    else:
-        section = prompt.split("These outlets' articles:")[1].split("Other outlets' coverage")[0]
+    section = prompt.split("The outlets' articles:")[1].split("Answer with JSON")[0]
     return re.findall(r"^\[([^\]]+)\]", section, flags=re.M)
 
 
@@ -133,12 +130,14 @@ def test_prompt_contents(db_path):
     # own side gets the (truncated) body; other sides get headline + abstract only
     assert "BODYSTART" in left_full and "BODYEND" not in left_full
     assert "BODYSTART" not in right_full
-    assert "[guardian:aaa1] Left Daily: Judge pauses execution" in right_full   # contrast, with id
-    # short prompts show ONLY that side's articles: nothing to compare with
-    right_short = next(p for p in shorts if own_ids(p) == ["rss:rrr1", "rss:rrr2"])
-    assert "guardian:aaa1" not in right_short and "rss:ccc1" not in right_short
-    assert "Other outlets" not in right_short
+    # both lengths show ONLY that side's articles: nothing to compare with
+    for p in (right_full, next(p for p in shorts if own_ids(p) == ["rss:rrr1", "rss:rrr2"])):
+        assert "guardian:aaa1" not in p and "rss:ccc1" not in p
+        assert "Other outlets' coverage" not in p
     for p in w.prompts:
+        ids = re.findall(r"^\[([^\]]+)\]", p, flags=re.M)
+        assert ids == own_ids(p)                     # no other side's article anywhere
+        assert "positive claims" in p and "doesn't mention" in p   # the rule is stated
         # the model is not told which lean it is describing
         assert not re.search(r"\b(left-leaning|right-leaning|conservative|liberal|center)\b", p, re.I)
         assert "{side_articles}" not in p and "{feedback}" not in p and "{other_articles}" not in p
@@ -162,18 +161,52 @@ def test_stored_rows_are_judged(db_path):
                                                                  for l in ("short", "full")}
 
 
-def test_contrast_citation_allowed_in_full_only(db_path):
+def test_citing_another_side_is_rejected_in_both_lengths(db_path):
     def answer(prompt, n):
-        return json.dumps({"framing": f"It leads with the ruling, while others stress the appeal "
+        return json.dumps({"framing": f"It leads with the ruling and the appeal "
                                       f"[{own_ids(prompt)[0]}][rss:ccc1]."})
+    stats = run(db_path, writer(answer))
+    # citing another side's article is an unknown id -> regenerate -> flagged (same answer);
+    # center's "other" id is its own, so only left and right fail
+    for length in ("short", "full"):
+        assert stats[length]["flagged"] == 2 and stats[length]["first_try"] == 1
+        row = framings(db_path)[("run1-0001", "left", length)]
+        assert row["valid"] == 0 and "unknown id(s): rss:ccc1" in row["problems"]
+
+
+def test_judge_sees_only_own_side_for_full_framing(db_path):
+    j = judge_with("supported")
+    run(db_path, writer(), j)
+    right_full = [p for p in j.prompts if "[rss:rrr1]" in p and "Outlet coverage" in p]
+    assert right_full and all("guardian:aaa1" not in p and "rss:ccc1" not in p for p in right_full)
+
+
+# ---------- positive claims only (no absence / comparison) ----------
+
+@pytest.mark.parametrize("phrase", ["doesn't mention", "leaves out", "unlike", "instead"])
+def test_absence_claim_is_regenerated_then_passes(db_path, phrase):
+    def answer(prompt, n):
+        if "did not pass" in prompt:
+            return good_answer(prompt)
+        return json.dumps({"framing": f"Outlets lead with the ruling, {phrase} the appeal "
+                                      f"[{own_ids(prompt)[0]}]."})
     w = writer(answer)
     stats = run(db_path, w)
-    # full: allowed (every side but center cites its own id + a valid other id)
-    assert stats["full"]["first_try"] == 3 and stats["full"]["flagged"] == 0
-    # short: citing another side's article is an unknown id -> regenerate -> flagged (same answer)
-    assert stats["short"]["flagged"] == 2       # left and right; center's "other" id is its own
-    row = framings(db_path)[("run1-0001", "left", "short")]
-    assert row["valid"] == 0 and "unknown id(s): rss:ccc1" in row["problems"]
+    assert stats["short"]["after_regeneration"] == 3 and stats["full"]["after_regeneration"] == 3
+    retry = next(p for p in w.prompts if "did not pass" in p)
+    assert f'uses "{phrase}", an absence or comparison claim' in retry
+    assert all(r["valid"] == 1 and "appeal" not in r["text"] for r in framings(db_path).values())
+
+
+def test_absence_claim_twice_is_flagged_even_if_judge_supports_it(db_path):
+    def answer(prompt, n):   # curly apostrophe, as models often write it
+        return json.dumps({"framing": f"Outlets lead with the ruling but don\u2019t mention the "
+                                      f"appeal [{own_ids(prompt)[0]}]."})
+    stats = run(db_path, writer(answer), judge_with("supported"))
+    assert stats["short"]["flagged"] == 3 and stats["full"]["flagged"] == 3
+    row = framings(db_path)[("run1-0001", "right", "full")]
+    assert row["valid"] == 0 and row["judge_score"] == 1.0
+    assert any('uses "don\'t mention"' in x["reason"] for x in json.loads(row["problems"]))
 
 
 # ---------- short limits ----------
@@ -197,7 +230,15 @@ def test_short_framing_too_long_is_flagged(db_path):
     stats = run(db_path, writer(answer))
     assert stats["short"]["flagged"] == 3 and stats["full"]["first_try"] == 3
     row = framings(db_path)[("run1-0001", "left", "short")]
-    assert row["valid"] == 0 and row["attempts"] == 2 and "words, at most 25" in row["problems"]
+    assert row["valid"] == 0 and row["attempts"] == 2 and "words, at most 35" in row["problems"]
+
+
+def test_short_framing_over_target_but_under_cap_passes(db_path):
+    words = " ".join(["word"] * 32)      # over the ~25-word target, under the 35-word cap
+    def answer(prompt, n):
+        return json.dumps({"framing": f"{words} [{own_ids(prompt)[0]}]."})
+    stats = run(db_path, writer(answer))
+    assert stats["short"]["first_try"] == 3
 
 
 # ---------- banned phrases ----------
@@ -283,6 +324,38 @@ def test_flagged_is_retried_next_run_and_stale_judgments_removed(db_path):
     assert all(r["valid"] == 1 for r in framings(db_path).values())
     assert {r["attempt"] for r in judgments(db_path)} == {1}       # old attempt 2 rows are gone
     assert all(r["verdict"] == "supported" for r in judgments(db_path))
+
+
+def test_rerun_replaces_flagged_row_and_its_judgments_only(db_path):
+    """Flagged rows are rewritten; their old judgments (both attempts) are replaced, not mixed.
+    Valid rows and their judgments are not touched."""
+    def first(prompt, n):   # right side's short framing is flagged, everything else passes
+        if is_short(prompt) and own_ids(prompt)[0] == "rss:rrr1":
+            return json.dumps({"framing": "Outlets lead with the ruling, unlike others [rss:rrr1]."})
+        return good_answer(prompt)
+    run(db_path, writer(first))
+    before = framings(db_path)
+    assert before[("run1-0001", "right", "short")]["valid"] == 0
+    kept = [r for r in judgments(db_path) if (r["side"], r["length"]) != ("right", "short")]
+    w = writer(lambda prompt, n: json.dumps({"framing": "Outlets quote the judge [rss:rrr2]."}))
+    stats = run(db_path, w)
+    assert len(w.requests) == 1 and stats["short"]["cached"] == 2 and stats["full"]["cached"] == 3
+    after = framings(db_path)
+    assert after[("run1-0001", "right", "short")]["valid"] == 1
+    assert after[("run1-0001", "right", "short")]["text"] == "Outlets quote the judge [rss:rrr2]."
+    assert {k: v for k, v in after.items() if k[1:] != ("right", "short")} == \
+           {k: v for k, v in before.items() if k[1:] != ("right", "short")}
+    new = [r for r in judgments(db_path) if (r["side"], r["length"]) == ("right", "short")]
+    assert [(r["attempt"], r["sentence"]) for r in new] == [(1, "Outlets quote the judge [rss:rrr2].")]
+    assert [r for r in judgments(db_path) if (r["side"], r["length"]) != ("right", "short")] == kept
+
+
+def test_no_answer_keeps_old_row_and_its_judgments(db_path):
+    run(db_path, writer(), judge_with("not_supported"))
+    rows, js = framings(db_path), judgments(db_path)
+    stats = run(db_path, writer(lambda prompt, n: "not json"), FakeClient(no_calls))
+    assert stats["short"]["no_answer"] == 3
+    assert framings(db_path) == rows and judgments(db_path) == js
 
 
 def test_no_answer_stores_nothing(db_path):

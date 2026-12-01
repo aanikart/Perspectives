@@ -54,7 +54,8 @@ def test_word_count_ignores_citations():
 # ---------- check_text ----------
 
 SHORT_FRAMING = checks.Rules(allowed_ids={"rss:a1"}, required_ids={"rss:a1"}, min_sentences=1,
-                             max_sentences=1, max_words=config.SHORT_FRAMING_MAX_WORDS)
+                             max_sentences=1, max_words=config.SHORT_FRAMING_MAX_WORDS,
+                             positive_only=True)
 SHORT_SUMMARY = checks.Rules(allowed_ids=IDS, max_sentences=config.SHORT_SUMMARY_MAX_SENTENCES,
                              max_words=config.SHORT_SUMMARY_MAX_WORDS)
 
@@ -101,3 +102,52 @@ def test_banned_phrase_is_a_problem():
 def test_min_sentences():
     rules = checks.Rules(allowed_ids=IDS, min_sentences=2)
     assert any("at least 2" in r for r in reasons("Only one [rss:a1].", rules))
+
+
+# ---------- framings: positive claims only (no absence / comparison) ----------
+
+@pytest.mark.parametrize("text, found", [
+    ("Fox News doesn't mention the cost [rss:a1].", ["doesn't mention"]),
+    ("Fox News doesn’t mention the cost [rss:a1].", ["doesn't mention"]),   # curly apostrophe
+    ("Fox News does not mention the cost [rss:a1].", ["not mention"]),
+    ("CNN leaves out the cost [rss:a1].", ["leaves out"]),
+    ("CNN OMITS the cost [rss:a1].", ["omits"]),
+    ("Unlike other outlets, CNN leads with the cost [rss:a1].", ["unlike", "other outlets"]),
+    ("CNN focuses on the cost instead [rss:a1].", ["instead"]),
+    ("CNN leads with the cost rather than the vote [rss:a1].", ["rather than"]),
+    ("In contrast, CNN leads with the cost [rss:a1].", ["contrast"]),
+])
+def test_absence_phrases_found(text, found):
+    assert checks.absence_phrases(text) == found
+
+
+@pytest.mark.parametrize("text", [
+    "Fox News focuses on the cost and quotes the mayor [rss:a1].",
+    "CNN highlights the vote and mentions the cost [rss:a1].",
+    "The Hill reports the omnibus bill passed [rss:a1].",        # "omnibus" is not "omit"
+    "Outlets lead with the mentioned figures [rss:a1].",
+    "The vote passed [rss:instead][rss:unlike].",                 # citations are ignored
+])
+def test_positive_claims_have_no_absence_phrases(text):
+    assert checks.absence_phrases(text) == []
+
+
+def test_every_configured_absence_phrase_is_caught_for_framings():
+    rules = checks.Rules(allowed_ids={"rss:a1"}, positive_only=True)
+    for phrase in config.ABSENCE_PHRASES:
+        assert phrase in checks.absence_phrases(f"Before {phrase.upper()} after [rss:a1].")
+        assert any(f'uses "{phrase}", an absence or comparison claim' in r
+                   for r in reasons(f"Before {phrase} after [rss:a1].", rules))
+
+
+def test_absence_check_only_when_asked():
+    """Summaries don't use it (positive_only defaults to False)."""
+    assert checks.check_text("The vote passed instead of failing [rss:a1].", SHORT_SUMMARY) == []
+    rs = reasons("Fox leads with the vote, unlike CNN [rss:a1].", SHORT_FRAMING)
+    assert len(rs) == 1 and '"unlike"' in rs[0]
+
+
+def test_short_framing_cap_is_35_with_25_as_target():
+    assert config.SHORT_FRAMING_TARGET_WORDS == 25 and config.SHORT_FRAMING_MAX_WORDS == 35
+    thirty = " ".join(["word"] * 30)
+    assert checks.check_text(f"{thirty} [rss:a1].", SHORT_FRAMING) == []

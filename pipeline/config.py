@@ -77,7 +77,11 @@ LENGTHS = ("short", "full")
 SHORT_SUMMARY_MAX_SENTENCES = 2
 SHORT_SUMMARY_MAX_WORDS = 40      # words counted without the [article_id] citations
 SHORT_FRAMING_SENTENCES = 1       # exactly one
-SHORT_FRAMING_MAX_WORDS = 25
+# The prompt asks for about 25 words; the code only rejects more than 35. Outlet names use up
+# words ("The Wall Street Journal and the Christian Science Monitor ..."), so 25 is a target,
+# not a limit (see docs/design_decisions.md).
+SHORT_FRAMING_TARGET_WORDS = 25   # what prompts/framing_short.md asks for
+SHORT_FRAMING_MAX_WORDS = 35      # hard cap enforced in pipeline/checks.py
 
 # Reader-facing text must describe the coverage, not our data. Any of these (case-insensitive,
 # whole words) fails the check and triggers the one regeneration. Known cost: legitimate uses
@@ -91,6 +95,27 @@ BANNED_PHRASES = (
     "snippet", "snippets",
     "short description", "short descriptions", "brief description", "brief descriptions",
     "this group",
+)
+
+# Framings make only positive, checkable claims about what a side's coverage emphasizes. Claims
+# about absence or comparison ("doesn't mention", "unlike other outlets") can't be verified: we
+# store only headline + abstract for most outlets, and the judge sees only the cited articles.
+# Readers compare the three columns themselves. Same matching as BANNED_PHRASES (whole words,
+# case-insensitive, curly apostrophes count as straight ones); applied to framings only.
+# Known cost: a legitimate fact ("the board voted to omit the clause") must be reworded.
+ABSENCE_PHRASES = (
+    # absence
+    "not mention", "doesn't mention", "don't mention", "didn't mention", "no mention",
+    "without mentioning", "no reference", "not report", "doesn't report", "don't report",
+    "didn't report", "not address", "doesn't address", "don't address", "didn't address",
+    "leaves out", "leave out", "left out", "leaving out",
+    "omits", "omit", "omitted", "omitting", "omission",
+    "ignores", "ignore", "ignored", "ignoring", "overlooks", "overlooked",
+    "fails to", "failed to", "silent on", "absent", "absence",
+    # comparison with other coverage
+    "unlike", "instead", "rather than", "contrast", "contrasts", "contrasting",
+    "compared with", "compared to", "whereas",
+    "other outlets", "other coverage", "while others", "others do", "others don't",
 )
 
 # One topic label per multi-side story, chosen by the short-summary call (no extra cost).

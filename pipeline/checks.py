@@ -8,7 +8,9 @@ Deterministic checks (no LLM, unit-tested):
    at least one of that side's ids); sentence count limit;
 2. banned phrases (config.BANNED_PHRASES): no meta-talk about our data ("excerpt", "summary",
    "headline", "this group", ...), case-insensitive whole-word match;
-3. word limit for short versions, counted without the [article_id] citations.
+3. framings only: no absence/comparison claims (config.ABSENCE_PHRASES: "doesn't mention",
+   "leaves out", "unlike", "instead", ...), same matching; they can't be verified from our data;
+4. word limit for short versions, counted without the [article_id] citations.
 Then pipeline/judge.py checks every sentence against the articles it cites. A judge with no
 valid answer counts as "not judged", never as passed.
 """
@@ -32,16 +34,26 @@ def _phrase_pattern(phrase: str) -> re.Pattern:
 
 
 BANNED_PATTERNS = [(p, _phrase_pattern(p)) for p in config.BANNED_PHRASES]
+ABSENCE_PATTERNS = [(p, _phrase_pattern(p)) for p in config.ABSENCE_PHRASES]
 
 
 def without_citations(text: str) -> str:
     return " ".join(CITATION.sub(" ", text or "").split())
 
 
+def _found(text: str, patterns) -> list[str]:
+    plain = without_citations(text).replace("\u2019", "'")   # curly apostrophe counts as '
+    return [phrase for phrase, pattern in patterns if pattern.search(plain)]
+
+
 def banned_phrases(text: str) -> list[str]:
     """The banned phrases found in `text` (citations are ignored), in config order."""
-    plain = without_citations(text)
-    return [phrase for phrase, pattern in BANNED_PATTERNS if pattern.search(plain)]
+    return _found(text, BANNED_PATTERNS)
+
+
+def absence_phrases(text: str) -> list[str]:
+    """The absence/comparison phrases found in `text` (citations ignored), in config order."""
+    return _found(text, ABSENCE_PATTERNS)
 
 
 def word_count(text: str) -> int:
@@ -57,6 +69,7 @@ class Rules:
     max_sentences: int | None = None
     min_sentences: int = 1
     max_words: int | None = None
+    positive_only: bool = False          # framings: no absence/comparison claims
 
 
 def check_text(text: str, rules: Rules) -> list[dict]:
@@ -72,6 +85,12 @@ def check_text(text: str, rules: Rules) -> list[dict]:
     for phrase in banned_phrases(text):
         problems.append({"sentence": "", "reason": f'uses the banned word/phrase "{phrase}": describe '
                                                    "what the outlets report, not our data or the text you were given"})
+    if rules.positive_only:
+        for phrase in absence_phrases(text):
+            problems.append({"sentence": "", "reason": f'uses "{phrase}", an absence or comparison claim: '
+                                                       "say only what these outlets' coverage emphasizes or "
+                                                       "reports, never what it leaves out or how it differs "
+                                                       "from other coverage"})
     return problems
 
 
