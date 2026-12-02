@@ -49,7 +49,7 @@ def save_stories(path, stories: dict, run_id="run1"):
                      "rep_article_id": members[0]["id"], "first_published": "x", "last_published": "x",
                      "n_articles": len(members), "n_outlets": 0, "n_left": 0, "n_center": 0, "n_right": 0})
         links += [{"story_id": story_id, "article_id": a["id"], "similarity_to_centroid": 1.0} for a in members]
-    db.replace_stories(rows, links, path)
+    db.save_stories(run_id, rows, links, path)
 
 
 @pytest.fixture
@@ -442,3 +442,27 @@ def test_recheck_with_nothing_stale_costs_nothing(db_path):
 
 def test_normal_run_summary_has_no_recheck_line(db_path):
     assert "recheck" not in tag.summary(run(db_path, writer()))
+
+
+def test_only_the_given_stories_are_framed(db_path):
+    """pipeline.run passes the stories the page will show; others cost nothing."""
+    stats = tag.run(db_path=db_path, usage=llm.Usage(), client=FakeClient(no_calls),
+                    judge_client=FakeClient(no_calls), ratings=RATINGS, story_ids=[])
+    assert stats["stories"] == 0 and framings(db_path) == {}
+    stats = tag.run(db_path=db_path, usage=llm.Usage(), client=writer(),
+                    judge_client=judge_with("supported"), ratings=RATINGS,
+                    story_ids=["run1-0001"])
+    assert stats["multi_side"] == 1 and len(framings(db_path)) == 6
+
+
+def test_budget_stop_makes_no_calls_and_says_so(db_path):
+    stats = tag.run(db_path=db_path, usage=llm.Usage(), client=FakeClient(no_calls),
+                    judge_client=FakeClient(no_calls), ratings=RATINGS, budget=0.0)
+    assert stats["budget_stop"] is True and framings(db_path) == {}
+
+
+def test_over_budget_counts_a_reserve_for_the_next_text():
+    usage = llm.Usage()
+    assert not usage.over_budget(None)
+    assert not usage.over_budget(config.BUDGET_ITEM_RESERVE_USD + 0.01)
+    assert usage.over_budget(config.BUDGET_ITEM_RESERVE_USD - 0.01)

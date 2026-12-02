@@ -1,9 +1,10 @@
 """Left/center/right share of stored articles over the feed window: `python -m pipeline.balance`.
 
-The app shows stories from the last FEED_WINDOW_HOURS (48) hours, so balance is measured over
-that same window of publish time, not the whole database.
+Balance is measured on exactly what clustering uses for a briefing: articles published in the
+last FEED_WINDOW_HOURS (48) hours, at most MAX_PER_OUTLET (25) per outlet (`db.window_articles`).
 """
-from datetime import datetime, timedelta, timezone
+from collections import Counter
+from datetime import datetime, timezone
 
 from pipeline import config, db
 from pipeline.ratings import BUCKETS, load_ratings
@@ -11,22 +12,13 @@ from pipeline.ratings import BUCKETS, load_ratings
 
 def balance(now: datetime | None = None, hours: int = config.FEED_WINDOW_HOURS,
             db_path=None) -> dict[str, int]:
-    """Count articles per bucket published in (now - hours, now]."""
-    # Stored times are UTC ISO strings without microseconds; match that so string order = time order.
+    """Count articles per bucket in the briefing window ending at `now`."""
     now = (now or datetime.now(timezone.utc)).astimezone(timezone.utc).replace(microsecond=0)
-    since = (now - timedelta(hours=hours)).isoformat()
     ratings = load_ratings()
+    per_outlet = Counter(a["outlet"] for a in db.window_articles(now, db_path, hours=hours))
     counts = {b: 0 for b in BUCKETS}
-    conn = db.connect(db_path)
-    try:
-        rows = conn.execute(
-            "SELECT outlet, COUNT(*) AS n FROM articles "
-            "WHERE published_at > ? AND published_at <= ? GROUP BY outlet",
-            (since, now.isoformat())).fetchall()
-    finally:
-        conn.close()
-    for r in rows:
-        counts[ratings[r["outlet"]]] += r["n"]
+    for outlet, n in per_outlet.items():
+        counts[ratings[outlet]] += n
     return counts
 
 

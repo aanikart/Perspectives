@@ -1,9 +1,10 @@
 """Stage 2: group articles about the same event into stories.
 
-    python -m pipeline.cluster [--llm-check]
+    python -m pipeline.cluster [--llm-check] [--as-of 2026-12-01T00:57:59Z]
 
 How it works:
-1. Take the articles published in the last FEED_WINDOW_HOURS (48) hours.
+1. Take the articles published in the last FEED_WINDOW_HOURS (48) hours, at most MAX_PER_OUTLET
+   (25) per outlet, its newest ones (`db.window_articles`), so long feeds can't dominate.
 2. Embed "title. abstract" with all-MiniLM-L6-v2 (runs locally). Vectors are normalized, so
    cosine similarity is a dot product.
 3. Put every pair of articles in a band:
@@ -11,7 +12,7 @@ How it works:
      LOW <= similarity < HIGH  -> borderline
      similarity < LOW          -> different stories
 4. Borderline pairs are merged only if the LLM check is on AND the LLM says "same event".
-   With the check off (the default), they are not merged: two separate stories are better
+   (On by default in `pipeline.run`, off by default here.) With the check off, they are not merged: two separate stories are better
    than one story that mixes two events and mislabels who covered what.
 5. Stories = connected groups of merged pairs (union-find).
 6. Chaining guard: A~B and B~C could pull A and C into one story even when A and C are
@@ -20,7 +21,7 @@ How it works:
    its own story. This is strict on purpose: a wrong merge is worse than a missed one for
    this app (a looser "match the main article" rule was tried and rejected; see
    docs/design_decisions.md).
-7. Save `stories` and `story_articles`, plus how many outlets per side covered each story.
+7. Save `stories` and `story_articles` under this run's id (earlier runs are kept), plus how many outlets per side covered each story.
    Outlet lean is only counted for display; it is never used to group or drop articles.
    Every LLM verdict (with its reason) goes to `cluster_checks`, and every article the guard
    takes out goes to `cluster_splits`, so each grouping decision can be explained.
@@ -33,7 +34,7 @@ Articles from the same outlet may be grouped (e.g. a live blog and a report on t
 import argparse
 import logging
 from dataclasses import dataclass, field
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timezone
 from typing import Callable
 
 import numpy as np
@@ -244,18 +245,18 @@ def build_stories(articles: list[dict], emb: np.ndarray, groups: list[list[int]]
 def run(*, now: datetime | None = None, db_path=None, embedder: Embedder | None = None,
         llm_check: bool = config.CLUSTER_LLM_CHECK, check_pair: PairCheck = llm_same_event,
         max_llm_calls: int = config.CLUSTER_MAX_LLM_CALLS, usage: llm.Usage | None = None,
-        run_id: str | None = None) -> dict:
-    """Cluster the last 48 hours of articles and replace the stories tables. Returns stats."""
+        run_id: str | None = None, as_of: bool = False) -> dict:
+    """Cluster the last 48 hours of articles and save them as this run's stories. Returns stats.
+    as_of=True rebuilds a past run: only articles already fetched at `now` are used."""
     now = (now or datetime.now(timezone.utc)).astimezone(timezone.utc).replace(microsecond=0)
     run_id = run_id or now.strftime("%Y%m%dT%H%M%SZ")
-    since = (now - timedelta(hours=config.FEED_WINDOW_HOURS)).isoformat()
     db.init_db(db_path)
-    articles = db.articles_published_between(since, now.isoformat(), db_path)
+    articles = db.window_articles(now, db_path, fetched_by=now.isoformat() if as_of else None)
     result, emb = cluster_articles(articles, embedder, llm_check=llm_check, check_pair=check_pair,
                                    max_llm_calls=max_llm_calls, usage=usage)
     stats = result.stats
     stories, links = build_stories(articles, emb, result.groups, run_id, load_ratings())
-    db.replace_stories(stories, links, db_path)
+    db.save_stories(run_id, stories, links, db_path)
     db.save_cluster_log(run_id, result.verdicts, result.splits, db_path)
     for s in result.splits:
         log.info("guard split %s off (similarity %.3f to %s, below CLUSTER_LOW)",
@@ -279,22 +280,26 @@ def summary(stats: dict) -> str:
             f"{stats['multi_outlet_stories']} multi-outlet, {stats['all_three_sides']} with all three sides")
 
 
-def add_llm_check_flag(parser: argparse.ArgumentParser) -> None:
-    parser.add_argument("--llm-check", action="store_true", default=config.CLUSTER_LLM_CHECK,
-                        help="ask the LLM about borderline pairs (costs money; off by default)")
+def add_llm_check_flag(parser: argparse.ArgumentParser, default: bool = config.CLUSTER_LLM_CHECK) -> None:
+    """--llm-check / --no-llm-check. pipeline.run turns it on by default; elsewhere it is off."""
+    parser.add_argument("--llm-check", action=argparse.BooleanOptionalAction, default=default,
+                        help=f"ask the cheap LLM about borderline pairs (costs money; default {'on' if default else 'off'})")
 
 
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     add_llm_check_flag(parser)
+    parser.add_argument("--as-of", metavar="UTC_TIME",
+                        help="rebuild a past run (e.g. 2026-12-01T00:57:59Z): cluster the 48 hours "
+                             "before that time, using only articles fetched by then")
     args = parser.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
     logging.getLogger("httpx").setLevel(logging.WARNING)
     logging.getLogger("httpx2").setLevel(logging.WARNING)
     usage = llm.Usage()
-    now = datetime.now(timezone.utc)
-    run_id = now.strftime("%Y%m%dT%H%M%SZ")
-    stats = run(now=now, llm_check=args.llm_check, usage=usage, run_id=run_id)
+    now = datetime.fromisoformat(args.as_of.replace("Z", "+00:00")) if args.as_of else datetime.now(timezone.utc)
+    run_id = now.astimezone(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    stats = run(now=now, llm_check=args.llm_check, usage=usage, run_id=run_id, as_of=bool(args.as_of))
     usage.save(run_id)
     print(summary(stats))
     print(usage.summary())

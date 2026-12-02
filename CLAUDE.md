@@ -31,13 +31,18 @@ sources → 1 ingest → 2 cluster → 3 frame each side → 4 synthesize → 5 
 ```
 
 1. **Ingest** (`pipeline/ingest/`): NYT + Guardian APIs and RSS (`data/feeds.yaml`), one module per
-   source returning the same `Article`. Commerce/shopping posts dropped; max 25 articles per outlet in
-   any 48-hour window. 15 outlets, 5 left / 5 center / 5 right (`data/outlet_ratings.csv`, AllSides).
+   source returning the same `Article`. Commerce/shopping posts dropped, already-stored URLs skipped;
+   a source that saves 0 prints why. 15 outlets, 5 left / 5 center / 5 right
+   (`data/outlet_ratings.csv`, AllSides).
 2. **Cluster** (`pipeline/cluster.py`): MiniLM (`all-MiniLM-L6-v2`, local) cosine similarity of
-   "title. abstract"; >= 0.70 same event, 0.50–0.70 borderline (merged only if the optional Haiku
-   "same event?" check says yes, `--llm-check`), strict chaining guard. Never uses outlet lean.
-   Stories table is rebuilt each run; AI outputs are keyed by a **stable story key** (sha1 of sorted
+   "title. abstract" over the last 48 h, **at most the 25 newest articles per outlet**
+   (`db.window_articles`); >= 0.70 same event, 0.50–0.70 borderline (merged only if the Haiku
+   "same event?" check says yes; on by default in `pipeline.run`, `--no-llm-check`), strict chaining
+   guard. Never uses outlet lean. **Every run's stories are kept** (by `run_id`); the pipeline and
+   the app use the latest run. AI outputs are keyed by a **stable story key** (sha1 of sorted
    member article ids, `pipeline/tag.py: story_key`).
+   `pipeline.run` writes AI texts only for the **top 10 multi-side stories** the page will show
+   (`pipeline/rank.py`) and stops before its estimated cost passes `--budget` (default $1.50).
 3. **Frame** (`pipeline/tag.py`, `prompts/framing.md`, `prompts/framing_short.md`): for stories
    covered by >= 2 sides, each side gets a **short** framing (1 sentence, aim ~25 words, hard max 35)
    and a **full** framing (a few sentences). Framings see and cite **only their own side's articles**
@@ -58,8 +63,10 @@ sources → 1 ingest → 2 cluster → 3 frame each side → 4 synthesize → 5 
    + judge. On failure: regenerate ONCE with the reasons as feedback, then store flagged (valid = 0).
    Per-claim verdicts and reasons are stored in `judgments`.
 6. **Reader app** (`api/main.py` + `api/templates/briefing.html`): **FastAPI serving one plain
-   HTML/CSS page** (Jinja2, minimal JS; no Next.js — the user chose this). Up to 10 multi-side stories
-   with a valid short summary, ranked by outlet count then recency (never lean). Card: story number,
+   HTML/CSS page** (Jinja2, minimal JS; no Next.js — the user chose this). Latest run by default;
+   `?date=2026-11-30` shows the last run of that day; the header shows the run's date. Up to 10
+   multi-side stories with a valid short summary, ranked by all three sides first, then outlet
+   count, then recency (`pipeline/rank.py`, never lean). Card: story number,
    topic, serif headline, coverage bar, short "What happened" with superscript citation numbers and
    **who-reported-what dots** (one dot per side whose articles a sentence cites; sourcing only, never
    agreement or truth; legend once in the hero), three side columns (clamped to 3 lines), "Read more"
@@ -90,7 +97,7 @@ JSON retried once, then logged and skipped). Every call's tokens and estimated c
 
 ```
 pipeline/   ingest/, cluster.py, tag.py, synthesize.py, judge.py, checks.py, citations.py,
-            llm.py, db.py, config.py, ratings.py, balance.py, run.py
+            llm.py, db.py, config.py, ratings.py, rank.py, balance.py, run.py
 prompts/    cluster_check.md, framing.md, framing_short.md, synthesize.md, synthesize_short.md, judge.md
 api/        main.py, templates/briefing.html
 data/       feeds.yaml, outlet_ratings.csv   (perspectives.db is local only, gitignored)
@@ -101,7 +108,9 @@ docs/       design_decisions.md (ethics log), HANDOFF.md, mockup.png, screenshot
 ## Commands
 
 - `python -m pipeline.run` — ingest + cluster + frame + synthesize/judge once
-  (`--llm-check`, `--skip-ingest`, `--skip-framing`, `--skip-synthesis`)
+  (`--no-llm-check`, `--skip-ingest`, `--skip-framing`, `--skip-synthesis`, `--top 10`, `--budget 1.50`)
+- `python -m pipeline.cluster [--llm-check] [--as-of 2026-12-01T00:57:59Z]` — cluster only; `--as-of`
+  rebuilds a past run from the articles fetched by then
 - `python -m pipeline.tag` — framing only on stored stories (cached by story key; flagged ones retried)
 - `python -m pipeline.tag --recheck [--dry-run]` — re-check stored VALID framings against today's
   rules and regenerate the ones that now fail (rules are not grandfathered)

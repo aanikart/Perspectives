@@ -28,7 +28,11 @@ def fetch_raw(page_size: int = 50, api_key: str | None = None) -> dict:
     if resp.status_code != 200:
         # Don't re-raise httpx's error: its message contains the URL, which holds the api-key.
         raise RuntimeError(f"{SOURCE} API returned HTTP {resp.status_code}")
-    return resp.json()
+    data = resp.json()
+    status = data.get("response", {}).get("status")
+    if status != "ok":
+        raise RuntimeError(f"{SOURCE} API status {status!r}: {data.get('response', {}).get('message', '')}")
+    return data
 
 
 def parse(raw: dict) -> list[Article]:

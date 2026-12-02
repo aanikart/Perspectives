@@ -1,11 +1,12 @@
 """SQLite storage: articles, stories, and the AI outputs (framings, summaries, judgments, topics)."""
 import sqlite3
 from dataclasses import asdict
-from datetime import datetime, timezone
+from datetime import date, datetime, timedelta, timezone, tzinfo
 from pathlib import Path
 
 from pipeline import config
 from pipeline.ingest.article import Article
+from pipeline.ingest.util import newest_per_outlet
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS articles (
@@ -21,7 +22,8 @@ CREATE TABLE IF NOT EXISTS articles (
     fetched_at   TEXT NOT NULL    -- ISO 8601 UTC
 );
 
--- Stories for the current 48-hour window; rebuilt on every clustering run.
+-- Stories per clustering run (each run covers the 48 hours before it). Every run is kept, so a
+-- past day's briefing can still be shown; the pipeline and the app use the latest run by default.
 CREATE TABLE IF NOT EXISTS stories (
     id                TEXT PRIMARY KEY,   -- "<run_id>-<n>"
     run_id            TEXT NOT NULL,
@@ -36,6 +38,7 @@ CREATE TABLE IF NOT EXISTS stories (
     n_center          INTEGER NOT NULL,
     n_right           INTEGER NOT NULL
 );
+CREATE INDEX IF NOT EXISTS stories_by_run ON stories(run_id);
 CREATE TABLE IF NOT EXISTS story_articles (
     story_id               TEXT NOT NULL REFERENCES stories(id),
     article_id             TEXT NOT NULL REFERENCES articles(id),
@@ -216,27 +219,43 @@ def save_articles(articles: list[Article], db_path: Path | str | None = None) ->
         conn.close()
 
 
-def articles_published_between(since: str, until: str, db_path: Path | str | None = None) -> list[dict]:
-    """Articles with since < published_at <= until (ISO UTC strings), oldest first."""
+def articles_published_between(since: str, until: str, db_path: Path | str | None = None,
+                               fetched_by: str | None = None) -> list[dict]:
+    """Articles with since < published_at <= until (ISO UTC strings), oldest first.
+    fetched_by: only articles already fetched at that time (to rebuild a past run exactly)."""
+    sql = ("SELECT id, outlet, url, title, abstract, published_at FROM articles "
+           "WHERE published_at > ? AND published_at <= ?")
+    params = [since, until]
+    if fetched_by:
+        sql += " AND fetched_at <= ?"
+        params.append(fetched_by)
     conn = connect(db_path)
     try:
-        rows = conn.execute(
-            "SELECT id, outlet, url, title, abstract, published_at FROM articles "
-            "WHERE published_at > ? AND published_at <= ? ORDER BY published_at, id",
-            (since, until)).fetchall()
+        rows = conn.execute(sql + " ORDER BY published_at, id", params).fetchall()
     finally:
         conn.close()
     return [dict(r) for r in rows]
 
 
-def replace_stories(stories: list[dict], links: list[dict], db_path: Path | str | None = None) -> None:
-    """Replace all stories with this run's (the table holds the current window only).
-    Delete + insert in one transaction, so re-running never duplicates."""
+def window_articles(now: datetime, db_path: Path | str | None = None, fetched_by: str | None = None,
+                    hours: int = config.FEED_WINDOW_HOURS) -> list[dict]:
+    """What a briefing is built from: articles published in the FEED_WINDOW_HOURS before `now`,
+    at most MAX_PER_OUTLET per outlet (its newest ones). Used by clustering and the balance report."""
+    since = (now - timedelta(hours=hours)).isoformat()
+    articles = articles_published_between(since, now.isoformat(), db_path, fetched_by)
+    return newest_per_outlet(articles, config.MAX_PER_OUTLET)
+
+
+def save_stories(run_id: str, stories: list[dict], links: list[dict],
+                 db_path: Path | str | None = None) -> None:
+    """Save one clustering run's stories. Earlier runs are kept (for past briefings); saving the
+    same run_id again replaces that run only. One transaction, so re-running never duplicates."""
     conn = connect(db_path)
     try:
         with conn:
-            conn.execute("DELETE FROM story_articles")
-            conn.execute("DELETE FROM stories")
+            conn.execute("DELETE FROM story_articles WHERE story_id IN "
+                         "(SELECT id FROM stories WHERE run_id = ?)", (run_id,))
+            conn.execute("DELETE FROM stories WHERE run_id = ?", (run_id,))
             conn.executemany(
                 """INSERT INTO stories (id, run_id, created_at, headline, rep_article_id,
                    first_published, last_published, n_articles, n_outlets, n_left, n_center, n_right)
@@ -281,14 +300,41 @@ def save_llm_usage(rows: list[dict], db_path: Path | str | None = None) -> None:
         conn.close()
 
 
-def story_members(db_path: Path | str | None = None) -> dict[str, list[dict]]:
-    """{story_id: [article dicts with id, outlet, url, title, abstract, body]} for current stories."""
+def run_ids(db_path: Path | str | None = None) -> list[str]:
+    """Clustering run ids that have stories, oldest first ("YYYYMMDDTHHMMSSZ", UTC)."""
+    conn = connect(db_path)
+    try:
+        return [r[0] for r in conn.execute("SELECT DISTINCT run_id FROM stories ORDER BY run_id")]
+    finally:
+        conn.close()
+
+
+def run_time(run_id: str) -> datetime:
+    """The UTC time a run id stands for."""
+    return datetime.strptime(run_id, "%Y%m%dT%H%M%SZ").replace(tzinfo=timezone.utc)
+
+
+def latest_run_id(on_date: date | None = None, db_path: Path | str | None = None,
+                  tz: tzinfo | None = None) -> str | None:
+    """The latest clustering run, or the latest one on `on_date` (in `tz`, default: this
+    computer's time zone). None if there is none."""
+    runs = run_ids(db_path)
+    if on_date is not None:
+        runs = [r for r in runs if run_time(r).astimezone(tz).date() == on_date]
+    return runs[-1] if runs else None
+
+
+def story_members(db_path: Path | str | None = None, run_id: str | None = None) -> dict[str, list[dict]]:
+    """{story_id: [article dicts with id, outlet, url, title, abstract, body, published_at]} for one run's
+    stories (default: the latest run)."""
+    run_id = run_id or latest_run_id(db_path=db_path)
     conn = connect(db_path)
     try:
         rows = conn.execute(
-            "SELECT sa.story_id, a.id, a.outlet, a.url, a.title, a.abstract, a.body "
+            "SELECT sa.story_id, a.id, a.outlet, a.url, a.title, a.abstract, a.body, a.published_at "
             "FROM story_articles sa JOIN articles a ON a.id = sa.article_id "
-            "ORDER BY sa.story_id, a.id").fetchall()
+            "JOIN stories s ON s.id = sa.story_id WHERE s.run_id = ? "
+            "ORDER BY sa.story_id, a.id", (run_id,)).fetchall()
     finally:
         conn.close()
     stories: dict[str, list[dict]] = {}

@@ -129,8 +129,10 @@ def now_iso() -> str:
 
 def run(*, db_path=None, usage: llm.Usage | None = None, client=None, judge_client=None,
         ratings: dict[str, str] | None = None, recheck: bool = False,
-        dry_run: bool = False) -> dict:
+        dry_run: bool = False, story_ids: list[str] | None = None, budget: float | None = None) -> dict:
     """Frame every side of every multi-side story, short and full. Returns stats per length.
+    story_ids: only these stories (pipeline.run passes the ones the page will show).
+    budget: stop making new framings once the run's estimated cost would pass it (stats["budget_stop"]).
     recheck=True: regenerate ONLY stored valid framings that fail today's deterministic checks
     (stats["stale"] lists them); dry_run=True with it: list them, write nothing."""
     usage = usage if usage is not None else llm.Usage()
@@ -138,8 +140,10 @@ def run(*, db_path=None, usage: llm.Usage | None = None, client=None, judge_clie
     db.init_db(db_path)
     stats = {"stories": 0, "single_side_skipped": 0, "multi_side": 0,
              "short": checks.new_stats(), "full": checks.new_stats(),
-             "recheck": recheck, "stale": []}
+             "recheck": recheck, "stale": [], "budget_stop": False}
     for story_id, articles in db.story_members(db_path).items():
+        if story_ids is not None and story_id not in story_ids:
+            continue
         stats["stories"] += 1
         by_side = split_by_side(articles, ratings)
         if len(by_side) < 2:
@@ -163,6 +167,9 @@ def run(*, db_path=None, usage: llm.Usage | None = None, client=None, judge_clie
                     stats[length]["cached"] += 1
                     if cached["story_id"] != story_id:
                         db.set_framing_story_id(key, side, length, story_id, db_path)
+                    continue
+                if usage.over_budget(budget):
+                    stats["budget_stop"] = True
                     continue
                 result = frame_side(side, by_side, length, usage, client, judge_client)
                 checks.record(stats[length], result)

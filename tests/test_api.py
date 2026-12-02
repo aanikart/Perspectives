@@ -28,7 +28,10 @@ FULL_SUMMARY = ("FULL: A federal judge paused the execution on Monday. [guardian
                 "The administration appealed within hours. [rss:rrr1][rss:rrr2] [rss:ccc1]")
 
 
-def build_db(path, stories: dict[str, list[dict]]):
+RUN = "20261130T200000Z"   # run ids are UTC times; Nov 30 in any US time zone
+
+
+def build_db(path, stories: dict[str, list[dict]], run_id: str = RUN):
     """Articles, a stories table and links, like a clustering run would store them."""
     db.init_db(path)
     arts = [a for members in stories.values() for a in members]
@@ -38,11 +41,11 @@ def build_db(path, stories: dict[str, list[dict]]):
                       for a in arts], path)
     rows, links = [], []
     for sid, members in stories.items():
-        rows.append({"id": sid, "run_id": "run1", "created_at": "x", "headline": members[0]["title"],
+        rows.append({"id": f"{run_id}-{sid}", "run_id": run_id, "created_at": "x", "headline": members[0]["title"],
                      "rep_article_id": members[0]["id"], "first_published": "x", "last_published": "x",
                      "n_articles": len(members), "n_outlets": 0, "n_left": 0, "n_center": 0, "n_right": 0})
-        links += [{"story_id": sid, "article_id": a["id"], "similarity_to_centroid": 1.0} for a in members]
-    db.replace_stories(rows, links, path)
+        links += [{"story_id": f"{run_id}-{sid}", "article_id": a["id"], "similarity_to_centroid": 1.0} for a in members]
+    db.save_stories(run_id, rows, links, path)
 
 
 def add_summary(path, key, text, length="short", valid=1):
@@ -204,7 +207,7 @@ def test_card_header_topic_chips_and_take(full_story):
         assert label in visible_text(cov)
     # outlet names as pill chips that still link to the originals
     assert f'<a class="pill" href="{URL["rss:rrr1"]}"' in html
-    assert "Today's briefing" in html and "Perspectives" in html
+    assert "Briefing" in html and "Perspectives" in html   # fixture run is Nov 30, so not "Today's"
     assert "✓ Fact-checked against sources" in html
     assert "What's your take?" in html and "Write a note" in html and "localStorage" in html
 
@@ -372,3 +375,20 @@ def test_hero_and_end_card_stats_come_from_the_page(full_story):
     assert "1 story · 4 outlets · 4 articles" in end
     assert '<span class="seg right" style="flex: 2">' in end
     assert '<div class="progress" aria-hidden="true">' in html
+
+
+def test_latest_run_by_default_and_past_day_by_date(client):
+    """Every run's stories are kept: the page shows the latest run, ?date= shows that day's last run,
+    and the header shows the run's own date (so an old briefing never reads as today's)."""
+    path, c = client
+    build_db(path, {"run1-0001": MULTI})                                 # Nov 30
+    build_db(path, {"run2-0002": ONE_SIDE}, run_id="20261202T180000Z")   # Dec 2: one side only
+    add_summary(path, KEY_MULTI, SHORT_SUMMARY)
+    assert c.get("/api/briefing").json()["stories"] == []                 # latest run (Dec 2)
+    past = c.get("/api/briefing?date=2026-11-30").json()
+    assert past["date"] == "2026-11-30" and past["run_id"] == RUN
+    assert [s["key"] for s in past["stories"]] == [KEY_MULTI]
+    html = c.get("/?date=2026-11-30").text
+    assert "Monday, November 30, 2026" in html and "Today's briefing" not in html
+    assert c.get("/?date=2026-11-29").status_code == 404
+    assert c.get("/?date=yesterday").status_code == 400

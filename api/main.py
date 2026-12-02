@@ -1,31 +1,36 @@
-"""Reader app (stage 5): one FastAPI page with today's briefing, plus the same data as JSON.
+"""Reader app (stage 6): one FastAPI page with today's briefing, plus the same data as JSON.
 
 Run: uvicorn api.main:app --reload
+
+Which briefing: every clustering run's stories are kept. The page shows the LATEST run by default
+(normally today's); `?date=2026-11-30` shows the last run of that day (this computer's time zone).
+The header shows the run's own date, never just "today", so an old briefing can't pass for new.
 
 What a story needs to appear (see docs/design_decisions.md):
 - at least 2 sides (left/center/right) covered it, and
 - its SHORT "what happened" passed the citation check AND the judge (summaries.valid = 1).
-Ranking uses only coverage breadth (distinct outlets) and recency, never outlet lean.
+Ranking (pipeline/rank.py, shared with the pipeline): all three sides first, then distinct outlets,
+then recency. Never which side covered it.
 
 Layers: the card shows the SHORT texts; "Read more" opens the FULL texts in place.
 Flagged (valid = 0) rows are never shown. Every side that covered a story keeps its column even
 when its framing is flagged or missing. Article bodies are never shown.
 """
 import math
-from datetime import date
+from datetime import date, datetime
 from pathlib import Path
 
-from fastapi import FastAPI, Request
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import HTMLResponse
 from fastapi.templating import Jinja2Templates
 from markupsafe import Markup, escape
 
-from pipeline import config, db
+from pipeline import config, db, rank
 from pipeline.citations import CITATION, cited_ids, split_sentences
 from pipeline.ratings import BUCKETS, load_ratings
 from pipeline.tag import story_key
 
-MAX_STORIES = 10   # a finite briefing with a clear end
+MAX_STORIES = config.BRIEFING_STORIES   # a finite briefing with a clear end
 LENGTHS = ("short", "full")
 SIDE_LABELS = {"left": "Left-leaning", "center": "Center", "right": "Right-leaning"}
 # "Who reported what" dots: show only which sides' articles a sentence cites (sourcing),
@@ -44,14 +49,17 @@ app = FastAPI(title="Perspectives")
 templates = Jinja2Templates(directory=Path(__file__).parent / "templates")
 
 
-def load_stories(db_path) -> list[dict]:
-    """Current stories with their member articles (url, outlet, title, published_at; no body)."""
+def load_stories(db_path, run_id: str | None = None) -> list[dict]:
+    """One run's stories (default: the latest run) with their member articles
+    (url, outlet, title, published_at; no body)."""
+    run_id = run_id or db.latest_run_id(db_path=db_path)
     conn = db.connect(db_path)
     try:
-        stories = [dict(r) for r in conn.execute("SELECT * FROM stories")]
+        stories = [dict(r) for r in conn.execute("SELECT * FROM stories WHERE run_id = ?", (run_id,))]
         rows = conn.execute(
             "SELECT sa.story_id, a.id, a.outlet, a.url, a.title, a.published_at "
-            "FROM story_articles sa JOIN articles a ON a.id = sa.article_id").fetchall()
+            "FROM story_articles sa JOIN articles a ON a.id = sa.article_id "
+            "JOIN stories s ON s.id = sa.story_id WHERE s.run_id = ?", (run_id,)).fetchall()
     finally:
         conn.close()
     members: dict[str, list[dict]] = {}
@@ -134,14 +142,14 @@ def summary_layer(row: dict | None, numbers: dict[str, int], side_of: dict[str, 
     return out
 
 
-def briefing(db_path=None, ratings: dict[str, str] | None = None) -> list[dict]:
-    """Today's stories, ready to render (also served as JSON)."""
+def briefing(db_path=None, ratings: dict[str, str] | None = None, run_id: str | None = None) -> list[dict]:
+    """One run's stories (default: the latest run), ready to render (also served as JSON)."""
     db_path = db_path or config.DB_PATH
     ratings = load_ratings() if ratings is None else ratings
     summaries, framings, topics = load_texts(db_path)
     order = {side: i for i, side in enumerate(BUCKETS)}
     out = []
-    for s in load_stories(db_path):
+    for s in load_stories(db_path, run_id):
         arts = s["articles"]
         for a in arts:
             a["side"] = ratings.get(a["outlet"])   # None = outlet without a rating
@@ -154,7 +162,7 @@ def briefing(db_path=None, ratings: dict[str, str] | None = None) -> list[dict]:
         arts.sort(key=lambda a: (order.get(a["side"], len(BUCKETS)), a["outlet"], a["id"]))
         numbers = {a["id"]: n for n, a in enumerate(arts, 1)}
         articles = [{"number": numbers[a["id"]], "id": a["id"], "outlet": a["outlet"], "side": a["side"],
-                     "title": a["title"], "url": a["url"]} for a in arts]
+                     "title": a["title"], "url": a["url"], "published_at": a["published_at"]} for a in arts]
         side_of = {a["id"]: a["side"] for a in arts}
         sides = []
         for side in BUCKETS:   # all three columns, always in the same order
@@ -178,9 +186,8 @@ def briefing(db_path=None, ratings: dict[str, str] | None = None) -> list[dict]:
             "sides": sides,
             "articles": articles,
         })
-    # Breadth of coverage first, then recency. Lean is never part of the ranking.
-    out.sort(key=lambda s: s["last_published"], reverse=True)
-    out.sort(key=lambda s: s["n_outlets"], reverse=True)
+    # All three sides first, then breadth of coverage, then recency. Lean is never part of it.
+    out.sort(key=lambda s: rank.rank_key(s["articles"], ratings), reverse=True)
     return out[:MAX_STORIES]
 
 
@@ -237,19 +244,43 @@ templates.env.globals["render_parts"] = render_parts
 templates.env.globals["render_sentences"] = render_sentences
 
 
+def pick_run(day: str | None) -> tuple[str | None, date | None]:
+    """(run_id, its local date) for ?date=YYYY-MM-DD, or the latest run when no date is given.
+    400 for a malformed date; 404 if no briefing was saved for that day."""
+    on_date = None
+    if day:
+        try:
+            on_date = date.fromisoformat(day)
+        except ValueError:
+            raise HTTPException(400, "date must look like 2026-11-30")
+    run_id = db.latest_run_id(on_date, config.DB_PATH)
+    if run_id is None:
+        if on_date:
+            raise HTTPException(404, f"No briefing was saved for {on_date.isoformat()}.")
+        return None, None
+    return run_id, db.run_time(run_id).astimezone().date()
+
+
 @app.get("/", response_class=HTMLResponse)
-def index(request: Request, expand: str | None = None):
-    """?expand=first or ?expand=<story_key> renders that card's details open (for screenshots)."""
-    stories = briefing()
+def index(request: Request, expand: str | None = None, date: str | None = None):
+    """?date=2026-11-30 shows that day's briefing (default: the latest).
+    ?expand=first or ?expand=<story_key> renders that card's details open (for screenshots)."""
+    run_id, day = pick_run(date)
+    stories = briefing(run_id=run_id) if run_id else []
     open_key = stories[0]["key"] if expand == "first" and stories else expand
+    is_today = day is None or day == datetime.now().date()
     return templates.TemplateResponse(request, "briefing.html", {
         "stories": stories, "open_key": open_key, "stats": page_stats(stories),
         "side_words": DOT_WORDS,
-        "today": date.today().strftime("%A, %B %-d, %Y"),
+        "today": (day or datetime.now().date()).strftime("%A, %B %-d, %Y"),
+        "briefing_label": "Today's briefing" if is_today else "Briefing",
+        "day_word": "Today" if is_today else "This briefing",
         "notes": {"held_back": HELD_BACK, "missing": NOT_READY},
         "full_notes": {"held_back": FULL_HELD_BACK, "missing": FULL_NOT_READY}})
 
 
 @app.get("/api/briefing")
-def api_briefing():
-    return {"date": date.today().isoformat(), "stories": briefing()}
+def api_briefing(date: str | None = None):
+    run_id, day = pick_run(date)
+    return {"date": day.isoformat() if day else None, "run_id": run_id,
+            "stories": briefing(run_id=run_id) if run_id else []}

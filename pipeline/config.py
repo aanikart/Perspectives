@@ -19,6 +19,9 @@ MODEL_MAIN = "claude-sonnet-5-5"
 
 HTTP_TIMEOUT = 20.0
 FEED_WINDOW_HOURS = 48  # the app shows stories from the last 48 hours
+BRIEFING_STORIES = 10  # the page shows at most this many stories; the pipeline only writes for these
+RUN_BUDGET_USD = 1.50  # pipeline.run stops making AI texts before its estimated cost passes this
+BUDGET_ITEM_RESERVE_USD = 0.05  # one text (write + judge + one regeneration) stays under this
 MAX_PER_OUTLET = 25     # max articles per outlet in ANY 48-hour window, counting stored ones
                         # (see docs/design_decisions.md)
 

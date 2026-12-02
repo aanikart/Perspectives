@@ -4,6 +4,35 @@ Everything in this file was measured on the local database on 2026-11-30 (storie
 clustering run `20261201T005759Z`, i.e. the 48 hours up to Nov 30 evening PT). The database itself
 is **not** on GitHub (see "Moving to a new machine").
 
+## Update 2026-12-02 (new machine)
+
+**Bug fixed: the app kept showing Nov 30 stories.** The app did read the latest run, but that run was
+mostly Nov 30–Dec 1 news: the ingest cap (25 per outlet in any 48-hour window, counting stored
+articles) let a burst of 25 articles stored on Nov 30 evening block every new article from The
+Guardian, Fox News, The Hill and the Washington Times for 48 hours (Guardian API: HTTP 200, 50
+results, 48 new, all dropped by the cap). And the header always printed today's date.
+- The cap now applies when clustering picks the window: the 25 newest per outlet from the last 48 h.
+- `pipeline.run` prints why a source saved 0 articles (fetch error, empty, commerce, already stored).
+- The LLM borderline check is on by default in `pipeline.run` (`--no-llm-check`), ~1¢ per run.
+- Every run's stories are kept. The app shows the latest run; `?date=2026-11-30` shows the poster's
+  version; the header shows the run's own date.
+- Nov 30 run restored: its stories had been wiped (the table used to be rebuilt each run). The 10
+  multi-side stories were rebuilt from the article lists stored on that day's framing/summary rows
+  (each reproduces its stored story key). Re-clustering on this machine did NOT reproduce them
+  (6 of 9), likely small MiniLM similarity drift near 0.70 on new library versions. `?date=2026-11-30`
+  now shows **10** stories, not 9: the one held back on Nov 30 (`35eff96a…`) was regenerated in a
+  later run and passed (texts are cached by story key, so the page uses the passing version).
+- `pipeline.run` writes AI texts only for the top 10 multi-side stories (`--top`), ranked all three
+  sides first, then outlets, then recency (`pipeline/rank.py`, the page uses the same ranking), and
+  stops before passing `--budget` (default $1.50).
+- Today's run (`20261202T201646Z`): 10 stories written, est. **$1.06**; short summaries 7 valid /
+  3 held back, so the page shows **7 stories**. Short framings 23/27 valid, full 23/27.
+  Screenshot: `docs/screenshots/briefing-2026-12-02.png`.
+- Tests: **287 passing**. AI cost logged in `llm_usage` so far: **$3.85**.
+- Local backups (gitignored): `data/perspectives.backup-20261202-pre-fix.db`, `...-pre-run.db`.
+
+The rest of this file describes the state on 2026-11-30.
+
 ## Status by stage
 
 | # | Stage | Status | Code |

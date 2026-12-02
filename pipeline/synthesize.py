@@ -92,14 +92,19 @@ def now_iso() -> str:
 
 
 def run(*, db_path=None, usage: llm.Usage | None = None, client=None, judge_client=None,
-        ratings: dict[str, str] | None = None) -> dict:
-    """Summarize every multi-side story, short and full. Returns stats per length."""
+        ratings: dict[str, str] | None = None, story_ids: list[str] | None = None,
+        budget: float | None = None) -> dict:
+    """Summarize every multi-side story, short and full. Returns stats per length.
+    story_ids: only these stories. budget: stop making new summaries once the run's estimated
+    cost would pass it (stats["budget_stop"])."""
     usage = usage if usage is not None else llm.Usage()
     ratings = ratings if ratings is not None else load_ratings()
     db.init_db(db_path)
     stats = {"stories": 0, "single_side_skipped": 0, "multi_side": 0, "topics": {},
-             "short": checks.new_stats(), "full": checks.new_stats()}
+             "short": checks.new_stats(), "full": checks.new_stats(), "budget_stop": False}
     for story_id, articles in db.story_members(db_path).items():
+        if story_ids is not None and story_id not in story_ids:
+            continue
         stats["stories"] += 1
         if len(split_by_side(articles, ratings)) < 2:
             stats["single_side_skipped"] += 1
@@ -113,6 +118,9 @@ def run(*, db_path=None, usage: llm.Usage | None = None, client=None, judge_clie
                 if cached["story_id"] != story_id:
                     db.set_summary_story_id(key, length, story_id, db_path)
                     db.set_topic_story_id(key, story_id, db_path)
+                continue
+            if usage.over_budget(budget):
+                stats["budget_stop"] = True
                 continue
             db.delete_judgments(key, "summary", None, length, db_path)   # redo from scratch
             result = summarize_story(articles, usage, client, judge_client, length)

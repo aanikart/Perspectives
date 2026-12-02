@@ -170,17 +170,17 @@
 
 <div class="top">
   <header class="bar"><div class="wrap"><span class="brand">Perspectives</span>
-    <span class="when">Today's briefing · {{ today }}</span></div></header>
+    <span class="when">{{ briefing_label }} · {{ today }}</span></div></header>
   <div class="progress" aria-hidden="true"><span></span></div>
 </div>
 
 <main class="wrap">
   <section class="hero" aria-labelledby="hero-date">
-    <p class="eyebrow">Today's briefing</p>
+    <p class="eyebrow">{{ briefing_label }}</p>
     <h1 id="hero-date">{{ today }}</h1>
     <p class="stats">{{ stats.n_stories }} {{ "story" if stats.n_stories == 1 else "stories" }} · about {{ stats.minutes }} min</p>
     <div class="balance-wrap">
-      <p class="balance-title">Articles behind today's stories, by outlet lean</p>
+      <p class="balance-title">Articles behind these stories, by outlet lean</p>
       {{ balance_bar(stats.by_side, "Articles by outlet lean") }}
     </div>
     <p class="legend">Dots after a sentence show which sides' articles it comes from:
@@ -265,7 +265,7 @@
   <section class="end" aria-labelledby="caught-up">
     <span class="check" aria-hidden="true">✓</span>
     <h2 id="caught-up">You're caught up ✓</h2>
-    <p class="stats">Today: {{ stats.n_stories }} {{ "story" if stats.n_stories == 1 else "stories" }} · {{ stats.n_outlets }} outlets · {{ stats.n_articles }} articles</p>
+    <p class="stats">{{ day_word }}: {{ stats.n_stories }} {{ "story" if stats.n_stories == 1 else "stories" }} · {{ stats.n_outlets }} outlets · {{ stats.n_articles }} articles</p>
     <div class="balance-wrap">{{ balance_bar(stats.by_side, "Articles by outlet lean") }}</div>
     <p class="bye">That's the whole briefing. See you tomorrow.</p>
   </section>

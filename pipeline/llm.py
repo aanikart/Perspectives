@@ -47,6 +47,11 @@ class Usage:
     def total_cost(self) -> float:
         return sum(r["est_cost_usd"] for r in self.rows(""))
 
+    def over_budget(self, budget: float | None) -> bool:
+        """True if one more text (write + judge + one regeneration, BUDGET_ITEM_RESERVE_USD)
+        could push this run's estimated cost past `budget`. None = no budget."""
+        return budget is not None and self.total_cost() + config.BUDGET_ITEM_RESERVE_USD > budget
+
     def summary(self) -> str:
         calls = sum(c["calls"] for c in self.counts.values())
         tin = sum(c["input_tokens"] for c in self.counts.values())

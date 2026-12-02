@@ -116,7 +116,9 @@ def test_one_failing_feed_does_not_stop_others(monkeypatch):
     feeds = [{"outlet": "Bad", "url": "https://bad.example/feed", "enabled": True},
              {"outlet": "Off", "url": "https://off.example/feed", "enabled": False},
              {"outlet": "Good", "url": "https://good.example/feed", "enabled": True}]
-    result = dict(rss.fetch_each(feeds))
-    assert result["Bad"] == []
+    result = {outlet: (articles, error) for outlet, articles, error in rss.fetch_each(feeds)}
+    assert result["Bad"] == ([], "feed returned HTTP 500")
+    assert result["Good"][1] is None
+    result = {outlet: articles for outlet, (articles, _) in result.items()}
     assert "Off" not in result
     assert [a.outlet for a in result["Good"]] == ["Good"]

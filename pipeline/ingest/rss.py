@@ -78,17 +78,18 @@ def parse(raw: bytes | str, outlet: str) -> list[Article]:
 
 
 def fetch_each(feeds: list[dict] | None = None):
-    """Yield (outlet, articles) per enabled feed. A failing feed is logged and yields []."""
+    """Yield (outlet, articles, error) per enabled feed. A failing feed is logged and yields
+    ([], the error message), so the run can say why that outlet got nothing."""
     for feed in feeds if feeds is not None else load_feeds():
         if not feed.get("enabled", True):
             continue
         outlet = feed["outlet"]
         try:
-            yield outlet, parse(fetch_raw(feed["url"]), outlet)
+            yield outlet, parse(fetch_raw(feed["url"]), outlet), None
         except Exception as exc:
             log.error("RSS %s failed: %s", outlet, exc)
-            yield outlet, []
+            yield outlet, [], str(exc)
 
 
 def fetch() -> list[Article]:
-    return [a for _, articles in fetch_each() for a in articles]
+    return [a for _, articles, _ in fetch_each() for a in articles]
